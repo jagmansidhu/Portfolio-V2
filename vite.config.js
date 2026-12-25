@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolveDeezerPreviews } from './api/_resolveDeezerPreviews.js'

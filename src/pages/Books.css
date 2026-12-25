@@ -1,15 +1,15 @@
 .library {
-  --wall: #d2c8bc;
-  --wall-shadow: #bfb3a5;
+  --wall: var(--page);
+  --wall-shadow: var(--page);
   --wood: #332b26;
   --wood-edge: #241e1a;
   --wood-highlight: #433830;
-  --ink: #1b1815;
-  --ink-soft: #6a635c;
+  --ink: var(--text);
+  --ink-soft: var(--text-soft);
   --pages: #ebe4db;
   --shadow: rgba(27, 24, 21, 0.22);
-  --focus: #3d5a6c;
-  --tag: #ebe4db;
+  --focus: var(--accent);
+  --tag: var(--raised);
 
   position: relative;
   isolation: isolate;
@@ -27,7 +27,6 @@
   z-index: -1;
   pointer-events: none;
   background-color: var(--wall-shadow);
-  background-image: linear-gradient(180deg, #e0d8cf 0%, var(--wall) 48%, var(--wall-shadow) 100%);
 }
 
 .library-top {
@@ -39,7 +38,7 @@
 }
 
 .library-back {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.78rem;
   color: var(--ink-soft);
 }
@@ -59,7 +58,7 @@
   border: 0;
   background: transparent;
   padding: 0.15rem 0;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.78rem;
   color: var(--ink-soft);
   cursor: pointer;
@@ -79,7 +78,7 @@
 }
 
 .library-view-sep {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.72rem;
   color: var(--ink-soft);
   opacity: 0.55;
@@ -92,9 +91,9 @@
 
 .library-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: inherit;
   font-weight: 600;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-size: 1.75rem;
   letter-spacing: -0.02em;
 }
 
@@ -145,7 +144,7 @@
 
 .library-flag-join {
   color: var(--ink-soft);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.75rem;
 }
 
@@ -153,8 +152,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.15rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -167,7 +166,7 @@
 }
 
 .library-flag-reading {
-  color: #3f6b4e;
+  color: var(--ink);
 }
 
 .library-flag-reading .library-flag-mark {
@@ -175,7 +174,7 @@
 }
 
 .library-flag-read {
-  color: #8a5a3c;
+  color: var(--ink);
 }
 
 .library-flag-read .library-flag-mark {
@@ -183,7 +182,7 @@
 }
 
 .library-flag-want {
-  color: #5a6570;
+  color: var(--ink);
 }
 
 .library-flag-want .library-flag-mark {
@@ -191,7 +190,7 @@
 }
 
 .library-section-hint {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.65rem;
   color: var(--ink-soft);
 }
@@ -208,7 +207,7 @@
   border-radius: 999px;
   background: var(--tag);
   box-shadow: 0 8px 20px rgba(42, 36, 28, 0.16);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.68rem;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -225,8 +224,8 @@
 }
 
 .library-section-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.15rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -253,7 +252,7 @@
 
 .library-empty-shelf {
   list-style: none;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.72rem;
   color: var(--ink-soft);
   padding: 0 0 1rem;
@@ -425,7 +424,7 @@
 }
 
 .library-cover-fallback em {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: inherit;
   font-size: 0.68rem;
   font-style: normal;
   opacity: 0.8;
@@ -489,7 +488,7 @@
   padding: 0.4rem 0.65rem 0.38rem;
   border-radius: 3px;
   background: var(--tag);
-  border: 1px solid rgba(42, 36, 28, 0.1);
+  border: 1px solid var(--rule);
   box-shadow: 0 8px 18px var(--shadow);
   pointer-events: none;
   z-index: 5;
@@ -531,17 +530,17 @@
   row-gap: 0.15rem;
   align-items: baseline;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgba(42, 36, 28, 0.1);
+  border-bottom: 1px solid var(--rule);
 }
 
 .library-plain-item:first-child {
-  border-top: 1px solid rgba(42, 36, 28, 0.1);
+  border-top: 1px solid var(--rule);
 }
 
 .library-plain-title {
   grid-area: title;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -550,7 +549,7 @@
 
 .library-plain-author {
   grid-area: author;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.68rem;
   color: var(--ink-soft);
 }
@@ -559,7 +558,7 @@
   grid-area: status;
   justify-self: end;
   align-self: center;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.02em;
   color: var(--ink-soft);
@@ -567,16 +566,16 @@
 }
 
 .library-plain-status-reading {
-  color: #3f6b4e;
+  color: var(--accent);
 }
 
 .library-plain-status-want {
-  color: #5a6570;
+  color: var(--ink-soft);
 }
 
 .library-list-empty {
   margin: 0;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: inherit;
   font-size: 0.72rem;
   color: var(--ink-soft);
 }
@@ -671,10 +670,6 @@
 
   .library-heading {
     padding: 1rem 1rem 1.75rem;
-  }
-
-  .library-title {
-    font-size: clamp(1.85rem, 9vw, 2.6rem);
   }
 
   .library-section-head {

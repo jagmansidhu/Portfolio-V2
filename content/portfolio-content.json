@@ -8,12 +8,36 @@
     "website": "https://jagmansidhu.com/",
     "tagline": "Software Developer based in Vancouver. Building impactful experiences.",
     "bio": "4th year CS Major based in Vancouver — incoming at Providence Health Care. Building to create a net positive impact through mastering the craft of software engineering.",
-    "kicker": "University of British Columbia"
+    "kicker": "University of British Columbia",
+    "role": "Software Developer",
+    "affiliation": "UBC Computer Science",
+    "timeZone": "America/Vancouver",
+    "intro": [
+      [
+        "I’m a fourth-year computer science student at UBC, building software that leaves a net positive impact."
+      ],
+      [
+        "I built ",
+        {
+          "text": "UBC-Newcomers",
+          "href": "https://github.com/wtarit/UBC-Newcomers"
+        },
+        ", winner of the UBC CIC × AWS Hackathon, and I develop the platform behind the ",
+        {
+          "text": "UBC Men’s Mental Health Club",
+          "href": "https://ubcmmhc.com/"
+        },
+        " and its 65+ members."
+      ],
+      [
+        "Next up, I’m joining Providence Health Care as a clinical research assistant."
+      ]
+    ]
   },
   "education": [
     {
       "institution": "University of British Columbia",
-      "degree": "Bachelor's (Computing Science / CS Major)",
+      "degree": "Bachelor’s in Computer Science",
       "status": "In progress — 4th year",
       "location": "Vancouver, BC",
       "notes": "Also completed ECON 398 coursework tied to the OAS labour participation research project."
@@ -53,7 +77,12 @@
     },
     "ogPreview": {
       "path": "/assets/og-preview.png",
-      "note": "Referenced in meta tags; file may be missing from assets."
+      "file": "public/assets/og-preview.png"
+    },
+    "avatar": {
+      "path": "/assets/avatar.webp",
+      "file": "public/assets/avatar.webp",
+      "note": "Square crop of jag.jpg used on the home page."
     }
   },
   "projectScreenshots": {
@@ -122,7 +151,10 @@
       "location": "Vancouver, BC",
       "desc": [
         "Incoming role supporting clinical research through data management and day-to-day operations."
-      ]
+      ],
+      "when": "Incoming",
+      "current": true,
+      "summary": "Supporting clinical research through data management and day-to-day operations."
     },
     {
       "role": "Software Developer",
@@ -142,7 +174,10 @@
       ],
       "projectLink": "https://ubcmmhc.com/",
       "githubLink": "https://github.com/UBC-MMHC",
-      "screenshot": "/assets/MensMentalHealthWeb.png"
+      "screenshot": "/assets/MensMentalHealthWeb.png",
+      "when": "Sep 2025 – Now",
+      "current": true,
+      "summary": "Full-stack club platform for 65+ members: Stripe membership checkout, JWT and Google sign-in, and an admin dashboard for events and finances."
     },
     {
       "role": "IT Support Specialist",
@@ -158,7 +193,9 @@
         "Linux",
         "PowerShell",
         "Bash"
-      ]
+      ],
+      "when": "Jan – Jun 2023",
+      "summary": "Cut diagnostic turnaround by 40% with PowerShell and Bash scripts, alongside hardware repair and network support."
     }
   ],
   "projects": [
@@ -179,7 +216,10 @@
         "Claude"
       ],
       "githubLink": "https://github.com/wtarit/UBC-Newcomers",
-      "linkedinLink": "https://www.linkedin.com/posts/ubc-cic_ubc-generativeai-hackathon-activity-7464827663828803585-sK7Y"
+      "linkedinLink": "https://www.linkedin.com/posts/ubc-cic_ubc-generativeai-hackathon-activity-7464827663828803585-sK7Y",
+      "when": "May 2026",
+      "award": "Winner, UBC CIC × AWS Hackathon",
+      "summary": "Campus app for transfer, international and first-year students: a geofenced map, scraped campus events, and peer matching with Claude on AWS Bedrock."
     },
     {
       "title": "TheRoommate",
@@ -199,7 +239,10 @@
       ],
       "projectLink": "https://theroommate-production.up.railway.app/",
       "githubLink": "https://github.com/jagmansidhu/DaRoommate",
-      "screenshot": "/assets/TheRoommateWeb.png"
+      "screenshot": "/assets/TheRoommateWeb.png",
+      "when": "Aug 2025 – Now",
+      "current": true,
+      "summary": "Shared-living app for roommates and landlords: expense splitting, chores, lease documents and real-time messaging."
     },
     {
       "title": "Nodify",
@@ -213,7 +256,9 @@
         "TypeScript",
         "Gemini API"
       ],
-      "githubLink": "https://github.com/jagmansidhu/nodify"
+      "githubLink": "https://github.com/jagmansidhu/nodify",
+      "when": "Jan 2026",
+      "summary": "Scores email urgency with Gemini and charts trends in security alerts, meetings and bills. Built at nwHacks 2026."
     },
     {
       "title": "Lumina",
@@ -228,24 +273,43 @@
         "Pandas",
         "NumPy"
       ],
-      "githubLink": "https://github.com/jagmansidhu/Lumina"
+      "githubLink": "https://github.com/jagmansidhu/Lumina",
+      "when": "Jun – Aug 2025",
+      "summary": "Fine-tuned Transformer models that classify sentiment and intent from free text."
     }
   ],
   "featured": [
     {
-      "title": "Men's Mental Health Club",
+      "title": "UBC Men’s Mental Health Club",
       "link": "https://ubcmmhc.com/",
-      "image": "/assets/MensMentalHealthWeb.png",
-      "type": "COMMUNITY PLATFORM"
+      "image": "/assets/mmhc.webp",
+      "type": "Club platform"
     },
     {
       "title": "TheRoommate",
       "link": "https://theroommate-production.up.railway.app/",
-      "image": "/assets/TheRoommateWeb.png",
-      "type": "HOUSING MANAGEMENT"
+      "image": "/assets/theroommate.webp",
+      "type": "Housing app"
     }
   ],
   "dataProjects": [
+    {
+      "title": "Does OAS cause a decline in labour participation rates?",
+      "subtitle": "ECON 398",
+      "tagline": "Difference-in-differences study with 2021 Canada Census data",
+      "desc": [
+        "Tested whether Old Age Security affects labour force participation using a differences-in-differences model with age eligibility, gender, income, and education controls. Found insignificant evidence that OAS affects participation."
+      ],
+      "tech": [
+        "R",
+        "Difference-in-Differences",
+        "Canada Census 2021"
+      ],
+      "githubLink": "https://github.com/jagmansidhu/OAS_Analysis_398",
+      "paperLink": "/assets/papers/oas-labour-participation.pdf",
+      "when": "Apr 2026",
+      "summary": "Difference-in-differences study of Old Age Security on 2021 Census data. Found no significant effect on labour force participation."
+    },
     {
       "title": "F1 Data Visualization",
       "subtitle": "Data Visualization",
@@ -258,22 +322,8 @@
         "Power Query",
         "Kaggle"
       ],
-      "githubLink": "https://github.com/jagmansidhu/Data_Visualization_F1"
-    },
-    {
-      "title": "Does OAS cause a decline in labour participation rates?",
-      "subtitle": "ECON 398",
-      "tagline": "Difference-in-differences study with 2022 Canada Census data",
-      "desc": [
-        "Tested whether Old Age Security affects labour force participation using a differences-in-differences model with age eligibility, gender, income, and education controls. Found insignificant evidence that OAS affects participation."
-      ],
-      "tech": [
-        "R",
-        "Difference-in-Differences",
-        "Canada Census 2022"
-      ],
-      "githubLink": "https://github.com/jagmansidhu/OAS_Analysis_398",
-      "paperLink": "/assets/papers/oas-labour-participation.pdf"
+      "githubLink": "https://github.com/jagmansidhu/Data_Visualization_F1",
+      "summary": "Power BI dashboard covering 70 years of Formula 1 championship data, cleaned with Power Query."
     }
   ],
   "seo": {

@@ -185,7 +185,7 @@ export default function Books() {
     <main className="library">
       <header className="library-top">
         <Link to="/" className="library-back">
-          ← desktop
+          ← Home
         </Link>
         <div className="library-view-toggle" role="group" aria-label="Library view">
           <button

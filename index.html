@@ -4,12 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jagman Sidhu</title>
-    <meta name="description" content="Jagman Sidhu — software engineer portfolio. Computing Science at UBC." />
+    <meta name="description" content="Jagman Sidhu is a software developer in Vancouver studying computer science at UBC. Experience, projects and research." />
+    <meta name="theme-color" content="#f5f5f5" />
+    <link rel="canonical" href="https://jagmansidhu.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jagmansidhu.com/" />
+    <meta property="og:title" content="Jagman Sidhu" />
+    <meta property="og:description" content="Software developer in Vancouver, studying computer science at UBC." />
+    <meta property="og:image" content="https://jagmansidhu.com/assets/og-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Set the theme before first paint. Kept in sync with src/theme.js.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link href="/assets/favicon-32x32.png" rel="shortcut icon" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Geist:wght@400..600&display=swap"
       rel="stylesheet"
     />
   </head>

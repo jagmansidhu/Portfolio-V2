@@ -1,0 +1,418 @@
+.home {
+  --col: 40rem;
+  --when: 8.5rem;
+
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.home :is(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.home ul {
+  list-style: none;
+}
+
+.home :is(h1, h2, h3) {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* Top bar */
+
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+.home-top nav,
+.home-place {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.home-top a {
+  transition: color 0.15s ease;
+}
+
+.home-top a:hover,
+.home-top [aria-current] {
+  color: var(--text);
+}
+
+.home-place time {
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.35rem -0.5rem -0.35rem -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+/* Column */
+
+.home-main,
+.home-foot {
+  width: min(var(--col), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.intro {
+  padding-top: clamp(2rem, 7vh, 4.5rem);
+}
+
+.intro-photo {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+}
+
+.home .intro h1 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.intro-role {
+  color: var(--text-body);
+}
+
+.intro-role span,
+.entry-org {
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.intro-copy {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  text-wrap: pretty;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.home .intro-links {
+  margin-top: 1.5rem;
+}
+
+/* Featured */
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.home .featured {
+  margin-top: 3rem;
+}
+
+.featured a {
+  display: block;
+}
+
+.featured img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.625rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px var(--rule);
+  transition: opacity 0.15s ease;
+}
+
+.featured a:hover img {
+  opacity: 0.85;
+}
+
+.featured span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.featured-title {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.featured-type {
+  color: var(--text-soft);
+}
+
+/* Sections */
+
+.home-section {
+  margin-top: 3.25rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.home .home-section h2 {
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+}
+
+.entries {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.home .entries {
+  margin-top: 1.25rem;
+}
+
+.entries.is-tight {
+  gap: 0.5rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--when) minmax(0, 1fr);
+}
+
+.entry-body {
+  grid-column: -2 / -1;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+.entry-when {
+  font-size: 0.875rem;
+  line-height: 1.7143;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-when.is-current,
+.entry-award {
+  color: var(--accent);
+}
+
+.entry-award {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.entry-summary {
+  text-wrap: pretty;
+}
+
+.entry-tech {
+  font-size: 0.8125rem;
+  color: var(--text-soft);
+}
+
+.home .entry-tech {
+  margin-top: 0.25rem;
+}
+
+.home .entry-actions {
+  display: flex;
+  gap: 0.875rem;
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.home-foot {
+  margin-top: 4rem;
+  padding-block: 1.25rem 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.print-only {
+  display: none;
+}
+
+/* One quiet entrance; nothing else on the page moves. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-main > * {
+    animation: home-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .home-main > .featured {
+    animation-delay: 0.08s;
+  }
+
+  .home-main > .home-section {
+    animation-delay: 0.16s;
+  }
+}
+
+@keyframes home-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 36rem) {
+  .home-city {
+    display: none;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entries.is-tight {
+    gap: 0.875rem;
+  }
+
+  .home .entry-actions {
+    margin-left: 0;
+  }
+
+  .home-section {
+    margin-top: 3rem;
+  }
+
+  .featured {
+    gap: 0.75rem;
+  }
+}
+
+/* Printing the page gives a one-page résumé. */
+
+@media print {
+  @page {
+    margin: 0.45in 0.6in;
+  }
+
+  :root,
+  :root[data-theme='dark'] {
+    --page: #fff;
+    --text: #000;
+    --text-body: #222;
+    --text-soft: #555;
+    --rule: #bbb;
+    --accent: #1c7a4c;
+
+    color-scheme: light;
+  }
+
+  .home {
+    --when: 1.25in;
+
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .home-top,
+  .home-foot,
+  .intro-photo,
+  .intro-copy,
+  .home .intro-links,
+  .featured,
+  .home .entry-actions {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+    white-space: pre-wrap;
+  }
+
+  .home-main {
+    width: auto;
+  }
+
+  .home-main > * {
+    animation: none;
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .home .intro h1 {
+    font-size: 16pt;
+  }
+
+  .home-section {
+    margin-top: 9pt;
+  }
+
+  .home .home-section h2 {
+    padding-bottom: 2pt;
+  }
+
+  .home .entries {
+    margin-top: 4pt;
+    gap: 5pt;
+  }
+
+  .home .entries.is-tight {
+    gap: 1pt;
+  }
+
+  .entry {
+    grid-template-columns: var(--when) minmax(0, 1fr);
+    break-inside: avoid;
+  }
+
+  .entry-when,
+  .entry-award,
+  .entry-tech {
+    font-size: 8.5pt;
+    line-height: 1.43;
+  }
+
+  .home .entry-tech {
+    margin-top: 0;
+  }
+}

@@ -135,7 +135,7 @@ export default function Music() {
     <main className="listening">
       <header className="listening-top">
         <Link to="/" className="listening-back">
-          ← desktop
+          ← Home
         </Link>
       </header>
 
