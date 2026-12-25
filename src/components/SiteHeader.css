@@ -1,0 +1,54 @@
+.site-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.site-top nav,
+.site-place {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-top a {
+  transition: color 0.15s ease;
+}
+
+.site-top a:hover,
+.site-top [aria-current] {
+  color: var(--text);
+}
+
+.site-place time {
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.35rem -0.5rem -0.35rem -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+@media (max-width: 36rem) {
+  .site-city {
+    display: none;
+  }
+}

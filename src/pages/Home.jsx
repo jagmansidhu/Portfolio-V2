@@ -1,17 +1,16 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import LocalTime from '../components/LocalTime';
+import { useLocation } from 'react-router-dom';
+import SiteHeader from '../components/SiteHeader';
 import content from '../../content/portfolio-content.json';
 import './Home.css';
 
-const { person, links, photos, featured, experience, projects, dataProjects, skills, education } =
+const { person, links, photos, featured, experience, projects, volunteering, dataProjects, skills, education } =
   content;
 
 const skillRows = [
   ['Languages', skills.languages],
-  ['Frameworks', skills.frameworks],
-  ['Data & auth', skills.databasesAndSecurity],
-  ['Cloud', skills.cloudAndDevops],
+  ['Frameworks', skills.frameworksAndTesting],
+  ['Systems & cloud', skills.systemsAndCloud],
 ];
 
 const printContact = [person.email, links.website, links.github, links.linkedin].map((s) =>
@@ -44,7 +43,7 @@ function Entry({ item, title, org }) {
   ].filter(([, href]) => href);
 
   return (
-    <li className="entry">
+    <li className={`entry${item.webOnly ? ' is-web-only' : ''}`}>
       {item.when && (
         <p className={`entry-when${item.current ? ' is-current' : ''}`}>{item.when}</p>
       )}
@@ -81,30 +80,7 @@ export default function Home({ theme, onToggleTheme }) {
 
   return (
     <div className="home">
-      <header className="home-top">
-        <nav aria-label="Main">
-          <Link to="/" aria-current="page">
-            Home
-          </Link>
-          <Link to="/books">Library</Link>
-          <Link to="/music">Music</Link>
-        </nav>
-        <p className="home-place">
-          <span className="home-city">{person.location}</span>
-          <LocalTime timeZone={person.timeZone} />
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-          >
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
-            </svg>
-          </button>
-        </p>
-      </header>
+      <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
 
       <main className="home-main">
         <section className="intro">
@@ -174,6 +150,14 @@ export default function Home({ theme, onToggleTheme }) {
           </ul>
         </Section>
 
+        <Section id="volunteering" title="Volunteering">
+          <ul className="entries">
+            {volunteering.map((job) => (
+              <Entry key={job.company} item={job} title={job.role} org={job.company} />
+            ))}
+          </ul>
+        </Section>
+
         <Section id="research" title="Research & data">
           <ul className="entries">
             {dataProjects.map((project) => (
@@ -186,10 +170,11 @@ export default function Home({ theme, onToggleTheme }) {
           <ul className="entries">
             {education.map((school) => (
               <li key={school.institution} className="entry">
-                <p className="entry-when is-current">4th year</p>
+                <p className="entry-when is-current">{school.when}</p>
                 <div className="entry-body">
                   <h3>{school.institution}</h3>
                   <p className="entry-summary">{school.degree}</p>
+                  <p className="entry-tech">{school.coursework.join(', ')}</p>
                 </div>
               </li>
             ))}

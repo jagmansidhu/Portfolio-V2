@@ -1,237 +1,141 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useMemo, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import SiteHeader from '../components/SiteHeader';
+import Turntable from '../components/Turntable';
+import { decodeGroove, waveform } from '../lib/record';
+import { usePlayer } from '../lib/usePlayer';
 import content from '../../content/portfolio-content.json';
+import grooves from '../../content/grooves.json';
 import './Music.css';
 
-const MotionDiv = motion.div;
-const TOP_PLAY_COUNT = 5;
+const tracks = content.music.tracks
+  .filter((t) => grooves[t.deezerId])
+  .map((t) => ({ ...t, groove: decodeGroove(grooves[t.deezerId]) }));
 
-async function fetchFreshPreviews(ids) {
-  const res = await fetch('/api/deezer-previews', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ids }),
-  });
-  if (!res.ok) throw new Error('preview resolve failed');
-  const data = await res.json();
-  return Array.isArray(data.previews) ? data.previews : [];
-}
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export default function Music() {
-  const reduce = useReducedMotion();
-  const tracks = (content.music?.tracks ?? []).filter((t) => t.cover && t.link);
-  const [hoveredId, setHoveredId] = useState(null);
-  const [playing, setPlaying] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [playError, setPlayError] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const [queuePos, setQueuePos] = useState(0);
-  const [queueLen, setQueueLen] = useState(0);
-  const audioRef = useRef(null);
-  const queuePosRef = useRef(0);
-  const queueRef = useRef([]);
-
-  const canPlayTop = tracks.some((t) => t.deezerId);
-  const canPrev = playing && queuePos > 0;
-  const canNext = playing && queuePos < queueLen - 1;
-
-  useEffect(
-    () => () => {
-      audioRef.current?.pause();
-    },
-    []
+/** Average loudness over the preview, drawn twice so the part already played can be filled in. */
+function Wave({ groove, bars }) {
+  const path = useMemo(
+    () =>
+      waveform(groove.loud, bars)
+        .map((v, i) => {
+          const h = Math.max(0.05, v);
+          return `M${i} ${(1 - h) / 2}h.6v${h}h-.6z`;
+        })
+        .join(''),
+    [groove, bars]
   );
 
-  const stopPlayback = () => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
+  return (
+    <svg className="wave" viewBox={`0 0 ${bars} 1`} preserveAspectRatio="none" aria-hidden="true">
+      <path d={path} />
+      <path d={path} className="wave-played" />
+    </svg>
+  );
+}
+
+export default function Music({ theme, onToggleTheme }) {
+  const reduce = useReducedMotion();
+  const { index, status, error, analyser, play, toggle, getTime, seek } = usePlayer(tracks);
+  const page = useRef(null);
+  const slider = useRef(null);
+  const elapsed = useRef(null);
+  const track = tracks[index];
+  const playing = status === 'playing';
+
+  // Runs every frame, so it writes to the page directly.
+  const onFrame = useCallback((t, duration) => {
+    page.current.style.setProperty('--played', `${(t / duration) * 100}%`);
+    if (document.activeElement !== slider.current || !slider.current.matches(':active')) {
+      slider.current.value = t;
     }
-    setPlaying(false);
-    setActiveIndex(-1);
-    setQueuePos(0);
-    setQueueLen(0);
-    queueRef.current = [];
-    queuePosRef.current = 0;
-  };
-
-  const playQueueAt = (pos) => {
-    const queue = queueRef.current;
-    const audio = audioRef.current;
-    if (!audio || pos >= queue.length) {
-      stopPlayback();
-      return;
-    }
-    const track = queue[pos];
-    queuePosRef.current = pos;
-    setQueuePos(pos);
-    setActiveIndex(track.index);
-    setPlaying(true);
-    audio.src = track.preview;
-    audio.play().catch(() => {
-      // Skip dead/unavailable previews and continue the queue.
-      playQueueAt(pos + 1);
-    });
-  };
-
-  const startTopPlay = async () => {
-    const candidates = tracks
-      .map((t, index) => ({ ...t, index }))
-      .filter((t) => t.deezerId)
-      .slice(0, TOP_PLAY_COUNT);
-
-    if (candidates.length === 0) return;
-
-    setPlayError(null);
-    setLoading(true);
-
-    try {
-      const previews = await fetchFreshPreviews(candidates.map((t) => t.deezerId));
-      const queue = candidates
-        .map((t, i) => ({ ...t, preview: previews[i] }))
-        .filter((t) => t.preview);
-
-      if (queue.length === 0) {
-        setPlayError('No previews available right now.');
-        return;
-      }
-
-      if (!audioRef.current) {
-        audioRef.current = new Audio();
-        audioRef.current.addEventListener('ended', () => {
-          playQueueAt(queuePosRef.current + 1);
-        });
-      }
-
-      queueRef.current = queue;
-      setQueueLen(queue.length);
-      playQueueAt(0);
-    } catch {
-      setPlayError("Couldn't load previews. Try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const skipPrev = () => {
-    if (!canPrev) return;
-    playQueueAt(queuePosRef.current - 1);
-  };
-
-  const skipNext = () => {
-    if (!canNext) return;
-    playQueueAt(queuePosRef.current + 1);
-  };
-
-  const toggleTopPlay = () => {
-    if (playing) stopPlayback();
-    else if (!loading) startTopPlay();
-  };
+    const now = clock(t);
+    if (elapsed.current.textContent !== now) elapsed.current.textContent = now;
+  }, []);
 
   return (
-    <main className="listening">
-      <header className="listening-top">
-        <Link to="/" className="listening-back">
-          ← Home
-        </Link>
-      </header>
+    <div ref={page} className="music" style={{ '--low': track.colors[0], '--high': track.colors[1] }}>
+      <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
+      <main className="music-main">
+        <div className="music-stage">
+          <Turntable
+            track={track}
+            groove={track.groove}
+            playing={playing}
+            reduce={reduce}
+            analyser={analyser}
+            getTime={getTime}
+            seek={seek}
+            onToggle={toggle}
+            onFrame={onFrame}
+          />
+        </div>
 
-      <MotionDiv
-        className="listening-heading"
-        initial={reduce ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <h1 className="listening-title">On repeat.</h1>
-        {canPlayTop ? (
-          <div className="listening-play-wrap">
-            <div className="listening-play-row" role="group" aria-label="Preview playback">
-              {playing ? (
-                <button
-                  type="button"
-                  className="listening-skip"
-                  onClick={skipPrev}
-                  disabled={!canPrev}
-                  aria-label="Previous track"
-                >
-                  prev
-                </button>
-              ) : null}
-              <button
-                type="button"
-                className="listening-play"
-                onClick={toggleTopPlay}
-                disabled={loading}
-                aria-busy={loading}
-              >
-                {playing ? 'stop' : loading ? 'loading…' : 'play top'}
-              </button>
-              {playing ? (
-                <button
-                  type="button"
-                  className="listening-skip"
-                  onClick={skipNext}
-                  disabled={!canNext}
-                  aria-label="Next track"
-                >
-                  next
-                </button>
-              ) : null}
+        <div className="music-side">
+          <section className="deck" aria-label="Player">
+            <h1>{track.title}</h1>
+            <p>{track.artist}</p>
+            <div className="deck-scrub">
+              <Wave groove={track.groove} bars={150} />
+              <input
+                ref={slider}
+                type="range"
+                min="0"
+                max={track.groove.duration}
+                step="0.1"
+                defaultValue="0"
+                aria-label="Position in preview, in seconds"
+                onChange={(e) => {
+                  seek(Number(e.target.value));
+                  onFrame(Number(e.target.value), track.groove.duration);
+                }}
+              />
             </div>
-            {playError ? <p className="listening-play-error">{playError}</p> : null}
-          </div>
-        ) : null}
-      </MotionDiv>
+            <p className="deck-time">
+              <span ref={elapsed}>0:00</span>
+              <span>{clock(Math.round(track.groove.duration))} preview</span>
+            </p>
+            <div className="deck-controls">
+              <button type="button" className="deck-play" onClick={toggle} aria-busy={status === 'loading'}>
+                {status === 'loading' ? 'Loading' : playing ? 'Pause' : 'Play'}
+              </button>
+              <button type="button" onClick={() => play(index - 1)} disabled={index === 0}>
+                Previous
+              </button>
+              <button type="button" onClick={() => play(index + 1)} disabled={index === tracks.length - 1}>
+                Next
+              </button>
+              <a href={track.link} target="_blank" rel="noreferrer">
+                Find on Spotify
+              </a>
+            </div>
+            <p className="deck-error" role="status">
+              {error}
+            </p>
+          </section>
 
-      <MotionDiv
-        className="listening-body"
-        initial={reduce ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0 } : { delay: 0.12, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <section className="listening-section" aria-labelledby="listening-tracks">
-          <h2 id="listening-tracks" className="listening-kicker">
-            tracks
-          </h2>
-          {tracks.length === 0 ? (
-            <p className="listening-empty">—</p>
-          ) : (
-            <ol className="listening-list">
-              {tracks.map((track, index) => {
-                const id = `${track.title}-${track.artist}`;
-                const meta = [track.artist, track.album].filter(Boolean).join(' · ');
-                const isHot = hoveredId === id || activeIndex === index;
-
-                return (
-                  <li key={id} className={activeIndex === index ? 'is-playing' : undefined}>
-                    <a
-                      href={track.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`listening-row${isHot ? ' is-hot' : ''}`}
-                      onMouseEnter={() => setHoveredId(id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      onFocus={() => setHoveredId(id)}
-                      onBlur={() => setHoveredId(null)}
-                    >
-                      <span className="listening-cover-wrap" aria-hidden="true">
-                        <img src={track.cover} alt="" className="listening-cover" loading="lazy" />
-                      </span>
-                      <span className="listening-copy">
-                        <span className="listening-song">{track.title}</span>
-                        <span className="listening-artist">{meta}</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-        </section>
-      </MotionDiv>
-    </main>
+          <ol className="records">
+            {tracks.map((t, i) => (
+              <li key={t.deezerId}>
+                <button
+                  type="button"
+                  aria-current={i === index ? 'true' : undefined}
+                  onClick={() => (i === index ? toggle() : play(i))}
+                  style={{ '--low': t.colors[0], '--high': t.colors[1] }}
+                >
+                  <img src={t.cover.replace('1000x1000', '120x120')} alt="" width="40" height="40" />
+                  <span className="records-name">
+                    <span>{t.title}</span>
+                    <span>{t.artist}</span>
+                  </span>
+                  <Wave groove={t.groove} bars={44} />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </main>
+    </div>
   );
 }

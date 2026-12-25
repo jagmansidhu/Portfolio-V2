@@ -30,17 +30,29 @@ Defined in `src/index.css`. `data-theme` on `<html>` follows the system until th
 | `--text-soft` | `#6b6b6b` | `#97948d` |
 | `--accent` | `#1c7a4c` | `#7fd4a4` |
 
-**Type:** Geist, 400 to 600. Body is 15px; the name is 22px and the largest text on the page. Cormorant Garamond is used only on book spines and covers.
+**Type:** Geist, 400 to 600. Body is 15px; the name is 22px and the largest text on the page. Cormorant Garamond and Barlow Condensed are used only on book spines and covers.
 
 ## Library (`/books`)
 
-Shared page colours with wooden shelves of real spines.
+Books stand face out on plain shelves. A list view gives the same books as text.
 
-- Dwell about 500ms before a full pull.
-- Pull moves in Z; neighbours do not shift.
-- Put-away is two-phase: rotate to spine-forward, then slide flat into the row.
-- Respect `prefers-reduced-motion`.
+- Thickness is page count and height is the size of the edition, so a book in the hand feels its length. Spine colours come from the cover.
+- The order changes and the books move to it. One set of books, never a swapped view.
+- A book steps forward on hover, and leaves the shelf when picked. Neighbours stay still.
+- In the hand it can be turned by dragging. Put back, it returns to its own gap.
+- Boards are plain so the books carry the colour.
+
+## Music (`/music`)
+
+The record is the chart. Its groove is the song's waveform on a spiral at the real 33⅓ rpm.
+
+- Ticks are as long as the moment is loud. Low sounds take the cover's first colour, bright ones the second.
+- What has played is lit. The needle always sits on the moment you hear.
+- The ring is the live spectrum, bass at the bottom.
+- The page takes a wash of the cover's colour. This is the only page that leaves the shared background.
+
+Both pages respect `prefers-reduced-motion`: books don't fly, the disc doesn't spin, and the groove still fills in.
 
 ## Don't
 
-Add cards, pills, icons for every link, numbered sections or scroll effects. If something new goes on the home page, it should earn its place over something already there.
+Add cards, pills, icons for every link, numbered sections or scroll effects to the home page. If something new goes on the home page, it should earn its place over something already there.

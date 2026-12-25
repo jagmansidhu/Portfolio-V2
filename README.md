@@ -12,11 +12,15 @@ Photos, screenshots, and documents remain under `public/assets/`.
 
 ## Pages
 
-- `/` is the résumé: intro, featured work, experience, projects, research, education and skills. Printing it gives a one-page résumé.
+- `/` is the résumé: intro, featured work, experience, projects, volunteering, research, education and skills. Printing it gives a one-page résumé.
 - `/books` and `/music` are the library and listening pages.
 - `/experience`, `/projects` and `/data` redirect to their section on `/`.
 
-On the home page, `when` is the date label, `summary` is the one-line description, and `current: true` highlights the date. The longer `desc` text is kept as an archive and isn't shown.
+On the home page, `when` is the date label, `summary` is the one-line description, `current: true` highlights the date, and `webOnly: true` leaves an entry out of the printed résumé. The research section isn't printed either. The longer `desc` text is kept as an archive and isn't shown.
+
+For `books`, `pages` sets the spine thickness, `height` is the edition's height in mm, `published` is the year written (negative for BC), and `face` is `serif`, `sans` or `narrow`.
+
+After changing `music.tracks`, give each new track a `deezerId` and two `colors`, then run `npm run grooves` (macOS) to cut its waveform into `content/grooves.json`. Tracks without one aren't shown.
 
 ## Credits
 
@@ -27,4 +31,5 @@ Home page inspired by [Chris Rodriguez](https://www.chrisrodriguez.me/) and [Aus
 ```bash
 npm install
 npm run dev
+npm test
 ```

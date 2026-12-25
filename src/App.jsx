@@ -17,8 +17,8 @@ export default function App() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home theme={theme} onToggleTheme={toggle} />} />
-          <Route path="/books" element={<Books />} />
-          <Route path="/music" element={<Music />} />
+          <Route path="/books" element={<Books theme={theme} onToggleTheme={toggle} />} />
+          <Route path="/music" element={<Music theme={theme} onToggleTheme={toggle} />} />
           {/* Old folder pages now live as sections on the home page. */}
           <Route path="/experience" element={<Navigate to="/#experience" replace />} />
           <Route path="/projects" element={<Navigate to="/#projects" replace />} />
