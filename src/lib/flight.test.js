@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assignLanes, flightFrames, flightTime, pose, toTransform } from './flight.js';
+import { assignLanes, flightTime, pose } from './flight.js';
 
 const from = { x: 100, y: 400, z: -40, size: 1.4 };
 const to = { x: 900, y: 1100, z: -30, size: 1 };
@@ -12,7 +12,6 @@ test('a flight starts and ends exactly in place', () => {
     for (const k of ['x', 'y', 'z', 'size']) close(at[k], spot[k]);
     for (const k of ['rx', 'ry', 'rz']) close(at[k], 0);
   }
-  assert.equal(flightFrames(from, to).at(-1).transform.match(/-?[\d.]+px/)[0], '900px');
 });
 
 test('a book never cuts through a board', () => {
@@ -49,5 +48,4 @@ test('books that cross fly at different depths, and others share', () => {
 
 test('no trip takes longer than a second', () => {
   assert.ok(flightTime(from, { x: 9000, y: 9000 }) < 1000);
-  assert.match(toTransform(to), /^translate3d\(900px, 1100px, -30px\)/);
 });

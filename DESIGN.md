@@ -34,7 +34,7 @@ Defined in `src/index.css`. `data-theme` on `<html>` follows the system until th
 
 ## Library (`/books`)
 
-Books stand face out on plain, lit shelves. What's being read now leads the first shelf, larger, with what's next beside it, then the years going back. A list view gives the same books as text, with the one you point at beside it.
+The page opens as a list, with the book you point at standing beside it. The covers view stands the same books face out on plain, lit shelves. Both run now, next, then back through the years, and what's being read leads the first shelf, larger.
 
 - Thickness is page count and height is the size of the edition, so a book in the hand feels its length. The spine carries the cover's edge round the hinge, or shows a photo of the real one.
 - Shelves are filled evenly, with extra space and a named label where a group begins and a quiet one where it carries on.
@@ -42,6 +42,8 @@ Books stand face out on plain, lit shelves. What's being read now leads the firs
 - The order changes and the books fly to it, each clear of the boards and at its own depth, leaning into its turn. A change of mind mid-air carries on from there.
 - A book steps forward on hover, and leaves the shelf when picked. Neighbours stay still.
 - In the hand it holds still. Put back, it returns to its own gap.
+- The whole bookcase is one scene drawn on the graphics chip (`src/lib/bookStage.js`), because dozens of 3D page elements can't move smoothly. Real buttons lie over it for clicks, keyboard and screen readers. Without WebGL 2 the list stands in.
+- Books have rounded spines, pages set in from the covers, and one light. Movement is springs, so anything can be sent elsewhere mid-way without a jolt.
 - Eye level follows the window, so shelves show their tops below it and their undersides above. The mouse shifts it slightly.
 - Light, shadow and depth come from the room. Boards stay plain so the books carry the colour.
 - The address holds the order, the view and the open book. Back puts the book away.

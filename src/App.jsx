@@ -5,7 +5,7 @@ import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import Books from './pages/Books';
 import Home from './pages/Home';
-import { warmCovers } from './lib/library';
+import { stage } from './lib/library';
 import { whenIdle } from './lib/whenIdle';
 import { useTheme } from './theme';
 
@@ -20,7 +20,7 @@ export default function App() {
   // Have the library ready before anyone asks for it, unless they're saving data.
   useEffect(() => {
     if (navigator.connection?.saveData) return;
-    return whenIdle(() => warmCovers(FIRST_COVERS));
+    return whenIdle(() => stage.warm(FIRST_COVERS));
   }, []);
 
   return (

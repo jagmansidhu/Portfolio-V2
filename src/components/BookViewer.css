@@ -18,36 +18,29 @@
   line-height: 1.6;
 }
 
+.viewer:focus-visible {
+  outline: none;
+}
+
 .viewer::backdrop {
   background: none;
 }
 
-.viewer-veil {
-  position: fixed;
-  inset: 0;
+.viewer-stage {
+  height: min(100dvh, 46rem);
+  /* As wide as a book, so a click beside it is a click on the background, which closes the view. */
+  width: 100%;
+  clip-path: inset(10% 24%);
+}
+
+/* Without 3D graphics: the cover itself, on a page of its own. */
+.viewer.is-flat {
   background: var(--page);
 }
 
-.viewer-stage {
-  position: relative;
-  height: min(100dvh, 46rem);
-  perspective: 1700px;
-  pointer-events: none;
-}
-
-.viewer-book {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  pointer-events: auto; /* a click on the book isn't a click on the background, which closes it */
-}
-
-.viewer-centre {
-  position: absolute;
-  transform-style: preserve-3d;
+.viewer-stage img {
+  height: 66%;
+  margin: 17% auto 0;
 }
 
 .viewer-info {
@@ -140,6 +133,23 @@
 
 .viewer-close:hover {
   color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer :is(.viewer-info, .viewer-close) {
+    transition: opacity 0.16s ease;
+    animation: viewer-in 0.35s ease 0.2s backwards;
+  }
+}
+
+.viewer.is-leaving :is(.viewer-info, .viewer-close) {
+  opacity: 0;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 48rem) {

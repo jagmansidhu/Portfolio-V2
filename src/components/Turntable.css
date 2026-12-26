@@ -79,7 +79,11 @@
 
 .turntable-play {
   position: absolute;
-  inset: 44%;
+  top: 44%;
+  left: 44%;
+  /* Said outright: Safari won't size an SVG from its insets. */
+  width: 12%;
+  height: 12%;
   padding: 1.2%;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.62);

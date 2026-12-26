@@ -124,163 +124,39 @@
   border-radius: 2px;
 }
 
-/* Shelves */
+/* Shelves. The books are drawn on a canvas that lies over the page and lets everything through. */
 
-.shelves,
-.shelf,
-.shelf-books,
-.shelf-books li,
-.shelf-books button {
-  transform-style: preserve-3d;
+.library {
+  position: relative;
+}
+
+.library-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .shelves {
   position: relative;
-  perspective: 1500px;
-  /* Where the eye rests with reduced motion. Otherwise useEye.js moves it. */
-  perspective-origin: 50% 20%;
-  pointer-events: none;
 }
 
-/* Only the faces take the pointer. The boxes around them are flat and sit in front in 3D. */
-.shelves .book-face {
-  pointer-events: auto;
-}
-
-.shelf {
-  --deep: 150px;
-
+.library .shelves button {
   position: absolute;
-  top: 0;
-  inset-inline: -1.25rem;
+  z-index: 3;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.shelf-front {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--light), transparent 2px), var(--board);
-  box-shadow: inset 0 -1px 0 var(--board-edge);
-  font-size: 0.8125rem;
-  line-height: 26px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.shelf-front span {
-  position: absolute;
-  overflow: hidden;
-  margin-left: 1.25rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* A group carrying on from the shelf above. */
-.shelf-front .is-again,
-.shelf-front small {
-  color: var(--text-soft);
-  font-size: inherit;
-  font-weight: 400;
-}
-
-.shelf-front small {
-  margin-left: 0.6em;
-}
-
-.shelf-top,
-.shelf-under {
-  position: absolute;
-  inset-inline: 0;
-  height: var(--deep);
-}
-
-.shelf-top {
-  bottom: 100%;
-  background: linear-gradient(0deg, transparent, var(--board-shade) 30%), var(--board-top);
-  transform-origin: bottom;
-  transform: rotateX(90deg);
-}
-
-.shelf-under {
-  top: 100%;
-  background: linear-gradient(180deg, transparent, var(--board-shade)), var(--board-under);
-  transform-origin: top;
-  transform: rotateX(-90deg);
-}
-
-/* Light falls down the wall from a strip under each board. */
-.shelf-wall {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  height: 300px;
-  background:
-    radial-gradient(70% 100% at 50% 0, var(--light), transparent),
-    linear-gradient(180deg, var(--wall), transparent 70%);
-  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  transform: translateZ(calc(var(--deep) * -1));
-}
-
-.shelf:last-of-type .shelf-wall {
-  display: none;
-}
-
-.shelf-books li {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-}
-
-.shelf-books li.is-out {
-  visibility: hidden;
-}
-
-.shelf-books button {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 0;
-}
-
-.shelf-shadow {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: var(--book-shade);
-  box-shadow: 0 0 26px 10px var(--book-shade);
-  opacity: 0.55;
-}
-
-.shelf-books button:focus-visible {
-  outline: none;
-}
-
-.shelf-books button:focus-visible .book-front {
+.shelves button:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
-/* Books rest back a little, then stand up and turn to you. */
-.shelf-books .book {
-  transform: rotateX(3deg);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.shelf-books button:is(:hover, :focus-visible) .book {
-  transform: translate3d(0, -4px, 62px) rotateY(20deg);
-}
-
-/* In the air a book shouldn't answer the mouse passing under it. */
-.shelves.is-moving .book-face {
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shelf-books .book {
-    transition: none;
-  }
+/* Until a returning book has landed there is nothing to outline. */
+.library[data-holding] .shelves button:focus-visible {
+  outline-color: transparent;
 }
 
 /* List */
@@ -353,40 +229,12 @@
   }
 }
 
-/* The book you're pointing at, beside the list. */
+/* Where the book you're pointing at stands, beside the list. */
 .book-peek {
   position: sticky;
   top: 1rem;
   height: 28rem;
-  perspective: 1400px;
-}
-
-.book-peek > span {
-  position: absolute;
-  bottom: 1.5rem; /* every book stands on the same line, whatever its height */
-  left: 50%;
-  transform-style: preserve-3d;
   cursor: pointer;
-}
-
-.book-peek > .is-out {
-  visibility: hidden;
-}
-
-.book-peek .book {
-  transform: rotateX(-4deg) rotateY(26deg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .book-peek .book {
-    animation: book-peek 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-}
-
-@keyframes book-peek {
-  from {
-    transform: rotateX(-4deg) rotateY(36deg);
-  }
 }
 
 @media (max-width: 60rem) {

@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import LocalTime from './LocalTime';
-import { warmCovers } from '../lib/library';
+import { stage } from '../lib/library';
 import content from '../../content/portfolio-content.json';
 import './SiteHeader.css';
 
@@ -8,7 +8,7 @@ const { person } = content;
 
 // Reaching for a link starts loading what's behind it.
 const reach = (run) => ({ onPointerEnter: run, onPointerDown: run, onFocus: run });
-const toLibrary = reach(() => warmCovers());
+const toLibrary = reach(() => stage.warm());
 const toMusic = reach(() => import('../pages/Music'));
 
 export default function SiteHeader({ theme, onToggleTheme }) {

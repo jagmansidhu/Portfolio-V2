@@ -1,14 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { animate, motion, useMotionTemplate, useMotionValue } from 'framer-motion';
-import Book from './Book';
-import { bookKey, bookSize, writtenLabel } from '../lib/shelving';
-import { useReducedMotion } from '../lib/useReducedMotion';
-import { useSize } from '../lib/useSize';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { stage } from '../lib/library';
+import { bookKey, writtenLabel } from '../lib/shelving';
 import './BookViewer.css';
 
-const MotionDiv = motion.div;
-const REST = { x: -5, y: 32 }; // degrees: cover facing us, spine still in view
-const EASE = [0.3, 0, 0.1, 1];
+const LEAVE = 160; // ms, as in BookViewer.css
 
 function statusNote(book) {
   if (book.status === 'reading') return 'Reading now';
@@ -16,118 +11,56 @@ function statusNote(book) {
   return book.year ? `Read in ${book.year}` : 'Read';
 }
 
-/** One book in the hand. It flies from its place on the page, and goes back when closed. */
-export default function BookViewer({ books, currentKey, findBook, onChange, onClose }) {
-  const reduce = useReducedMotion();
+/** What there is to know about the book in your hand. The stage draws the book itself, in the space left for it. */
+export default function BookViewer({ books, currentKey, onChange, onClose }) {
   const dialog = useRef(null);
-  const stage = useRef(null);
-  const { width, height } = useSize(stage);
+  const space = useRef(null);
   const [leaving, setLeaving] = useState(false);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const size = useMotionValue(1);
-  const rx = useMotionValue(REST.x);
-  const ry = useMotionValue(REST.y);
-  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0) scale(${size}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const drawn = stage.works();
 
   const index = books.findIndex((b) => bookKey(b) === currentKey);
   const book = books[index];
-  // Every book is shown at one scale, so a pocket edition still looks like one.
-  const scale = Math.min((height * 0.8) / 270, (width * 0.62) / 175) || 1;
-  const { height: bookHeight } = bookSize(book, scale);
   const sameAuthor = books.filter((b) => b.author === book.author && b !== book);
-
-  const place = (onPage) => {
-    const from = onPage?.getBoundingClientRect();
-    if (!from?.height) return null;
-    const box = stage.current.getBoundingClientRect();
-    return {
-      x: from.left + from.width / 2 - (box.left + box.width / 2),
-      y: from.top + from.height / 2 - (box.top + box.height / 2),
-      size: Math.max(from.height / bookHeight, 0.05),
-    };
-  };
-
-  // Measured from the face you can see, not the zero-size button around it.
-  const face = (key) => {
-    const el = findBook(key);
-    return el?.querySelector('.book-front') ?? el;
-  };
 
   useLayoutEffect(() => {
     const el = dialog.current;
     if (!el.open) el.showModal();
-    el.querySelector('.viewer-actions button:last-child').focus();
+    // The view itself, so arrow keys work at once. Safari outlines a button focused this way even after a tap.
+    el.focus();
+
+    const measure = () => {
+      const box = space.current.getBoundingClientRect();
+      stage.setHand({
+        x: box.left + box.width / 2,
+        y: box.top + box.height / 2,
+        // Every book is shown at one scale, so a pocket edition still looks like one.
+        scale: Math.min((box.height * 0.8) / 270, (box.width * 0.62) / 175),
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(space.current);
+    return () => observer.disconnect();
   }, []);
 
-  // Wait for the stage to be measured, then take off once.
-  const flown = useRef(false);
-  useLayoutEffect(() => {
-    if (!height || flown.current) return;
-    flown.current = true;
-    if (reduce) return;
-    const from = place(face(currentKey));
-    if (!from) return;
-    x.set(from.x);
-    y.set(from.y);
-    size.set(from.size);
-    rx.set(0);
-    ry.set(0);
-    const trip = { duration: 0.75, ease: EASE };
-    animate(x, 0, trip);
-    animate(y, 0, trip);
-    animate(size, 1, trip);
-    animate(rx, REST.x, trip);
-    animate(ry, REST.y, { ...trip, duration: 0.95 });
-  });
+  const go = (step) => {
+    if (!leaving) onChange(bookKey(books[(index + step + books.length) % books.length]), Math.sign(step));
+  };
 
-  const close = async () => {
+  // The book sets off at once. The words fade before the page takes over again.
+  const close = () => {
     if (leaving) return;
     setLeaving(true);
-    const el = findBook(currentKey);
-    if (!reduce && el) {
-      const target = face(currentKey);
-      const box = target.getBoundingClientRect();
-      if (box.top < 0 || box.bottom > window.innerHeight) {
-        window.scrollBy({ top: box.top + box.height / 2 - window.innerHeight / 2, behavior: 'instant' });
-      }
-      const to = place(target);
-      if (to) {
-        const trip = { duration: 0.6, ease: EASE };
-        await Promise.all([
-          animate(ry, 0, { ...trip, duration: 0.45 }),
-          animate(rx, 0, trip),
-          animate(x, to.x, trip),
-          animate(y, to.y, trip),
-          animate(size, to.size, trip),
-        ]);
-      }
-    }
-    onClose();
+    stage.hold(null);
+    setTimeout(onClose, LEAVE);
   };
-
-  const go = (step) => {
-    if (leaving) return;
-    onChange(bookKey(books[(index + step + books.length) % books.length]));
-    // The next book takes this one's place with a slight turn from the side it came from.
-    const settle = { duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] };
-    ry.set(REST.y + (step > 0 ? 12 : -12));
-    animate(ry, REST.y, settle);
-  };
-
-  useEffect(() => {
-    const neighbours = [1, -1].map((s) => books[(index + s + books.length) % books.length]);
-    for (const b of neighbours) new Image().src = b.cover;
-  }, [books, index]);
-
-  const fade = { duration: reduce ? 0 : 0.35 };
 
   return (
     <dialog
       ref={dialog}
-      className="viewer"
+      className={`viewer${leaving ? ' is-leaving' : ''}${drawn ? '' : ' is-flat'}`}
       aria-labelledby="viewer-title"
+      tabIndex={-1}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -136,31 +69,13 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
         if (e.key === 'ArrowRight') go(1);
         if (e.key === 'ArrowLeft') go(-1);
       }}
+      onClick={(e) => e.target === e.currentTarget && close()}
     >
-      <MotionDiv
-        className="viewer-veil"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: leaving ? 0 : 1 }}
-        transition={fade}
-        onClick={close}
-      />
-      <div ref={stage} className="viewer-stage">
-        <MotionDiv
-          className="viewer-book"
-          style={{ transform }}
-        >
-          <span className="viewer-centre" style={{ transform: `translateY(${bookHeight / 2}px)` }}>
-            <Book key={currentKey} book={book} scale={scale} />
-          </span>
-        </MotionDiv>
+      <div ref={space} className="viewer-stage">
+        {!drawn && <img src={book.cover} alt="" />}
       </div>
 
-      <MotionDiv
-        className="viewer-info"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: leaving ? 0 : 1 }}
-        transition={{ ...fade, delay: leaving || reduce ? 0 : 0.35 }}
-      >
+      <div className="viewer-info">
         <div aria-live="polite">
           <h2 id="viewer-title">{book.title}</h2>
           <p>{book.author}</p>
@@ -200,7 +115,7 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
             Next
           </button>
         </div>
-      </MotionDiv>
+      </div>
 
       <button type="button" className="viewer-close" onClick={close}>
         Close

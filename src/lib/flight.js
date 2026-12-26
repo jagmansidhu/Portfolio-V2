@@ -37,10 +37,6 @@ export function pose(from, to, p, lane = 0) {
   };
 }
 
-export function toTransform({ x, y, z, size = 1, rx = 0, ry = 0, rz = 0 }) {
-  return `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale3d(${size}, ${size}, ${size})`;
-}
-
 const touching = (a, b, sizeA, sizeB) =>
   Math.abs(a.x - b.x) < (sizeA.w * a.size + sizeB.w * b.size) / 2 &&
   a.y - sizeA.h * a.size < b.y &&
@@ -68,8 +64,4 @@ export function assignLanes(flights) {
     lanes.push(lane);
   });
   return lanes;
-}
-
-export function flightFrames(from, to, lane) {
-  return Array.from({ length: STEPS + 1 }, (_, i) => ({ transform: toTransform(pose(from, to, i / STEPS, lane)) }));
 }
