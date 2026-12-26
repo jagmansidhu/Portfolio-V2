@@ -195,7 +195,6 @@
 
 .entry-award {
   font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .entry-summary {
@@ -287,7 +286,7 @@
     --text-body: #222;
     --text-soft: #555;
     --rule: #bbb;
-    --accent: #1c7a4c;
+    --accent: #000;
 
     color-scheme: light;
   }

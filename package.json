@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test \"src/**/*.test.js\"",
-    "grooves": "node scripts/cut-grooves.mjs"
+    "grooves": "node scripts/cut-grooves.mjs",
+    "covers": "node scripts/fetch-covers.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

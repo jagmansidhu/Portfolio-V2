@@ -6,7 +6,7 @@
   --text-soft: #6b6b6b;
   --rule: rgba(0, 0, 0, 0.1);
   --underline: rgba(0, 0, 0, 0.2);
-  --accent: #1c7a4c;
+  --accent: #171717;
 
   color-scheme: light;
   font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -19,14 +19,14 @@
 }
 
 :root[data-theme='dark'] {
-  --page: #191816;
-  --raised: #262522;
-  --text: #f8f7f4;
-  --text-body: #c9c7c2;
-  --text-soft: #97948d;
+  --page: #151515;
+  --raised: #232323;
+  --text: #f7f7f7;
+  --text-body: #c6c6c6;
+  --text-soft: #929292;
   --rule: rgba(255, 255, 255, 0.12);
   --underline: rgba(255, 255, 255, 0.28);
-  --accent: #7fd4a4;
+  --accent: #ffffff;
 
   color-scheme: dark;
 }

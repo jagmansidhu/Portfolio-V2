@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const KEY = 'theme';
-const PAGE = { light: '#f5f5f5', dark: '#191816' };
+const PAGE = { light: '#f5f5f5', dark: '#151515' };
 const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 function readSaved() {

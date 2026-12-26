@@ -1,0 +1,177 @@
+{
+ "1984": {
+  "cover": "/assets/covers/1984.webp",
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoOABUAPxFysFAsJqSisAgBgCIJZQDKABhcvNyVlxaUAAD+5z8wRJ3zBQlZ7gmd6/pIpNtVC4zVFstRQH/ZcBQVaf81jg4AAAA=",
+  "edge": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBACdASoIAPAAPrVao08nJSKmoim44BaJaQDRCAZNcMbThsCkvtPglySPqKg/EAD+8RXW4SjRy3s4Qc/T6bFbhMsPj6B99fn7NwfXw8jYtU+vBEyUKx1TaYzdynDgVpNGhAZZdECYdlKI0qYrr+wqpAwzCPvu95AAAA=="
+ },
+ "catch-22": {
+  "cover": "/assets/covers/catch-22.webp",
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoRwFfqgPHQnvjf84YmAAPgwQ5vSyYVFVD7EGjXoo98T+MMD9revKWNsLouqqS12HBESqz7O8xLlJdNBz3QsfBseNUJHR9DjgfwAt/bh9PA9mmzOHYhwNe58wM3UwNZYoAA=",
+  "edge": "data:image/webp;base64,UklGRpABAABXRUJQVlA4IIQBAADwCgCdASoIAPAAPqVInEmmJKMhNVs5mMAUiUAU6PhZmyrBfWHAEbzM4RfGww8rkzvteFqXCpG72bWezxC64lhgTbuyds4ADdZNzWU0Fbz+gyPy+gieujdHEBaV4MSp0QAA/vUHtmeBF/hsENUEARpRlAvtHPqYx+8Bvm5TUfnv+4FYCY68YgtLR2+yuYdtW1k3cJBk6vRg6b3rVKlcr79PRQYS8ZbAJH+aqmUCGF7YgD/Hs0GXwn0cQG1xWIErEFEWIH9vh7u7+bCDe6WAmM1Q7shxJaHIQaBp9YONP1jzxhgt1zrWi3ydWOT7R+KmSFt039TxfH2bRWFpL4PyJpUis/5uncsX/0IEdCCYFSljTlZbadXi45VhFMacZJ7H/+7chTSG7O5byl8TtXoALpOZkr2kCIDEBRW9O5UP8F0flFMB07a2kWX7wCr8x+JhhXIiFftQppwx6nabBAmLMTK/y2C6Fjl2F0xxe9DnE1Q4x8KBpWEnjs18zenrxJy2b0DcAAAA"
+ },
+ "the-48-laws-of-power": {
+  "cover": "/assets/covers/the-48-laws-of-power.webp",
+  "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoMYNcBLF/8AAhaKWGGQq9QAAPpyJc1ZJNMvG/TS/f3lMjuEcpj/CJHnP0+GnR8ck7TNCtOX2MHu+IDwCnjWQa8w8dBhAwSdVqAAAA==",
+  "edge": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoIAPAAPrVaqU+nJSOiIigA4BaJaQB2AAAi431NQBXg4AD+54v/9d4tKNf//PTP62/j/3QJu319wgAAAAA="
+ },
+ "rich-dad-poor-dad": {
+  "cover": "/assets/covers/rich-dad-poor-dad.webp",
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoOABUAPxFwsFAsJiSisAgBgCIJbACdL1DAMwK77spUTLeCxPYAAP6inA5zwfhLlPogYJLECPcUpgQLbeDNlCvNDWg/gsXBe0gGHv4+bCdYjxGr7/HVaHsav4SDYU/FZEgc2mktFcnDi1ii9j6ZV1Gfne9Pwsog2CrV7zQAAAA=",
+  "edge": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADQBwCdASoIAPAAPrVOok0nJCM0KJv5coAWiWds9EwBIEgZrlPV9mYWh+qPb2UnC9Be/IL2kuISjvfKb6ywAw6CVg4BV2dGAAD+7dgqGA+BJWrN090n6nx8k54OWRMRnQ+ZpwzxbWU6yZNhlXNV5phiMIbBZEAN1+L53wRG/zpAXP6cUOgk06xZHisM1xFnEIyeYoJGaxENSrGRWFSSrdHJpOe3oSCm2zbbdSr7nWwkV0TXl5BlnemFy5ZtNJfBc0YFneRN5LIxizIZMVoyWM+04/dyD/4+KH/RiSsVY//qSkUdh5ZkYEc8qAA="
+ },
+ "shoe-dog": {
+  "cover": "/assets/covers/shoe-dog.webp",
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoOABUAPxFysFAsJqSisAgBgCIJbACdACHgpgvkRT19k3oAAP7l8QcTZaoTsucw+MyfPBlicS0Lg87+AI4JGWGyeyUshhwbpg3Kel02LjYxkjFHorLHxTwc6aMWndMbNzDbujdpw6AndsaZgs7OXcATNAAAAA==",
+  "edge": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASoIAPAAPrVYp06nJSOiJEig4BaJZQDQGBly+zNvAuVBcAQ+7rWBC1V1FFgoHFAA/vVg6KewpngBM6KPT8nbq5sOqmnET64qQeNVV8bnszyJhG1lntbL81astyj0O8FlMq8ig/22QirKbVhUsSuTnEMXSpYiIukCsb9KE+p8PFiZrAspmvUZn5PCUdMGwSN+DvM9Xz87/mu+5Z78AAA="
+ },
+ "the-magic-of-thinking-big": {
+  "cover": "/assets/covers/the-magic-of-thinking-big.webp",
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoOABUAPxFwsFAsJiSisAgBgCIJaACdMoADS3I9YDhUAAD+3L9o/T6+IENSy86rsL7mFFg8OkT9kbpkqu01Dgkz1d2Ua2HJjNKLcQGD6ykULzSHYMPq51iOVNAQCPhWL8/tnHDqaAmY7WbrtFsREn/4Eb7AAA==",
+  "edge": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoIAPAAPrVaqU+nJSOiIigA4BaJaQAAEDdTUAV4hTAA/vHcj/+HPtj97JX/3vS1wNAAAAAA"
+ },
+ "beneath-a-scarlet-sky": {
+  "cover": "/assets/covers/beneath-a-scarlet-sky.webp",
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoOABUAPxFysFAsJqSisAgBgCIJbACdACHonN22N4F9gsVAAP68Nd94gJu86ItazWP5zZ1ya8jqbl+U8wO1lm0SlXv+Nq2jx7DriHQ67SUhInCeaFdgAA==",
+  "edge": "data:image/webp;base64,UklGRkYBAABXRUJQVlA4IDoBAABQCgCdASoIAPAAPrVKnEmnJCKhLvbd+OAWiU1YakmuFEV9LyZbeC7rhYPTkNy362eIL1kKj4aVt8ydcFJTKELXzM3kLxOknw9GYpEImfA6A42zbvcPzlO6dEgAAP7xoR+Rmnw5WO40vK/5C+y7sGIEuue83kpyYIdNDLXcby08memTLHTBt66BL/PXFBwyIBZjX6A7ETloIxZD9UO7kxJa61/v76NWWepyNpLa/GJE4GZFP4QXdDLoX6z5fgNV3hlmggy/IZvredahSuxSL4pJJvK8kNoq43bZyXI3fV/f/yFgp1+c4UtnrIHJOXQy7rXB2efGOJk+IEDSOw2L6RJcPj1SpvnC0tdfLp+wl0aK3JvWuZPEpI0H2/aj1TPqa7rKwtZVg7rO6d95Rs5Aw6dz5Sm/HzO02CAAAA=="
+ },
+ "how-to-win-friends-and-influence-people": {
+  "cover": "/assets/covers/how-to-win-friends-and-influence-people.webp",
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoOABUAPxFwsFAsJiSisAgBgCIJYgC7ACGGFY7zcxhcAAD6CTUGTUtpALG9s3sGtPMUWWne2O0XLJlOJJJY/4yU1TUOLtgX8WQ2oAAA",
+  "edge": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoIAPAAPrVapU6nJSMjJEig4BaJZwDNwBdNP2m208ZW4Pq3xLEIAAD6mNB9D4w4DYkNnzT3YrXufHvOi04JlMpv1w9U0pCaa/IfsARiNVLX7ix77ZMwxqVqHj51/Kdhfwf+RvPY3yFsXR5wggAAAA=="
+ },
+ "the-midnight-library": {
+  "cover": "/assets/covers/the-midnight-library.webp",
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAgCdASoOABUAPxFysFAsJqSisAgBgCIJYwCdAC0kAAD+7M+n/tLt/CvpLvV9BKeCkR53BZmQBn2w/bqDi1iEfV92P761kp8KdJZ4NQSzPYdF7pzMM40sb8AAAA==",
+  "edge": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAwCdASoIAPAAPrVaqU+nJSOiIigA4BaJaQAAEZ9x1mXiFugAAP7w+iv1aTSLzvJqrrgIAAA="
+ },
+ "the-art-of-war": {
+  "cover": "/assets/covers/the-art-of-war.webp",
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwAwCdASoOABUAPxFwsFAsJiSisAgBgCIJQBYdgidXBI8UCegA/uWgZOc/MYdn9JH+cH38oDA+hHBvyd/sLDoQdCJiWcRXqGn7uKjGyUnjiW3N5pI8NZxhK9aGFUKgAAA=",
+  "edge": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwBACdASoIAPAAPrVapk8nJSOjJEgA4BaJaQDUFAj+RTlOdlA1AEGnr4p8AAD+9FyLtv+N12I44AScmhXON5TCnOcjIHn7zvkfY8utxX8nIVprq1QAAA=="
+ },
+ "how-to-win-at-the-sport-of-business": {
+  "cover": "/assets/covers/how-to-win-at-the-sport-of-business.webp",
+  "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoRwABb3oOVYfwH+sqAA+Qjw55V1XlKygw+FuSxK/INU5hP+ZXoooltYKZvfApt+T7XTbITEX/l1PYDAatnZyA/vAR5oAml2uRyt3KaRUWjkpPThKwIGY9vICEiGo/nYCIqzcOcGo0L6VCT7KBQeC39QuIEl+HmZqccXF/0Zv7xvAmj7OSaTHAAA",
+  "edge": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBgCdASoIAPAAPrVWpU4nJKOiJmgA4BaJZQDQFhB+AfkBrcfAPyA/GaYgW/+AgD7CMRN/jwZChZ1lo8z7wAD+7l4YZpF4/X9Np2u2paJy34Bbi44mib5/4oqan/Q1GOMXgZy4EX6mn3HLYf8bY8vLPXIRMvHshimk/kMsX+LUJLxgT/CocjgA"
+ },
+ "the-psychology-of-money": {
+  "cover": "/assets/covers/the-psychology-of-money.webp",
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoOABUAPxFwsFAsJiSisAgBgCIJZwDImCIAQGeFULrdSCJTMMaAAP6UIobniaDz8yXBVclq9buGSK1lPWsS+0C3ruHRjRtBaYNMLPYRaVgI9DAA",
+  "edge": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoIAPAAPrVaqE+nJSOjIigA4BaJaQDR+AcUNQBXiHJmAAD+8EXWrrUbiVJa0e6fQeKaYGJDUWw5VDB8qsTvPEqxEcAAAA=="
+ },
+ "read-people-like-a-book": {
+  "cover": "/assets/covers/read-people-like-a-book.webp",
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwAwCdASoOABUAPxFysFAsJqSisAgBgCIJQBOgBDoRCGjsa2AA/p1AeJz1gMBQzocqEQFqlqDgRVKset5bWMkXjunxNPtfPvXuk/4MdGmUuERrUrthFh/b+AA=",
+  "edge": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoIAPAAPrVaqU+nJSQiIigA4BaJaQAAEDdTUAV4hTAA/u4KZ22WiUD+9y0Uc5DaUqBAAAAA"
+ },
+ "animal-farm": {
+  "cover": "/assets/covers/animal-farm.webp",
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQAwCdASoOABUAPxFysFAsJqSisAgBgCIJaAAAUOVRXOFz6SMAAP7ANuv951dA5fjR0o8V6uU/CmhmBHCSXHUcGMd8PFSOgur/JOCWDBSdgNb5pAZseRZYULjzfbhyw8Wc4Rzqms/dgKs99krwqLsqQe34AA==",
+  "edge": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoIAPAAPrVWpU4nJKOiJmgA4BaJaQDSNBSWrIZZvDYx3GOrAAD+8Nb9a1/n3oyvzN+Jra7Xevb/umX9U3mKznvwkAAAAA=="
+ },
+ "unscripted": {
+  "cover": "/assets/covers/unscripted.webp",
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoOABUAPxFysFAsJqSisAgBgCIJZACsACHO/xZh/HmoAP7jhKWgvTzCFD/A26JUlRT3betCbhdExSddQw5Gfw3QrVdhtJoyHQoa7m4b42hZ+ISXO6AAAA==",
+  "edge": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoIAPAAPrVapk4nJSOsJEk5gBaJaT59ISIB3gh4IbJKjvva7NB5uv2st3yAAP7x3I7Zr7DEnxhNJHx/VxU9JE85R9g/qcvT9PudEhcnWwCfcsmcV/FPcjXBYlLE20x/ryOsxQ64QAGdVSDZZI1PwetY7N95xnNwQ7BFl0419JrGncCrsslqZgrAAAAAAA=="
+ },
+ "the-log-of-a-cowboy": {
+  "cover": "/assets/covers/the-log-of-a-cowboy.webp",
+  "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAwCdASoOABUAPxFysVAsJqSisAgBgCIJYwDKACHDf3bgAP4T/QmhVUkKeT3eTVmdXaql/0v6Q/v8UAA=",
+  "edge": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBgCdASoIAPAAPrVOn0snJCKnqrZsyPAWiWc7fOcAyMgl5wBoLPXhYRIJuprNHhJ3xvt4ZBnPTBaYKWAA/ujH8L5lv8yROgEr4kZ9S1SZ+QdvI8NHjxOy0F6+suZOppBhvwTB574ht8kkgaO2r9uOX+FW+lwe5x7t8oWrGshwEtZlFf3MWcy5N6cIWyGeFb82L9bkHv68jkV72+97UMwfQBtDfcyZLSKcKgYJ/LTd9X7Rvc9jzg2V325l/aTWsxKBqn6Xo9cFCqZ8AAA="
+ },
+ "the-paradox-of-choice": {
+  "cover": "/assets/covers/the-paradox-of-choice.webp",
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJZACdMoABkNglfSoJeoAA9yyuomYiAviY05h8Jk78s4ImNh7WrZ4OAwzWa7TTSE4z6TUlco84fnKxAe1SVLeRjlzqn0RXxwFy8n4mIRkD8Ei+Q69C/+RKVgYQf/Jhe3Wp5DpXAAA=",
+  "edge": "data:image/webp;base64,UklGRrQDAABXRUJQVlA4IKgDAADQEQCdASoIAPAAPrVSnkwnJKKiKrZsAOAWiWQAnTLoO5fceYJVf0u3Sc5f+Hep24Hpz5/9vBf278gPOWu+olPBn3hAVf9lxjaTtoz9rVH8exdsPVTNB/lb7doCxVpMWNq1bqPQJWzC84myVRX099+n93pdvEThsEOfimuTmVzHd6OLEetRqsmFXwBQ3HJU6q5iLfndSQyAAP5qSTjm4n71DfKvAtB+07z1H8pg/tov7CW0hj/xYCnBnwLngYXTvwKrkf7Hnf0yKyiQAiM2ZOAQLamA3JZFc5uyLJORXtvHuPLxMU/p1xk1xeQgZ49xy1UVUpWybcvQeHkfpjdx9XFL2rhZzpTUfBaQkHBnV7GV12pz9fjqRsY8u32MrWKU6LXOsZVeFxoR2SwG/AdyL9OWJ2blKj4IHrYtKV8YEPivZQoSBMZbPTUpFzz2QO7qDK5NrouCNVz1bqQVo7ul7/BMCo0gOKA4xR+BOkJAWgdtbfUDjPYbLGoR4Tp/5/HqsLFtfjdvvG/zDt28W0ms8v1FTdE9qHIP8dCX+Vneu2ObBZz9L+AKhvd/zvzLfrtt93LIIv40oi9aFCoX0vwOytlN8TPDSbnzTDB3ogQ8e4FPekvxyy41lHWd0UtQu1EWPMce3MNnL56doTiOKEgVVoucur34LSnyzSHPceEdjN1jeJz6RzhtLc1sjEv4ibEpgs013yolVMLWsQ2BUXjz1imzYkHbxyHTaHrhI9RJc6LhM1MfxKdF5QNsXFqXJYyINorq1+HCqnBGQNOX87HoORy2FpA1oKXPoQijQdfJZiKNy7wdizeQakvw02ysTbjyZmB9p1d19h6LP5Yr572Ey0JKLjHlVUE/uvV0iiqaCYVZiwuCU8fYPzTkgoc0Zz2AbisxPCGKLJsYJ8n7T5AjO3Vxd6XWXe1tHNgI1dSDuzOeO6vc4CpAcXugVWabFUEg2qhLM3+risS8p5kvWwIPNo1+M14Um/kR7A8ZDvlNpg1HYgcKuL3jsKMYyADSwwVuIfj6G8D53AQuuwwFsIkRmKKTfLtH7sQpLFjPbK8gdb3PAXtfhrT2fDBWphBxKwwtm/6uF61cD3yoGb7TGjI4IozdqFHK0atDn7nXYMp1sqoy76kIO7P2HfJil+pxSp57Noec8fp92uDz3UjIuWwrToO/t9qv9uZYEU4QCsidIuCQ2m8SPK2Fopoqb0qRQeD4pm5xLe7nQU1WYxO4N5nkBATc39+IqPwAAAA="
+ },
+ "the-count-of-monte-cristo": {
+  "cover": "/assets/covers/the-count-of-monte-cristo.webp",
+  "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJQBfnAul9QWf//wbtQIAA94OHb3PRykAR3o/cdWSO9oc19KJeiQJxc/sMe5HKBAY3EyZYy3a2qcD/rUIWl2Qh3Qge3p6NeQyvtRkdv9waYAAA",
+  "edge": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAACQCQCdASoIAPAAPrFMn0mnJKMhMRYLaOAWCWdqoFhStOdinp8AlgSrFGhy9sH40bYhCA5aahtX4cAOEL+b/61HfNc/HF6s6DE7UxGGarCqcRU+zJZAAMqkztnW7IP/gcOkJCVHDX8jSa9Gdd2X5zV0ixw0kV2QwhB2CqacsaeSRyoGZ2fGVH//FgG4uUqCBEhgxfZegzBVWNy51jd5sm3kdIQBBaqZ4MJY0xrlfPABgqBb0+0DRQR8kL6zYowWYHB1NPhvXOkPexCvSbLpbs+bsTDAeenI9+eSzOI6G0GqcXL5aDIMB6WLPwpqDFS35rpFYS+nW1m/wxhGfVlYi+PCxq+DqfcCCC+b4WbKbVfjNYMebiuC6QAAAAA="
+ },
+ "atlas-shrugged": {
+  "cover": "/assets/covers/atlas-shrugged.webp",
+  "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoR3A8AB18nevM/OZlBHtEkAAP6pgNAzJb6AcspgmzQD4pJMHpugbEVw21XM5TBZa8kBtSzLeNOG7nfesHP7bKRFWi62KSTo+54XPPE1e7Jm7ZXi5rwJsoG0RSZK9rdLRJtLwAAA",
+  "edge": "data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAADwCACdASoIAPAAPrVInUmpJCKhMRn6SSAWiWMAomHM1R6DAOuIOuYQMBnE7gqRS66AsB7sTeDSqA95dVyMyKvlVMoZlOngQgz9LtnxOCcogAD+7+OSma+/Ve5niCiut9zmXnIU77v82vkL/jjqBEfzPVxys8c6ARpi2jghENcPEnxEm7s1oTebgezxByerIV9u7DTRzmFfHgwXSOH6FbFslgyOsMR73DKOLdC5z2L5fozG8AgJ5EOuzRR9d/xs/a7XudgjKo1qj1i7Mvrt4xFJv33BSy/io+tq9dUZD5KVt+YbIt7OorujyysQ+quOca3WQFLBkq4l86r61Eeug7VD92Pg+sp//dWJ1dgKsvU9H2eKYeGSHzvvqBKagqXCo2er0g9JlBgoAAAA"
+ },
+ "the-four-agreements": {
+  "cover": "/assets/covers/the-four-agreements.webp",
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAwCdASoOABUAPxFysFAsJqSisAgBgCIJbACdACwiAvQA/uNAbj5xs81Sk03LyoJOmWFX7wE6IMJSHLV+gy88VVnOB51aF3fOCsbfBjqHYLkUxYHL0ueOkUEdi1kB6NpuvF9oQAA=",
+  "edge": "data:image/webp;base64,UklGRvYBAABXRUJQVlA4IOoBAADwDACdASoIAPAAPqFCmkmmJCKhOZVdUMAUCWYAtG3RVb4i/lPMiqzcfBBpaoEr6mrm75LDjkU5wMiZXcfhNImPNGcHhM/tJHUFMHS2WGsSf9dRulJSTsM36RhTEUO/f4VTTPj2meU4txyx6WMLWX4AAP7xAHSumZ0H1r9ocJZFz2/4IIQQgf992ff73kZ/6KStM9BfG3a4f+YKxd0UcUPP3zwcNuhxeepxdZwY5Cw1BENA2TXvWI5TSWa0Nl909ZX/v6470p5mDPFziK2dw8m7R7Gg/uLnFxBhXfvrZJ6hdes2GqsAV1rMk7BgHTwmh5Kq5yLIWuyfUZTU68iVBNLdRcMh9wg/XGcV7km7Ma7lCZh/8EoToCRxZMnQrk7PxP8YQTQsi8nIFid5HGybPdR+PgV5UxfZ+Ce19B06PyOQXUFSzXKJTLDqUufdaaEMumoegNo96hZsLUjwuKFtMWgJvtr69qEuQpMk2eEYI+x9AcNyX2hDscec9qIHM03AIy6/kb6Tv+la3cAns+BpUU6UnezMBZu+XeJnXvN4/yeuPK9mfTB/Rq5tXKRV+MMRocgwCYMIgJzLjRSaGSd94/qhgo6foG5hmTmERNzm/T/FXubvOcm4LB1GFF4jZimkrZNuHid/C8CB7DAA"
+ },
+ "the-little-book-of-common-sense-investing": {
+  "cover": "/assets/covers/the-little-book-of-common-sense-investing.webp",
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAwCdASoOABUAPxFysFAsJqSisAgBgCIJZgCdACzbPuAAAP7ausjUbo6xHuWikV/4IL+IL8QVJx/dWQrLL9bNZU/RkJesI0RZTKYNTuzZ8O3Zs+YZgAAA",
+  "edge": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBwCdASoIAPAAPrVQpU2nJCOjKJv4AOAWiWMAzJIcP5/mf4wVG3t4f44AkUSY0210V6RQ65Rq3aT8ZvNoWvpgkp8AAP7N9oeV12QqOSlV/zk/YowBz5DsDX7gLjI2E9cDkRyQAEew1bE4GPi1+es8px6Ietx9PPejt4TCKGSefL+whDxLlZN5Uj8tG/46yNO6rhu//BJ+4CwmjLhHkrWQoorIlzJsM3MDNJIAAAA="
+ },
+ "margin-of-safety": {
+  "cover": "/assets/covers/margin-of-safety.webp",
+  "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdBHAAqsjWc46kL9t3DdAA/rgBQs5AA9a1znAk5AO1gbBKtTODuQWRmLKmW1eL0U5QzFN3DlaoFa3M0M+yqay251jjCMgNl8NjZcd/O+RIy1QIpV8JiL+MpB2ZYix/8mcvshgAAA==",
+  "edge": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBQCdASoIAPAAPrVYpU2nJSOjKJgIAOAWiWcA0Ob1QEn6LZzf0mmMe/XVS23PY2HTHpinj00AAP72NBW0hGjw2+WCWMIruV231zZsaPqgV4nbF96rnYCrPqf4kVIDBGNzb+pwSJiJgFFF2tNtuHnk4AUdYgpl8rT7YICb/j8XfIiqxoA1oLYfoAA="
+ },
+ "the-lessons-of-history": {
+  "cover": "/assets/covers/the-lessons-of-history.webp",
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJZgC/OCHrTXXk24CrNAAA/qsBhzvay/C6P5XLbIlCXH4fLczTu8wP2bI9zzpc6BzKq6sQj0gXKbLI74qw/4fE0HwAAA==",
+  "edge": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoIAPAAPrVWoUynJSMiJE2I4BaJaQAAMNfUbcDcfofmMI0tfYAA/elVcf5UNZfgZgm5O2Op9JSAhW00GVNZqLxEg0DQR+aJm5EAAA=="
+ },
+ "the-war-of-the-worlds": {
+  "cover": "/assets/covers/the-war-of-the-worlds.webp",
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoGvzAI+h6G0pm8QdmgA/odAYz2E00uR7rvPW06AruuG9bZc+09mqmMRHNnSb1sxtcOg1flRDKXPW1efSc3U77KmddQDE5KX8XoFbYi2N2G63t/uWhFSCSXtE88JF6fOstnYYqeodgVBWN4El6cpC838Ux43RERgvu4vxQAA",
+  "edge": "data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAADwCgCdASoIAPAAPq1KnkmmJKMhMRYMkMAViWIAvJs0QslYxmudOLp6/6AchTz+A4LCNPcKSHoyykS6ulAU8ypfmiCaR7Fvqv8Ktn4j3h9mJIOsDAqkQt+fCzI1ODzdSMAA/vt86RCL432idEY3YMuwFwKEDhE1+fj/FhNzr5BTb6nHbh0XvQ8uQ1zzKNgvTf9hX1nZET5p1sTbXiAyzoVNYXJSgyrRPIVW/xrzRnWjAFfRCgbWe8P716t2Ee8dd/c72zkYH7Il/RDvwI6wnlEcFcvFLUzO31KomgPjmnjKGSSVoCKtp2nYIZeSsq5ji9ciwod7kQkvLKrKokZUxARS7FndMAV3m31wqsKMtUy4bkfHF4H/tNiUNo+sJkPZS+eHDX2DpzTV0QQJZd/K6OewXOmyTLx6mnpEnqe6s40c+VILKlND47vpQYOQioxxDsSouom7ztJUGwDsNzD2ok3l2u3Fz5t609bx6bEka+mW9Q1RDKSCmKwA"
+ },
+ "the-iliad": {
+  "cover": "/assets/covers/the-iliad.webp",
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJaACsACHfewdsG7RNLoAA/ujHU7uRoUXn2sgNt0akQvpjJddm4qJZHtjrTfu8rnCkx4EJGfQOGiKq+OUFPq2V0iOpe6aOfJV77ZYUKA6EhtuQsMyfl0A2V/oHf6G6IYAAAA==",
+  "edge": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADQBgCdASoIAPAAPrVQokwnJKMirvSYAOAWiWMAyjQiBMkWPzzROnGb1j4U2msJDZQyMU7lBtfnKqVmaoBidiAA/vS9pAeS9sph1lcvTFNaaME+el54Ktd/zU3MzbuwxdkNR4PgAyqJTks2a3UUP6SEUo9ujEeMmA35lio28srMPVhRofM/Rmnow66S7WcwcNul7Ev1wVTxWxTdTJxlAe1xpa39/IClS9JROhzT5d5qBrVITi16tpXQ22eqRAHYe7vmJaYDxsXh9TdvuJenh9ij7eZgAAAA"
+ },
+ "the-odyssey": {
+  "cover": "/assets/covers/the-odyssey.webp",
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoRwACnVjqdIEeBgAPecgxv94SLLJWMcRIVcZA7B/CD4g+MxGvpcZ8yeigjwX/vXa9WmPVpz1Vh9FduKCAAAAA==",
+  "edge": "data:image/webp;base64,UklGRsoBAABXRUJQVlA4IL4BAABwDACdASoIAPAAPrFKnUmnJCKhMzVaqOAWCUAWpDQqs85x6sBP+Pvuejfmh+njniCcVFAV4xA8i+OH0QDbjQydaTTspkm4zgqjcjgJDHoZIRG0rUhqvx19FyYZnaajX6pdjtPfA5VBgMsQJ4AA99PL30Q9/kmiIyqsQa2S4qHl636fsM6SOp7KAYlbLWHefpty5uYQ6tRzvKg2AXt3Av6ifZF2KwqTBno9zNEWgutpmSj5gWS2Rm70cRqHSK5bX7dlvuj41x7bjLxvRBEaRF3U2Pbkp64OJCiOuVVdyfrGm6YyCV3IGtYaHPXXB5Z6Jo/l7TClTASh0lS9UCzv8DAsk0mvd6MdVhc8dBt0R5PTOwQ6mccdHr7ifSTM6SGm3BcyW9qOWl8aaeMraBePqT5sG4R5Ax11RAVNTPvNTVDaE7EcuKpisPkU+8mEvx16tBrD6h9+RUKoM9cTAPDdzyE/VRLSkZP0eT6vP+pt/Cak1tDYuocku++2PZQQx6mVG5qFGeC+aZdnUMxE5Fuyrtk8DXZsXZIBsam7x+YdvCjQg79KA6fjI5CAQ10toXDHIbPqDT8cmjr0BlJ4ZSFAAA=="
+ },
+ "the-call-of-the-wild": {
+  "cover": "/assets/covers/the-call-of-the-wild.webp",
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoOABUAPxFysFAsJqSisAgBgCIJZAC7ABnlX0v+TjIvnwqAAP7p94R5qwuws5O04l8r4YlEZ+YyNdJcw0t8CVnLAgyUkcrSuzj1MLS+J0DWfEsow5M92l7IavIIGkJ6Irb/PvP+8WKJ/06ITXe7Eo9AUHAC9nKt2dyada9KwAA=",
+  "edge": "data:image/webp;base64,UklGRh4CAABXRUJQVlA4IBICAABwDACdASoIAPAAPqVKm0mmJKMhNVs5mMAUiWMAtDITV/6jUgCjIyJp0e672HRjLtaPMnCEzm36UOOzRE2BYJYCiuKF52aNc1mgxTm2QRClPJcP3paLRW2oFtTZhCeHUR4z70sAoHpN1+2SS0AA/vnsynNeKoiEIKXCddHzHboUNY3FCaVHk031/UkDgz+Rj0F6BK2dvDppw5kJAdPNMJntqXzjTCZi48VaQLK0yD4oiMN82Q9DP79mzhyzVP0Qus0nj13CcraCYloMnxPn+SOgDWzEvI2mntvz+Cs1mkha3lNV+8CH4S2VB9Z6JhqmuxGcGaAmJ9oGXcdm3f+rzhbllKtO3kvK9QeemvhSWEqbtG6wnsSCGonrHbqNHyTTSti9sVh3YjLfb3DHHq7NClHpFBHFM9A4YYDQT4mvoYrdyguOnxrlhYZU40DY+uQRBMlk3OOkxCZoVnt+EtJHgk0kbZU3HTNesy1Z/34P/1ZG/b3DGoE8uq9ywztjceX0dTeQevCJI/b3cTpjDFcosF58PnAFKpwo83UI+BoWJ7t3gjcbmQ73FC4VCagQ3n5jjX5F/zeXOWZQG2Pacw0swyBlLKOVuRiWbAf6hV80IaYxHyBXnjHNAAs7bBXZE9QtxFo0Z4r1dlYz9RlAIb4z79QzZE+X8hfU3iR53PQNab09bc/TEFIMEd5JbUQninvitsGAAA=="
+ },
+ "city-of-thieves": {
+  "cover": "/assets/covers/city-of-thieves.webp",
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoOABUAPxFysFCsJqSisAgBgCIJZwC/OCHT7u2/YkEQW8aIAP7i4ExpjnAYGEyWM0ddI3Ueh3hncKyWARerB+DiDcJr1zCMNsQzn7835CtrN3VCQAA=",
+  "edge": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABwBgCdASoIAPAAPrVUp00nJKOiqJgIuOAWiWkA0M3cDF9NEWRycul1QijxW9jsOUCCUqCSUNl2kz4h5AAA/vPk05e4BBM6mKz4zwksT/mXVHwOqfC9jK1hG9opNxk79iXx/Db4uLHafyP+qN14fIM89GfBM18fdhfpJCiQZLxnile2FvcAY5Tp9z1gCteDl2uoi0GOpx2bUclrsJZUNGgeFqNOS3XDUdmDmDTfIyXeCcNiyS0TdQI2N5Y2s8GtpM6zhimP+rcfeusoAjdSu97jUtTZVoNofKNVTQ5bm7Tms/aU3xAdkAAA"
+ },
+ "designing-data-intensive-applications": {
+  "cover": "/assets/covers/designing-data-intensive-applications.webp",
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoOABUAPxFysFAsJqSisAgBgCIJZgCw7CG64IMcl1ofA34gxAD+axBAX+3j/jAvP0aj/Sdw4iwfxRo2kOotygZgpO9uto5mvziYhEYL4wAoJ7fyNFd1CKOYKDj6saDSMUzMZjDdz1SDLFGtPfe61YI9qAA=",
+  "edge": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAwCdASoIAPAAPrVapE+nJSMiIiiQ4BaJaQAAEEn8F5/pWa0QcQAA/vTh92ZRl6Z32tIAUPVGgAAA"
+ },
+ "less": {
+  "cover": "/assets/covers/less.webp",
+  "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJYwC7ABugoYwfzekhr3AA/tObQDBTxBgF+A3vS9kiZ2ddn6XJjD0TKCxKuWCOfnucikOkmvZ/4FBhgor69vfNK67ek927V3kgLAAA",
+  "edge": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoIAPAAPrVaqE+nJSOiIigA4BaJaQDTYAcUNQBXiFxeAAD+8Au/0l0uPB5C1HMgAq12ioUMYWIHqfagAAA="
+ },
+ "east-of-eden": {
+  "cover": "/assets/covers/east-of-eden.webp",
+  "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoOABUAPxFysFAsJqSisAgBgCIJbACdMoFWAASL1mGd4QCVuCIBgAD2Cr61UmgiFovUG+V+S1yxr/xrnPuFa432BiLizoy430H8KmKx6eRrs+uF+gGHwm1H/PwzRjHd29luEVQvBZildBgJmTYVtkbWMK2/VqPCWgAAAA==",
+  "edge": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoIAPAAPrVYok8nJKcjJFgIoOAWiWcAzrAHUz9g+Dx5xAaIK7jAAP7QyvuzWF7Rz+Hdzde+56OqRtp/89msTpzLUt5WyyA9wLH34fjqVmPQoO4M1eVk6LQAAAA="
+ },
+ "demon-copperhead": {
+  "cover": "/assets/covers/demon-copperhead.webp",
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoOABUAPxFysFAsJqSisAgBgCIJR3CHADeAEDNhjfgteAAA/uaTCLO7dEX/Me0xahjeIGZX3USLxaJNwQTiL5zfHa4XZiERtTVZ1QlypAiPZp5COpIAc+sjcgoa5J7cbKmy3kABPkyuV5mbJs9N4O/mfr0Lk+AA",
+  "edge": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAABQCACdASoIAPAAPrVUnkwnJSKlKJv66OAWiWcAz6Ag4iS/3b75kRvKgvZWozIjUNbpB9PXmOrYVbnRJCkBo0lGtDx3U0UT98fDnIgA/vfkTlWXOPCypVnbky6D4uHqwaYQW1AI0PUsRCU2XGNdaYS3xJiGBLf4WhAWoKzf/1iA9NufTgbI11lILe09c+lFaoj7m2ED+CXJfdLtXTHCqQ2caN8UWKf9j4nRlMMR5hJtJ1jnaU2/62FZyF4vhe0u5KpJmH/uuBumCtepMWXQZTmx5ZngjcPcfkxzmFSQqbiIx0wD0RXvHD4CZrbvQ+/5GoyG1U3naB5Yv8oi2GO71AEEsAAAAA=="
+ },
+ "algorithms-to-live-by": {
+  "cover": "/assets/covers/algorithms-to-live-by.webp",
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAwCdASoOABUAPxFwsFAsJiSisAgBgCIJZQAAW46GsMd9gAD+6wndF6iDfqxB41A939Rm1Elgl7pqoiTruLG2kzHmZnFuiXup35l+FwAAAA==",
+  "edge": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAwCdASoIAPAAPrVaqFAnJSOioigA4BaJaQAAEDdTUAV4hLtlIAD+9OH3ZlGXpnfa0gBQ9UaAAA=="
+ },
+ "stoner": {
+  "cover": "/assets/covers/stoner.webp",
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoOABUAPxFysFAsJqSisAgBgCIJagCdIHACpGDbjdrDRL6LAAD+E5TiXoeJSRCQ2ocaq1swbOLaIrZMWJHpqOB9WCvk/tZbVgseiucFcvXdZwUtZV4B5Jb96v5bmJsRMf/FfP6SWyt0GzpZxL0q3ItDeqOXZJ544AA=",
+  "edge": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABQCACdASoIAPAAPrVMn0qnJCKhrMnI4BaJY2tPVZ3jgaF+PxJ1e9eHqKnXPjTRVVsC3F5/Swb5POXbO2I6uyEUdbOZEnaRSnMH/AAA/uRBUARNNWZSf7m9kfjmkOVNTMqoDNjJfuUQ2SWFHQpV4nlfsMesZMAmhyTp0+x5sH/spaH+Gc7oqQIXLQlPkHEauoY1kG4E2nSORheP68/sXPYlDz23g+fwicA8YSF6Lq2KnkAJfo40z5D6NRue1I10AEb3vcwiw7J282TXdevNLlZ8oh1tP7RpvC2nvWz4JsRtqVo+7rmT4YEiBevoAAAA"
+ },
+ "all-the-light-we-cannot-see": {
+  "cover": "/assets/covers/all-the-light-we-cannot-see.webp",
+  "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoOABUAPxFwsFAsJiSisAgBgCIJbACdMoACned08P11+T4AAP2aRj15KA25bOmWFOdW45YpZjeMU+XK3wecH63BJuRxMS2WMYh3883xzHxUwDmb2bJYrZleOQCfPq8ybS/488AA",
+  "edge": "data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAADwCQCdASoIAPAAPqVEmkmmJCKhNVZuYMAUiUAWhXvpcSimP0B4/VnwxMhhu5D4dkLCzsOhzTilVYucPpaFknBIpz0vFwFR/YdxxYoYIMEyaKZGwteP/B/QAP7w0EZrT/MUV/FyI9tP9pjEGbpdyG/vmL4yFFGqxCwUjiMIawEEgVgRMKftJ3JqqcNjJHzxNRna7lMADy4yZK9LSlVrKcHoy74veFLXicog/oJIw2D/wj5cJI9xwc4qSuBZMgFFgJXsgfPTkoS8J3vMksT2f6c2te1UDr8zL3DweczYFijeSyXMA1N5BkXHzZQAJ74n7d4HZ+EoTFWTk6mP7WmHofiW3qoz/5Eur6tW9fyamTAg1CWvAb3twcqx8v4/vvgSat330Ob4xLS0XWPTiGDKSkHqbGqovuq84NkF0eGRl7dV/kZYRSmtk8Lu/Q4ruBxJDtyaAab8gafGdNBzvU6fC9ldgAA="
+ }
+}

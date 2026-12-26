@@ -1,16 +1,27 @@
 // Tokens first: page styles (including print) override them.
 import './index.css';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import Books from './pages/Books';
 import Home from './pages/Home';
+import { warmCovers } from './lib/library';
+import { whenIdle } from './lib/whenIdle';
 import { useTheme } from './theme';
 
-const Books = lazy(() => import('./pages/Books'));
+// Enough covers to fill the first screen of the library.
+const FIRST_COVERS = 10;
+
 const Music = lazy(() => import('./pages/Music'));
 
 export default function App() {
   const { theme, toggle } = useTheme();
+
+  // Have the library ready before anyone asks for it, unless they're saving data.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    return whenIdle(() => warmCovers(FIRST_COVERS));
+  }, []);
 
   return (
     <BrowserRouter>

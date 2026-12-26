@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-25T23:41:25.293Z",
+        "reason": "Claude: Geist is the site's documented typeface in DESIGN.md since commit 9be5fd8, before this work"
+      }
+    ]
+  }
+}

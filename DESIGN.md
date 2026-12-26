@@ -14,7 +14,7 @@ A résumé that reads in one pass. Plain type on a plain page; the work is the o
 | Lead with proof | Name, hackathon win, live products and contact links fit in the first desktop viewport. |
 | One column | 40rem wide. Dates sit in an 8.5rem left column and stack above the entry on phones. |
 | One line of story | Each entry is a title, a one or two sentence summary, and its stack. |
-| Accent means now | Green marks current roles and the award. Nothing else uses it. |
+| Accent means now | The strongest tone, white on dark and black on light, marks current roles and the award. Everything else on that line is softer. No hues: the books, records and screenshots bring the colour. |
 | It prints | The print stylesheet turns the page into a one-page résumé in either theme. |
 
 ## Tokens
@@ -23,24 +23,28 @@ Defined in `src/index.css`. `data-theme` on `<html>` follows the system until th
 
 | Token | Light | Dark |
 |---|---|---|
-| `--page` | `#f5f5f5` | `#191816` |
-| `--raised` | `#ffffff` | `#262522` |
-| `--text` | `#171717` | `#f8f7f4` |
-| `--text-body` | `#333333` | `#c9c7c2` |
-| `--text-soft` | `#6b6b6b` | `#97948d` |
-| `--accent` | `#1c7a4c` | `#7fd4a4` |
+| `--page` | `#f5f5f5` | `#151515` |
+| `--raised` | `#ffffff` | `#232323` |
+| `--text` | `#171717` | `#f7f7f7` |
+| `--text-body` | `#333333` | `#c6c6c6` |
+| `--text-soft` | `#6b6b6b` | `#929292` |
+| `--accent` | `#171717` | `#ffffff` |
 
 **Type:** Geist, 400 to 600. Body is 15px; the name is 22px and the largest text on the page. Cormorant Garamond and Barlow Condensed are used only on book spines and covers.
 
 ## Library (`/books`)
 
-Books stand face out on plain shelves. A list view gives the same books as text.
+Books stand face out on plain, lit shelves. What's being read now stands in front, larger. A list view gives the same books as text, with the one you point at beside it.
 
-- Thickness is page count and height is the size of the edition, so a book in the hand feels its length. Spine colours come from the cover.
-- The order changes and the books move to it. One set of books, never a swapped view.
+- Thickness is page count and height is the size of the edition, so a book in the hand feels its length. The spine carries the cover's edge round the hinge, or shows a photo of the real one.
+- The page is simply there: no entrance, covers served by the site and fetched before the click.
+- The order changes and the books fly to it, each clear of the boards and at its own depth, leaning into its turn. A change of mind mid-air carries on from there.
 - A book steps forward on hover, and leaves the shelf when picked. Neighbours stay still.
-- In the hand it can be turned by dragging. Put back, it returns to its own gap.
-- Boards are plain so the books carry the colour.
+- In the hand it holds still and a click opens it. Put back, it returns to its own gap.
+- Opened, a book shows a title page and a library slip, stamped with the year it was read.
+- Eye level follows the window, so shelves show their tops below it and their undersides above. The mouse shifts it slightly.
+- Light, shadow and depth come from the room. Boards stay plain so the books carry the colour.
+- The address holds the order, the view and the open book. Back puts the book away.
 
 ## Music (`/music`)
 
@@ -51,7 +55,7 @@ The record is the chart. Its groove is the song's waveform on a spiral at the re
 - The ring is the live spectrum, bass at the bottom.
 - The page takes a wash of the cover's colour. This is the only page that leaves the shared background.
 
-Both pages respect `prefers-reduced-motion`: books don't fly, the disc doesn't spin, and the groove still fills in.
+Both pages respect `prefers-reduced-motion`: books don't fly, the room stays still, the disc doesn't spin, and the groove still fills in.
 
 ## Don't
 

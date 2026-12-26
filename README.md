@@ -20,6 +20,10 @@ On the home page, `when` is the date label, `summary` is the one-line descriptio
 
 For `books`, `pages` sets the spine thickness, `height` is the edition's height in mm, `published` is the year written (negative for BC), and `face` is `serif`, `sans` or `narrow`.
 
+Spines carry the outer edge of the cover round the hinge, with the title set over it. To use a real one, crop a photo to just the spine, save it under `public/assets/spines/` and set `spine` to its path. Otherwise `spineText` changes the title colour on the art, and `plainSpine: true` uses a flat `spineColor` where the cover's edge doesn't suit.
+
+After changing `books`, run `npm run covers` (needs `brew install webp`). It saves each cover from its Open Library `cover` link to `public/assets/covers/` and writes the previews and spine art to `content/covers.json`, so the site never waits on Open Library.
+
 After changing `music.tracks`, give each new track a `deezerId` and two `colors`, then run `npm run grooves` (macOS) to cut its waveform into `content/grooves.json`. Tracks without one aren't shown.
 
 ## Credits

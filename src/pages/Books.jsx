@@ -1,74 +1,128 @@
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Book from '../components/Book';
-import BookViewer from '../components/BookViewer';
 import SiteHeader from '../components/SiteHeader';
 import { BOARD, bookKey, bookSize, groupBooks, shelve, writtenLabel } from '../lib/shelving';
+import { toTransform } from '../lib/flight';
+import { books, warmCovers } from '../lib/library';
+import { useEye } from '../lib/useEye';
+import { useRearrange, useReorder } from '../lib/useRearrange';
+import { useReducedMotion } from '../lib/useReducedMotion';
 import { useSize } from '../lib/useSize';
-import content from '../../content/portfolio-content.json';
+import { whenIdle } from '../lib/whenIdle';
 import './Books.css';
 
-const { books } = content;
+const loadViewer = () => import('../components/BookViewer');
+const BookViewer = lazy(loadViewer);
 
 const ORDERS = [
   ['read', 'Year read'],
   ['length', 'Length'],
   ['written', 'Year written'],
-  ['colour', 'Colour'],
 ];
 const VIEWS = [
   ['covers', 'Covers'],
   ['list', 'List'],
 ];
+const HEAD_GAP = 20;
 
 const count = (status) => books.filter((b) => b.status === status).length;
-const tallest = Math.max(...books.map((b) => bookSize(b).height));
+const known = (options, value) => (options.some(([id]) => id === value) ? value : options[0][0]);
 
 export default function Books({ theme, onToggleTheme }) {
-  const [order, setOrder] = useState('read');
-  const [view, setView] = useState('covers');
-  const [openKey, setOpenKey] = useState(null);
+  // Everything a click could need is fetched before the click.
+  useEffect(
+    () =>
+      whenIdle(() => {
+        loadViewer();
+        warmCovers();
+      }),
+    []
+  );
+
+  // The address holds what you're looking at, so any book can be linked to and Back puts it away.
+  const [params, setParams] = useSearchParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const order = known(ORDERS, params.get('by'));
+  const view = known(VIEWS, params.get('view'));
+  const openKey = books.some((b) => bookKey(b) === params.get('book')) ? params.get('book') : null;
+
   const room = useRef(null);
+  const head = useRef(null);
+  const { height: headHeight } = useSize(head);
   const groups = useMemo(() => groupBooks(books, order), [order]);
   const sequence = useMemo(() => groups.flatMap((g) => g.books), [groups]);
 
+  const show = (name, value, options) =>
+    setParams((now) => {
+      const next = new URLSearchParams(now);
+      if (value) next.set(name, value);
+      else next.delete(name);
+      return next;
+    }, options);
+  const choose = (name, value, options) => show(name, value === options[0][0] ? null : value, { replace: true, preventScrollReset: true });
+  const open = (key) => show('book', key, { state: { fromShelf: true } });
+  const close = () => (state?.fromShelf ? navigate(-1) : show('book', null, { replace: true }));
+
   // The element a book flies out of and returns to.
-  const findBook = (key) => room.current?.querySelector(`[data-book="${CSS.escape(key)}"]`);
+  const findBook = useCallback((key) => {
+    const el = room.current?.querySelector(`[data-book="${key}"]`);
+    // The list hides its preview on small screens, so fall back to the row.
+    return el?.getClientRects().length ? el : room.current?.querySelector(`button[value="${key}"]`);
+  }, []);
+
+  // Focus goes back to the book you had open. It stays hidden until the viewer is gone.
+  const lastOpen = useRef(null);
+  useEffect(() => {
+    if (!openKey && lastOpen.current) {
+      const el = room.current?.querySelector(`button[value="${lastOpen.current}"]`);
+      el?.focus({ preventScroll: true });
+    }
+    lastOpen.current = openKey;
+  }, [openKey]);
 
   return (
     <div className="library">
       <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
-      <main>
-        <div className="library-head">
-          <div>
-            <h1>Library</h1>
-            <p>
-              {count('read')} books read, {count('reading')} on the go, {count('want')} up next.
-            </p>
-          </div>
+      <main className="library-main">
+        <div ref={head} className="library-head">
+          <h1>Library</h1>
+          <p>
+            {count('read')} books read, {count('reading')} on the go, {count('want')} up next.
+          </p>
           <div className="library-controls">
-            <Choice name="order" legend="Arrange by" options={ORDERS} value={order} onChange={setOrder} />
-            <Choice name="view" legend="Show" options={VIEWS} value={view} onChange={setView} />
+            <Choice name="by" legend="Arrange by" options={ORDERS} value={order} onChange={choose} />
+            <Choice name="view" legend="Show" options={VIEWS} value={view} onChange={choose} />
           </div>
         </div>
 
-        <div ref={room} className="library-room">
+        <div ref={room}>
           {view === 'list' ? (
-            <BookList groups={groups} onOpen={setOpenKey} />
+            <BookList groups={groups} openKey={openKey} onOpen={open} />
           ) : (
-            <Shelves groups={groups} openKey={openKey} onOpen={setOpenKey} />
+            <Shelves
+              groups={groups}
+              frontRow={order === 'read'}
+              headHeight={headHeight}
+              openKey={openKey}
+              onOpen={open}
+            />
           )}
         </div>
       </main>
 
-      {openKey && (
-        <BookViewer
-          books={sequence}
-          currentKey={openKey}
-          findBook={findBook}
-          onChange={setOpenKey}
-          onClose={() => setOpenKey(null)}
-        />
-      )}
+      <Suspense fallback={null}>
+        {openKey && (
+          <BookViewer
+            books={sequence}
+            currentKey={openKey}
+            findBook={findBook}
+            onChange={(key) => show('book', key, { replace: true, state })}
+            onClose={close}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }
@@ -79,7 +133,7 @@ function Choice({ name, legend, options, value, onChange }) {
       <legend>{legend}</legend>
       {options.map(([id, label]) => (
         <label key={id}>
-          <input type="radio" name={name} checked={value === id} onChange={() => onChange(id)} />
+          <input type="radio" name={name} checked={value === id} onChange={() => onChange(name, id, options)} />
           <span>{label}</span>
         </label>
       ))}
@@ -87,67 +141,70 @@ function Choice({ name, legend, options, value, onChange }) {
   );
 }
 
-function Shelves({ groups, openKey, onOpen }) {
+function Shelves({ groups, frontRow, headHeight, openKey, onOpen }) {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const { width } = useSize(ref);
-  const scale = width < 640 ? 0.86 : 1;
-  const [arrangement, setArrangement] = useState({ groups, moves: 0 });
-
-  // Books lift off the shelf only when they are re-arranged, not when the window resizes.
-  if (arrangement.groups !== groups) {
-    setArrangement({ groups, moves: arrangement.moves + 1 });
-  }
-
-  const { spots, labels, shelves } = useMemo(
-    () => shelve(groups, { width, scale }),
-    [groups, width, scale]
-  );
-  const rise = tallest * scale + 34;
-  const pitch = rise + BOARD;
-  const height = shelves * pitch;
-  const lift = ['is-arriving', 'is-lifting-a', 'is-lifting-b'][
-    arrangement.moves && 1 + (arrangement.moves % 2)
-  ];
+  useEye(ref, reduce);
+  const wide = width >= 860;
+  const scale = width < 640 ? 0.7 : 1;
+  const { spots, boards, heights, height } = useMemo(() => {
+    const plan = shelve(groups, {
+      width,
+      scale,
+      // On a wide page the front row stands beside the heading, elsewhere below it.
+      top: frontRow && wide ? 0 : headHeight + HEAD_GAP,
+      lead: frontRow ? (wide ? width * 0.55 : width) : 0,
+    });
+    for (const book of books) {
+      const spot = plan.spots.get(bookKey(book));
+      // Set back so the cover stands just behind the edge of the board.
+      const { width: w, height: h, depth } = bookSize(book, scale);
+      Object.assign(spot, { w, h, z: (-depth / 2) * spot.size - 14 });
+    }
+    return { ...plan, heights: plan.boards.map((b) => b.y) };
+  }, [groups, width, wide, scale, frontRow, headHeight]);
+  useRearrange(ref, { order: groups, spots, boards: heights, still: reduce });
 
   return (
-    <div ref={ref} className="shelves" style={{ height, perspective: Math.max(1700, height * 1.7) }}>
-      {width > 0 && (
+    <div ref={ref} className="shelves" style={{ height, marginTop: -headHeight }}>
+      {width > 0 && headHeight > 0 && (
         <>
-          {Array.from({ length: shelves }, (_, i) => (
-            <div key={i} className="shelf" style={{ top: i * pitch + rise, height: BOARD }} aria-hidden="true">
+          {boards.map(({ y, labels }, i) => (
+            <div key={i} className="shelf" style={{ transform: `translateY(${y}px)`, height: BOARD }} aria-hidden="true">
+              <div className="shelf-wall" />
               <div className="shelf-top" />
+              <div className="shelf-under" />
               <div className="shelf-front">
-                {labels
-                  .filter((l) => l.shelf === i)
-                  .map((l) => (
-                    <span key={l.text} style={{ left: l.x }}>
-                      {l.text}
-                    </span>
-                  ))}
+                {labels.map((l) => (
+                  <span key={l.text} style={{ left: l.x, maxWidth: l.width }}>
+                    {l.text}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
           <ul className="shelf-books">
             {groups
               .flatMap((g) => g.books)
-              .map((book, i) => {
+              .map((book) => {
                 const key = bookKey(book);
-                const { x, shelf } = spots.get(key);
-                // Set back so the cover stands just behind the edge of the board.
-                const z = -bookSize(book, scale).depth / 2 - 12;
+                const { width: w, height: h, depth } = bookSize(book, scale);
 
                 return (
                   <li
                     key={key}
+                    data-spot={key}
                     className={openKey === key ? 'is-out' : undefined}
-                    style={{
-                      transform: `translate3d(${x}px, ${shelf * pitch + rise}px, ${z}px)`,
-                      '--i': i,
-                    }}
+                    style={{ transform: toTransform(spots.get(key)) }}
                   >
+                    <span
+                      className="shelf-shadow"
+                      style={{ width: w, height: h, transform: `translate3d(-50%, 0, ${-depth / 2 - 10}px)` }}
+                    />
                     <button
                       type="button"
-                      className={lift}
+                      value={key}
                       data-book={key}
                       aria-label={`${book.title} by ${book.author}`}
                       onClick={() => onOpen(key)}
@@ -164,25 +221,49 @@ function Shelves({ groups, openKey, onOpen }) {
   );
 }
 
-function BookList({ groups, onOpen }) {
+function BookList({ groups, openKey, onOpen }) {
+  const [pointed, setPointed] = useState(() => bookKey(groups[0].books[0]));
+  const shown = openKey ?? pointed;
+  const book = groups.flatMap((g) => g.books).find((b) => bookKey(b) === shown);
+  const rows = useRef(null);
+
+  useReorder(rows, groups, useReducedMotion());
+
   return (
     <div className="book-list">
-      {groups.map(({ label, books: list }) => (
-        <section key={label} aria-label={label || 'All books'}>
-          {label && <h2>{label}</h2>}
-          <ul>
-            {list.map((book) => (
-              <li key={bookKey(book)}>
-                <button type="button" onClick={() => onOpen(bookKey(book))}>
-                  <span className="book-list-title" data-book={bookKey(book)}>{book.title}</span>
-                  <span className="book-list-author">{book.author}</span>
-                  <span className="book-list-written">{writtenLabel(book.published)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div ref={rows}>
+        {groups.map(({ label, books: list }) => (
+          <section key={label} aria-label={label || 'All books'}>
+            {label && <h2 data-row={label}>{label}</h2>}
+            <ul>
+              {list.map((b) => {
+                const key = bookKey(b);
+                return (
+                  <li key={key} data-row={key}>
+                    <button
+                      type="button"
+                      value={key}
+                      className={key === shown ? 'is-shown' : undefined}
+                      onClick={() => onOpen(key)}
+                      onPointerEnter={() => setPointed(key)}
+                      onFocus={() => setPointed(key)}
+                    >
+                      <span className="book-list-title">{b.title}</span>
+                      <span className="book-list-author">{b.author}</span>
+                      <span className="book-list-written">{writtenLabel(b.published)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div className="book-peek" aria-hidden="true">
+        <span key={shown} className={openKey ? 'is-out' : undefined} data-book={shown} onClick={() => onOpen(shown)}>
+          <Book book={book} scale={1.4} />
+        </span>
+      </div>
     </div>
   );
 }

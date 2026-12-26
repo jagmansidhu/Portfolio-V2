@@ -433,7 +433,8 @@
       "pages": 523,
       "published": 1961,
       "face": "narrow",
-      "year": 2026
+      "year": 2026,
+      "plainSpine": true
     },
     {
       "spineColor": "#c4161f",
@@ -670,7 +671,8 @@
       "cover": "https://covers.openlibrary.org/b/isbn/9780060005689-L.jpg",
       "pages": 265,
       "published": 2004,
-      "face": "narrow"
+      "face": "narrow",
+      "plainSpine": true
     },
     {
       "spineColor": "#24372f",
@@ -757,7 +759,8 @@
       "cover": "https://covers.openlibrary.org/b/isbn/9781439149959-L.jpg",
       "pages": 117,
       "published": 1968,
-      "face": "serif"
+      "face": "serif",
+      "spineText": "#10222f"
     },
     {
       "spineColor": "#eb9a1a",
@@ -771,7 +774,8 @@
       "cover": "https://covers.openlibrary.org/b/id/36314-L.jpg",
       "pages": 206,
       "published": 1898,
-      "face": "narrow"
+      "face": "narrow",
+      "spineText": "#fff3b0"
     },
     {
       "spineColor": "#5b2420",
@@ -844,7 +848,8 @@
       "cover": "https://covers.openlibrary.org/b/id/14541673-L.jpg",
       "pages": 616,
       "published": 2017,
-      "face": "sans"
+      "face": "sans",
+      "spineText": "#1a1a1a"
     },
     {
       "spineColor": "#8fd0d2",

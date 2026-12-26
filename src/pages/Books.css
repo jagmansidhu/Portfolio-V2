@@ -1,8 +1,12 @@
 .library {
   --board: #ffffff;
-  --board-top: #e4e4e2;
+  --board-top: #e6e6e4;
+  --board-under: #cfcfcc;
   --board-shade: rgba(0, 0, 0, 0.16);
   --board-edge: rgba(0, 0, 0, 0.08);
+  --light: rgba(255, 255, 255, 0.95);
+  --wall: rgba(0, 0, 0, 0.05);
+  --book-shade: rgba(0, 0, 0, 0.34);
 
   min-height: 100dvh;
   overflow-x: clip;
@@ -10,10 +14,14 @@
 }
 
 :root[data-theme='dark'] .library {
-  --board: #35332f;
-  --board-top: #2a2825;
+  --board: #373737;
+  --board-top: #262626;
+  --board-under: #1c1c1c;
   --board-shade: rgba(0, 0, 0, 0.6);
-  --board-edge: rgba(255, 255, 255, 0.07);
+  --board-edge: rgba(255, 255, 255, 0.09);
+  --light: rgba(255, 255, 255, 0.12);
+  --wall: rgba(0, 0, 0, 0.16);
+  --book-shade: rgba(0, 0, 0, 0.8);
 }
 
 .library :is(h1, h2, p, ul, fieldset) {
@@ -33,21 +41,20 @@
   cursor: pointer;
 }
 
-/* Heading and controls */
-
-.library-head,
-.library-room {
+.library-main {
   width: min(74rem, 100% - 2.5rem);
   margin-inline: auto;
+  padding: 1.5rem 0 5rem;
 }
 
+/* Heading and controls. The front row of the shelves shares this space on a wide page. */
+
 .library-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem 3rem;
-  padding-top: 2rem;
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.25rem;
   font-size: 0.9375rem;
   line-height: 1.6;
 }
@@ -60,15 +67,15 @@
 }
 
 .library-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
 }
 
 .choice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: 5.5rem repeat(4, auto);
+  justify-content: start;
   gap: 0 1rem;
   min-width: 0;
 }
@@ -116,10 +123,6 @@
 
 /* Shelves */
 
-.library-room {
-  padding: 1.5rem 0 5rem;
-}
-
 .shelves,
 .shelf,
 .shelf-books,
@@ -130,8 +133,9 @@
 
 .shelves {
   position: relative;
-  /* Eye level sits just above the first board, so every board shows its top. */
-  perspective-origin: 50% 9rem;
+  perspective: 1500px;
+  /* Where the eye rests with reduced motion. Otherwise useEye.js moves it. */
+  perspective-origin: 50% 20%;
   pointer-events: none;
 }
 
@@ -141,17 +145,18 @@
 }
 
 .shelf {
+  --deep: 150px;
+
   position: absolute;
+  top: 0;
   inset-inline: -1.25rem;
 }
 
 .shelf-front {
   position: absolute;
   inset: 0;
-  background: var(--board);
-  box-shadow:
-    inset 0 -1px 0 var(--board-edge),
-    0 14px 22px -10px var(--board-shade);
+  background: linear-gradient(180deg, var(--light), transparent 2px), var(--board);
+  box-shadow: inset 0 -1px 0 var(--board-edge);
   font-size: 0.8125rem;
   line-height: 26px;
   color: var(--text-body);
@@ -159,18 +164,48 @@
 
 .shelf-front span {
   position: absolute;
+  overflow: hidden;
   margin-left: 1.25rem;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.shelf-top {
+.shelf-top,
+.shelf-under {
   position: absolute;
   inset-inline: 0;
+  height: var(--deep);
+}
+
+.shelf-top {
   bottom: 100%;
-  height: 190px;
-  background: linear-gradient(0deg, transparent, var(--board-shade) 12%, var(--board-shade)), var(--board-top);
+  background: linear-gradient(0deg, transparent, var(--board-shade) 30%), var(--board-top);
   transform-origin: bottom;
   transform: rotateX(90deg);
+}
+
+.shelf-under {
+  top: 100%;
+  background: linear-gradient(180deg, transparent, var(--board-shade)), var(--board-under);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+/* Light falls down the wall from a strip under each board. */
+.shelf-wall {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 300px;
+  background:
+    radial-gradient(70% 100% at 50% 0, var(--light), transparent),
+    linear-gradient(180deg, var(--wall), transparent 70%);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  transform: translateZ(calc(var(--deep) * -1));
+}
+
+.shelf:last-of-type .shelf-wall {
+  display: none;
 }
 
 .shelf-books li {
@@ -193,46 +228,37 @@
   height: 0;
 }
 
+.shelf-shadow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--book-shade);
+  box-shadow: 0 0 26px 10px var(--book-shade);
+  opacity: 0.55;
+}
+
 .shelf-books button:focus-visible {
   outline: none;
 }
 
-.shelf-books button:focus-visible .book-face {
+.shelf-books button:focus-visible .book-front {
   outline: 3px solid var(--accent);
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 
+/* Books rest back a little, then stand up and turn to you. */
 .shelf-books .book {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateX(3deg);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .shelf-books button:is(:hover, :focus-visible) .book {
-  transform: translate3d(0, 0, 46px) rotateY(16deg);
+  transform: translate3d(0, -4px, 62px) rotateY(20deg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .shelf-books li {
-    transition: transform 0.85s cubic-bezier(0.5, 0, 0.15, 1) calc(var(--i) * 14ms);
-  }
-
-  .shelf-books button {
-    animation: 0.85s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 14ms) backwards;
-  }
-
-  .shelf-books .is-arriving {
-    animation-name: book-arrive;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    animation-delay: calc(var(--i) * 22ms);
-  }
-
-  .shelf-books .is-lifting-a {
-    animation-name: book-lift-a;
-  }
-
-  .shelf-books .is-lifting-b {
-    animation-name: book-lift-b;
-  }
+/* In the air a book shouldn't answer the mouse passing under it. */
+.shelves.is-moving .book-face {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -241,37 +267,21 @@
   }
 }
 
-@keyframes book-arrive {
-  from {
-    transform: translate3d(0, 0, 900px);
-    visibility: hidden;
-  }
-
-  1% {
-    visibility: visible;
-  }
-}
-
-/* Two names for one move, so switching between them restarts it. */
-@keyframes book-lift-a {
-  45% {
-    transform: translate3d(0, -14px, 260px);
-  }
-}
-
-@keyframes book-lift-b {
-  45% {
-    transform: translate3d(0, -14px, 260px);
-  }
-}
-
 /* List */
 
 .book-list {
   display: grid;
-  gap: 2.25rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 4rem;
+  margin-top: 2.25rem;
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+
+.book-list > div:first-child {
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
 }
 
 .book-list h2 {
@@ -283,9 +293,9 @@
 
 .library .book-list button {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 7.5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 7rem;
   gap: 0 1.25rem;
-  align-items: center;
+  align-items: baseline;
   width: 100%;
   padding: 0.4rem 0;
 }
@@ -296,23 +306,80 @@
   text-underline-offset: 0.25em;
 }
 
-.book-list button:hover .book-list-title {
-  text-decoration-color: var(--underline);
-}
-
 .book-list-author,
 .book-list-written {
   color: var(--text-soft);
 }
 
-@media (max-width: 48rem) {
-  .library-room {
-    padding-top: 1rem;
+@media (min-width: 60.01rem) {
+  .is-shown .book-list-title {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* The book you're pointing at, beside the list. */
+.book-peek {
+  position: sticky;
+  top: 0;
+  height: min(100dvh, 40rem);
+  perspective: 1400px;
+}
+
+.book-peek > span {
+  position: absolute;
+  bottom: calc(50% - 11rem);
+  left: 50%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.book-peek > .is-out {
+  visibility: hidden;
+}
+
+.book-peek .book {
+  transform: rotateX(-4deg) rotateY(26deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-peek .book {
+    animation: book-peek 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes book-peek {
+  from {
+    transform: rotateX(-4deg) rotateY(36deg);
+  }
+}
+
+@media (max-width: 60rem) {
+  .book-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-peek {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .library-main {
+    padding-top: 0.75rem;
+  }
+
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .choice legend {
+    width: 100%;
   }
 
   .library .book-list button {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 0.6rem 0;
+    padding: 0.5rem 0;
   }
 
   .book-list-written {

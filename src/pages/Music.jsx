@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import SiteHeader from '../components/SiteHeader';
 import Turntable from '../components/Turntable';
 import { decodeGroove, waveform } from '../lib/record';
+import { useReducedMotion } from '../lib/useReducedMotion';
 import { usePlayer } from '../lib/usePlayer';
 import content from '../../content/portfolio-content.json';
 import grooves from '../../content/grooves.json';

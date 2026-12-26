@@ -1,9 +1,15 @@
 import { NavLink } from 'react-router-dom';
 import LocalTime from './LocalTime';
+import { warmCovers } from '../lib/library';
 import content from '../../content/portfolio-content.json';
 import './SiteHeader.css';
 
 const { person } = content;
+
+// Reaching for a link starts loading what's behind it.
+const reach = (run) => ({ onPointerEnter: run, onPointerDown: run, onFocus: run });
+const toLibrary = reach(() => warmCovers());
+const toMusic = reach(() => import('../pages/Music'));
 
 export default function SiteHeader({ theme, onToggleTheme }) {
   return (
@@ -12,8 +18,8 @@ export default function SiteHeader({ theme, onToggleTheme }) {
         <NavLink to="/" end>
           Home
         </NavLink>
-        <NavLink to="/books">Library</NavLink>
-        <NavLink to="/music">Music</NavLink>
+        <NavLink to="/books" {...toLibrary}>Library</NavLink>
+        <NavLink to="/music" {...toMusic}>Music</NavLink>
       </nav>
       <p className="site-place">
         <span className="site-city">{person.location}</span>
