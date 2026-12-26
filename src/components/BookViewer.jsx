@@ -16,56 +16,27 @@ function statusNote(book) {
   return book.year ? `Read in ${book.year}` : 'Read';
 }
 
-/** The first page: a title page with the library's slip pasted in, stamped when the book was read. */
-function FirstPage({ book }) {
-  const stamp = {
-    read: book.year ? ['Read', book.year] : ['Read'],
-    reading: ['Out now'],
-    want: ['Up next'],
-  }[book.status];
-
-  return (
-    <>
-      <span className="leaf-head">
-        <span>{book.title}</span>
-        <span>{book.author}</span>
-      </span>
-      <span className="leaf-slip">
-        <span>Jagman’s library</span>
-        <span className={`leaf-stamp is-${book.status}`}>
-          {stamp.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </span>
-      </span>
-    </>
-  );
-}
-
-/** One book in the hand. It flies from its place on the page, can be opened, and goes back when closed. */
+/** One book in the hand. It flies from its place on the page, and goes back when closed. */
 export default function BookViewer({ books, currentKey, findBook, onChange, onClose }) {
   const reduce = useReducedMotion();
   const dialog = useRef(null);
   const stage = useRef(null);
   const { width, height } = useSize(stage);
   const [leaving, setLeaving] = useState(false);
-  const [open, setOpen] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const slide = useMotionValue(0); // sideways, to centre an open spread
   const size = useMotionValue(1);
   const rx = useMotionValue(REST.x);
   const ry = useMotionValue(REST.y);
-  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0) translateX(${slide}px) scale(${size}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0) scale(${size}) rotateX(${rx}deg) rotateY(${ry}deg)`;
 
   const index = books.findIndex((b) => bookKey(b) === currentKey);
   const book = books[index];
   // Every book is shown at one scale, so a pocket edition still looks like one.
   const scale = Math.min((height * 0.8) / 270, (width * 0.62) / 175) || 1;
-  const { height: bookHeight, width: bookWidth } = bookSize(book, scale);
+  const { height: bookHeight } = bookSize(book, scale);
   const sameAuthor = books.filter((b) => b.author === book.author && b !== book);
-  const longest = Math.max(...books.map((b) => b.pages));
 
   const place = (onPage) => {
     const from = onPage?.getBoundingClientRect();
@@ -87,7 +58,7 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
   useLayoutEffect(() => {
     const el = dialog.current;
     if (!el.open) el.showModal();
-    el.querySelector('.viewer-actions button').focus();
+    el.querySelector('.viewer-actions button:last-child').focus();
   }, []);
 
   // Wait for the stage to be measured, then take off once.
@@ -111,22 +82,9 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
     animate(ry, REST.y, { ...trip, duration: 0.95 });
   });
 
-  // Open, the book is a spread twice as wide: move it over, and shrink it where that won't fit.
-  const swing = (next) => {
-    if (leaving) return;
-    const fit = next ? Math.min(1, (width * 0.86) / (bookWidth * 2)) : 1;
-    const trip = { duration: reduce ? 0 : 0.9, ease: [0.45, 0, 0.15, 1] };
-    setOpen(next);
-    animate(slide, next ? (bookWidth * fit) / 2 : 0, trip);
-    animate(size, fit, trip);
-    animate(rx, next ? -10 : REST.x, trip);
-    animate(ry, next ? 0 : REST.y, trip);
-  };
-
   const close = async () => {
     if (leaving) return;
     setLeaving(true);
-    setOpen(false);
     const el = findBook(currentKey);
     if (!reduce && el) {
       const target = face(currentKey);
@@ -143,7 +101,6 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
           animate(x, to.x, trip),
           animate(y, to.y, trip),
           animate(size, to.size, trip),
-          animate(slide, 0, trip),
         ]);
       }
     }
@@ -152,15 +109,11 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
 
   const go = (step) => {
     if (leaving) return;
-    setOpen(false);
     onChange(bookKey(books[(index + step + books.length) % books.length]));
     // The next book takes this one's place with a slight turn from the side it came from.
     const settle = { duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] };
     ry.set(REST.y + (step > 0 ? 12 : -12));
     animate(ry, REST.y, settle);
-    animate(rx, REST.x, settle);
-    animate(slide, 0, settle);
-    animate(size, 1, settle);
   };
 
   useEffect(() => {
@@ -195,10 +148,9 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
         <MotionDiv
           className="viewer-book"
           style={{ transform }}
-          onClick={() => swing(!open)}
         >
           <span className="viewer-centre" style={{ transform: `translateY(${bookHeight / 2}px)` }}>
-            <Book key={currentKey} book={book} scale={scale} open={open} inside={<FirstPage book={book} />} />
+            <Book key={currentKey} book={book} scale={scale} />
           </span>
         </MotionDiv>
       </div>
@@ -240,34 +192,22 @@ export default function BookViewer({ books, currentKey, findBook, onChange, onCl
           </dl>
         </div>
 
-        {/* A pointer shortcut. The buttons below reach the same books. */}
-        <div className="viewer-strip" aria-hidden="true">
-          {books.map((b, i) => (
-            <span
-              key={bookKey(b)}
-              className={i === index ? 'is-current' : undefined}
-              onClick={() => i !== index && go(i - index)}
-            >
-              <i style={{ height: `${6 + (b.pages / longest) * 94}%`, background: b.spineColor }} />
-            </span>
-          ))}
-        </div>
-
         <div className="viewer-actions">
-          <button type="button" aria-pressed={open} onClick={() => swing(!open)}>
-            {open ? 'Close cover' : 'Open cover'}
-          </button>
           <button type="button" onClick={() => go(-1)}>
             Previous
           </button>
           <button type="button" onClick={() => go(1)}>
             Next
           </button>
-          <button type="button" onClick={close}>
-            Put it back
-          </button>
         </div>
       </MotionDiv>
+
+      <button type="button" className="viewer-close" onClick={close}>
+        Close
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
     </dialog>
   );
 }

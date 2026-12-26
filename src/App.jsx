@@ -10,7 +10,7 @@ import { whenIdle } from './lib/whenIdle';
 import { useTheme } from './theme';
 
 // Enough covers to fill the first screen of the library.
-const FIRST_COVERS = 10;
+const FIRST_COVERS = 14;
 
 const Music = lazy(() => import('./pages/Music'));
 

@@ -34,14 +34,14 @@ Defined in `src/index.css`. `data-theme` on `<html>` follows the system until th
 
 ## Library (`/books`)
 
-Books stand face out on plain, lit shelves. What's being read now stands in front, larger. A list view gives the same books as text, with the one you point at beside it.
+Books stand face out on plain, lit shelves. What's being read now leads the first shelf, larger, with what's next beside it, then the years going back. A list view gives the same books as text, with the one you point at beside it.
 
 - Thickness is page count and height is the size of the edition, so a book in the hand feels its length. The spine carries the cover's edge round the hinge, or shows a photo of the real one.
+- Shelves are filled evenly, with extra space and a named label where a group begins and a quiet one where it carries on.
 - The page is simply there: no entrance, covers served by the site and fetched before the click.
 - The order changes and the books fly to it, each clear of the boards and at its own depth, leaning into its turn. A change of mind mid-air carries on from there.
 - A book steps forward on hover, and leaves the shelf when picked. Neighbours stay still.
-- In the hand it holds still and a click opens it. Put back, it returns to its own gap.
-- Opened, a book shows a title page and a library slip, stamped with the year it was read.
+- In the hand it holds still. Put back, it returns to its own gap.
 - Eye level follows the window, so shelves show their tops below it and their undersides above. The mouse shifts it slightly.
 - Light, shadow and depth come from the room. Boards stay plain so the books carry the colour.
 - The address holds the order, the view and the open book. Back puts the book away.

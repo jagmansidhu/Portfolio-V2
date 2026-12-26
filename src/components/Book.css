@@ -18,40 +18,6 @@
   backface-visibility: hidden;
 }
 
-/* The cover as a lid, hinged on the spine. */
-.book-lid {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform-origin: calc(var(--w) / -2) 0 calc(var(--d) / 2);
-  transition: transform 0.9s cubic-bezier(0.45, 0, 0.15, 1);
-}
-
-.book.is-open .book-lid {
-  transform: rotateY(-164deg);
-}
-
-.book-endpaper {
-  --line: color-mix(in srgb, var(--ink) 26%, transparent);
-
-  background:
-    linear-gradient(270deg, rgba(0, 0, 0, 0.3), transparent 12%),
-    repeating-linear-gradient(45deg, var(--line) 0 1.5px, transparent 1.5px 16px),
-    repeating-linear-gradient(-45deg, var(--line) 0 1.5px, transparent 1.5px 16px),
-    var(--spine);
-  transform: translateZ(calc(var(--d) / 2 - 1px)) rotateY(180deg);
-}
-
-.book-leaf {
-  overflow: hidden;
-  background: linear-gradient(90deg, rgba(60, 40, 10, 0.28), transparent 9%), #f3ecdd;
-  color: #2a241b;
-  transform: translateZ(calc(var(--d) / 2 - 2px));
-}
-
 .book-front {
   overflow: hidden;
   background-size: 100% 100%;
@@ -85,10 +51,6 @@
 
 .book-front img.is-loaded {
   opacity: 1;
-}
-
-.book-back {
-  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
 }
 
 .book-spine {
@@ -181,7 +143,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book-lid,
   .book-front img {
     transition: none;
   }

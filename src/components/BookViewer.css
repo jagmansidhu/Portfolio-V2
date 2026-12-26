@@ -42,8 +42,7 @@
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: auto; /* a click on the book isn't a click on the background, which closes it */
 }
 
 .viewer-centre {
@@ -87,42 +86,6 @@
   color: var(--text-soft);
 }
 
-/* The whole shelf again, drawn as page counts. */
-.viewer-strip {
-  display: flex;
-  height: 5rem;
-  margin: 1.5rem 0 1rem;
-  border-bottom: 1px solid var(--underline);
-}
-
-.viewer-strip span {
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  padding-inline: 1px;
-  opacity: 0.45;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.viewer-strip span:is(:hover, .is-current) {
-  opacity: 1;
-}
-
-.viewer-strip .is-current {
-  box-shadow: 0 3px 0 var(--text);
-}
-
-.viewer-strip i {
-  flex: 1;
-  box-shadow: inset 0 0 0 1px var(--rule);
-}
-
-.viewer-actions {
-  display: flex;
-  gap: 1.25rem;
-}
-
 .viewer-link {
   padding: 0;
   border: 0;
@@ -138,89 +101,45 @@
   text-decoration-color: currentColor;
 }
 
-.viewer-actions button {
-  padding: 0.5rem 0;
+.viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.viewer-actions button,
+.viewer-close {
+  padding: 0.6rem 0;
   border: 0;
   background: none;
   color: var(--text);
   font: inherit;
   font-weight: 500;
+  cursor: pointer;
+}
+
+.viewer-actions button {
   text-decoration: underline var(--underline);
   text-underline-offset: 0.25em;
-  cursor: pointer;
 }
 
 .viewer-actions button:hover {
   text-decoration-color: currentColor;
 }
 
-.viewer-actions button:last-child {
-  margin-left: auto;
+.viewer-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-soft);
 }
 
-/* The first page. Sized from the book, so it reads the same at any scale. */
-.leaf-head,
-.leaf-slip {
-  position: absolute;
-  inset-inline: 12% 10%;
-  text-align: center;
-}
-
-.leaf-head {
-  top: 14%;
-  display: grid;
-  gap: 0.6em;
-  font-size: calc(var(--w) * 0.088);
-  font-weight: 600;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
-.leaf-head span:last-child {
-  font-size: 0.62em;
-  font-weight: 500;
-}
-
-.leaf-slip {
-  inset-inline: 22% 20%;
-  bottom: 9%;
-  height: 33%;
-  padding-top: 5%;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 12%, rgba(40, 70, 110, 0.28) 0 calc(12% + 1px)) 0 100% / 100% 74% no-repeat,
-    #fffdf6;
-  box-shadow: 0 1px 3px rgba(40, 25, 0, 0.35);
-  font-family: 'Geist', system-ui, sans-serif;
-  font-size: calc(var(--w) * 0.038);
-  line-height: 1;
-  text-transform: none;
-  transform: rotate(-0.8deg);
-}
-
-.leaf-stamp {
-  position: absolute;
-  top: 56%;
-  left: 50%;
-  display: grid;
-  padding: 0.18em 0.45em 0.12em;
-  border: 0.09em solid;
-  border-radius: 0.14em;
-  color: #a3261f;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: calc(var(--w) * 0.088);
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0.85;
-  transform: translate(-50%, -50%) rotate(-7deg);
-}
-
-.leaf-stamp.is-reading {
-  color: #1c6a45;
-}
-
-.leaf-stamp.is-want {
-  color: #2b4f8c;
+.viewer-close:hover {
+  color: var(--text);
 }
 
 @media (max-width: 48rem) {
@@ -247,8 +166,4 @@
     margin-top: 0.75rem;
   }
 
-  .viewer-strip {
-    height: 3.5rem;
-    margin-top: 0.75rem;
-  }
 }

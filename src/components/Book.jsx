@@ -13,34 +13,15 @@ function spineType(title, face, height, depth) {
   return Math.min(Math.max(oneLine, twoLines), height * 0.2);
 }
 
-/**
- * A solid book. Its origin is the middle of the bottom edge.
- * Given `inside`, a leaf for the first page, the cover becomes a lid that swings when `open`.
- */
-function Book({ book, scale = 1, inside, open = false }) {
+/** A solid book. Its origin is the middle of the bottom edge. */
+function Book({ book, scale = 1 }) {
   const { height, width, depth } = bookSize(book, scale);
   // A photo of the real spine, or the cover's edge drawn out across it.
   const spine = book.spine ?? (book.plainSpine ? undefined : book.edge);
 
-  const front = (
-    <span className="book-face book-front" style={{ backgroundImage: book.blur && `url(${book.blur})` }}>
-      <img
-        key={book.cover}
-        src={book.cover}
-        alt=""
-        draggable="false"
-        // A cover already fetched shows at once instead of fading in again.
-        ref={(img) => {
-          if (img?.complete && img.naturalWidth) img.classList.add('is-loaded');
-        }}
-        onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
-      />
-    </span>
-  );
-
   return (
     <span
-      className={`book book-${book.face}${open ? ' is-open' : ''}`}
+      className={`book book-${book.face}`}
       style={{
         '--h': `${height}px`,
         '--w': `${width}px`,
@@ -53,7 +34,6 @@ function Book({ book, scale = 1, inside, open = false }) {
         '--by': `${Math.min(depth * 0.4, 12 * scale)}px`,
       }}
     >
-      {inside && <span className="book-face book-back" />}
       <span className="book-face book-top" />
       <span className="book-face book-edge" />
       <span className="book-face book-spine" style={{ backgroundImage: spine && `url(${spine})` }}>
@@ -64,17 +44,19 @@ function Book({ book, scale = 1, inside, open = false }) {
           </>
         )}
       </span>
-      {inside ? (
-        <>
-          <span className="book-face book-leaf">{inside}</span>
-          <span className="book-lid">
-            {front}
-            <span className="book-face book-endpaper" />
-          </span>
-        </>
-      ) : (
-        front
-      )}
+      <span className="book-face book-front" style={{ backgroundImage: book.blur && `url(${book.blur})` }}>
+        <img
+          key={book.cover}
+          src={book.cover}
+          alt=""
+          draggable="false"
+          // A cover already fetched shows at once instead of fading in again.
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth) img.classList.add('is-loaded');
+          }}
+          onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+        />
+      </span>
     </span>
   );
 }

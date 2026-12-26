@@ -87,10 +87,12 @@ export default function Books({ theme, onToggleTheme }) {
       <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
       <main className="library-main">
         <div ref={head} className="library-head">
-          <h1>Library</h1>
-          <p>
-            {count('read')} books read, {count('reading')} on the go, {count('want')} up next.
-          </p>
+          <div>
+            <h1>Library</h1>
+            <p>
+              {count('read')} read, {count('reading')} reading now, {count('want')} up next.
+            </p>
+          </div>
           <div className="library-controls">
             <Choice name="by" legend="Arrange by" options={ORDERS} value={order} onChange={choose} />
             <Choice name="view" legend="Show" options={VIEWS} value={view} onChange={choose} />
@@ -146,24 +148,22 @@ function Shelves({ groups, frontRow, headHeight, openKey, onOpen }) {
   const reduce = useReducedMotion();
   const { width } = useSize(ref);
   useEye(ref, reduce);
-  const wide = width >= 860;
-  const scale = width < 640 ? 0.7 : 1;
+  const scale = width < 640 ? 0.62 : 1;
   const { spots, boards, heights, height } = useMemo(() => {
     const plan = shelve(groups, {
       width,
       scale,
-      // On a wide page the front row stands beside the heading, elsewhere below it.
-      top: frontRow && wide ? 0 : headHeight + HEAD_GAP,
-      lead: frontRow ? (wide ? width * 0.55 : width) : 0,
+      top: headHeight + HEAD_GAP,
+      lead: frontRow,
     });
     for (const book of books) {
       const spot = plan.spots.get(bookKey(book));
-      // Set back so the cover stands just behind the edge of the board.
+      // The cover stands at the edge of the board, in line with its label.
       const { width: w, height: h, depth } = bookSize(book, scale);
-      Object.assign(spot, { w, h, z: (-depth / 2) * spot.size - 14 });
+      Object.assign(spot, { w, h, z: (-depth / 2) * spot.size - 2 });
     }
     return { ...plan, heights: plan.boards.map((b) => b.y) };
-  }, [groups, width, wide, scale, frontRow, headHeight]);
+  }, [groups, width, scale, frontRow, headHeight]);
   useRearrange(ref, { order: groups, spots, boards: heights, still: reduce });
 
   return (
@@ -177,8 +177,9 @@ function Shelves({ groups, frontRow, headHeight, openKey, onOpen }) {
               <div className="shelf-under" />
               <div className="shelf-front">
                 {labels.map((l) => (
-                  <span key={l.text} style={{ left: l.x, maxWidth: l.width }}>
+                  <span key={l.text} className={l.again ? 'is-again' : undefined} style={{ left: l.x, maxWidth: l.width }}>
                     {l.text}
+                    {!l.again && <small>{l.count === 1 ? '1 book' : `${l.count} books`}</small>}
                   </span>
                 ))}
               </div>
@@ -232,6 +233,11 @@ function BookList({ groups, openKey, onOpen }) {
   return (
     <div className="book-list">
       <div ref={rows}>
+        <div className="book-list-head" aria-hidden="true">
+          <span>Title</span>
+          <span>Author</span>
+          <span>Written</span>
+        </div>
         {groups.map(({ label, books: list }) => (
           <section key={label} aria-label={label || 'All books'}>
             {label && <h2 data-row={label}>{label}</h2>}
@@ -250,7 +256,10 @@ function BookList({ groups, openKey, onOpen }) {
                     >
                       <span className="book-list-title">{b.title}</span>
                       <span className="book-list-author">{b.author}</span>
-                      <span className="book-list-written">{writtenLabel(b.published)}</span>
+                      <span className="book-list-written">
+                        <span className="visually-hidden">Written </span>
+                        {writtenLabel(b.published)}
+                      </span>
                     </button>
                   </li>
                 );

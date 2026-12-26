@@ -13,15 +13,15 @@ test('every order keeps every book once', () => {
   }
 });
 
-test('reading comes first, then newest years, undated, up next', () => {
+test('it runs now, next, then back through the years', () => {
   const labels = groupBooks(books, 'read').map((g) => g.label);
-  assert.deepEqual(labels, ['Reading now', '2026', '2025', '2024', '2023', '2022', 'Undated', 'Up next']);
+  assert.deepEqual(labels, ['Reading now', 'Up next', '2026', '2025', '2024', '2023', '2022', 'Undated']);
 });
 
 test('books stay on their boards and never overlap', () => {
-  for (const [width, scale] of [[300, 0.7], [350, 0.7], [700, 1], [1160, 1]])
+  for (const [width, scale] of [[280, 0.62], [350, 0.62], [700, 1], [1184, 1]])
     for (const order of ['read', 'length', 'written'])
-      for (const lead of [0, width * 0.6]) {
+      for (const lead of [false, true]) {
         const where = `(${width} ${order} ${lead})`;
         const groups = groupBooks(books, order);
         const { spots, boards, height } = shelve(groups, { width, scale, lead });
@@ -40,12 +40,22 @@ test('books stay on their boards and never overlap', () => {
 
 test('every shelf says what is on it, and labels never collide', () => {
   const groups = groupBooks(books, 'read');
-  const { boards } = shelve(groups, { width: 350, scale: 0.7, lead: 350 });
+  const { boards } = shelve(groups, { width: 350, scale: 0.62, lead: true });
   for (const { labels } of boards) {
     assert.ok(labels.length > 0);
     labels.forEach((l, i) => assert.ok(!labels[i + 1] || l.x + l.width < labels[i + 1].x));
   }
   assert.deepEqual([...new Set(boards.flatMap((b) => b.labels.map((l) => l.text)))], groups.map((g) => g.label));
+});
+
+test('no shelf is left nearly empty, and a group is named in full once', () => {
+  for (const [width, scale] of [[350, 0.62], [1184, 1]]) {
+    const { spots, boards } = shelve(groupBooks(books, 'read'), { width, scale, lead: true });
+    const counts = boards.map((b) => [...spots.values()].filter((s) => s.y === b.y).length);
+    assert.ok(Math.min(...counts) >= Math.max(...counts) - 2, `books per shelf: ${counts}`);
+    const full = boards.flatMap((b) => b.labels).filter((l) => !l.again);
+    assert.equal(full.reduce((sum, l) => sum + l.count, 0), books.length);
+  }
 });
 
 test('every book has its cover saved', () => {
