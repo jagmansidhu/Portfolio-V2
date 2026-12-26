@@ -154,6 +154,15 @@
   outline-offset: 4px;
 }
 
+.book-list section {
+  scroll-margin-top: 0.75rem;
+}
+
+/* The directory stays out of the way of a book in the hand. */
+.library[data-holding] .contents {
+  visibility: hidden;
+}
+
 /* Until a returning book has landed there is nothing to outline. */
 .library[data-holding] .shelves button:focus-visible {
   outline-color: transparent;

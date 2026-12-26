@@ -9,8 +9,11 @@ const LEAD_SIZE = 1.45;
 const LEAD_GAP = 30; // at least, between the larger books
 const COVER_RATIO = 0.65;
 
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 /** Also the book's name in a link. */
-export const bookKey = (book) => book.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+export const bookKey = (book) => slug(book.title);
+export const groupId = (label) => `group-${slug(label)}`;
 
 /** Books are as thick as they are long, plus enough board to print a title on the spine. */
 export function bookSize(book, scale = 1) {

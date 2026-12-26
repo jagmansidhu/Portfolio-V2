@@ -53,6 +53,11 @@ img {
   max-width: 100%;
 }
 
+/* Places focus is sent to, not things to press. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

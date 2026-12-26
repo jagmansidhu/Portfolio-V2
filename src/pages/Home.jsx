@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import Contents from '../components/Contents';
 import SiteHeader from '../components/SiteHeader';
 import content from '../../content/portfolio-content.json';
 import './Home.css';
@@ -17,6 +16,15 @@ const printContact = [person.email, links.website, links.github, links.linkedin]
   s.replace(/^https?:\/\//, '').replace(/\/$/, '')
 );
 
+const sections = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'volunteering', label: 'Volunteering' },
+  { id: 'research', label: 'Research & data' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+];
+
 function Out({ href, children, ...rest }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" {...rest}>
@@ -27,7 +35,7 @@ function Out({ href, children, ...rest }) {
 
 function Section({ id, title, children }) {
   return (
-    <section id={id} className="home-section" aria-labelledby={`${id}-title`}>
+    <section id={id} tabIndex={-1} className="home-section" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
       {children}
     </section>
@@ -72,15 +80,10 @@ function Entry({ item, title, org }) {
 }
 
 export default function Home({ theme, onToggleTheme }) {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash]);
-
   return (
     <div className="home">
       <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
+      <Contents items={sections} />
 
       <main className="home-main">
         <section className="intro">

@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import BookViewer from '../components/BookViewer';
+import Contents from '../components/Contents';
 import SiteHeader from '../components/SiteHeader';
 import { books, stage } from '../lib/library';
-import { bookKey, bookSize, groupBooks, shelve, writtenLabel } from '../lib/shelving';
+import { BOARD, bookKey, bookSize, groupBooks, groupId, shelve, writtenLabel } from '../lib/shelving';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { useReorder } from '../lib/useReorder';
 import { useSize } from '../lib/useSize';
@@ -38,6 +39,7 @@ export default function Books({ theme, onToggleTheme }) {
   const head = useRef(null);
   const { height: headHeight } = useSize(head);
   const groups = useMemo(() => groupBooks(books, order), [order]);
+  const sections = useMemo(() => groups.map(({ label }) => ({ id: groupId(label), label })), [groups]);
   const sequence = useMemo(() => groups.flatMap((g) => g.books), [groups]);
 
   const show = (name, value, options) =>
@@ -74,6 +76,8 @@ export default function Books({ theme, onToggleTheme }) {
   return (
     <div ref={page} className="library">
       <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
+      {/* Remade with the view, whose headings are other elements. */}
+      <Contents key={view} items={sections} />
       <main className="library-main">
         <div ref={head} className="library-head">
           <div>
@@ -157,22 +161,26 @@ function Shelves({ groups, frontRow, headHeight, onOpen }) {
     }
   }, [groups, spots, boards, width, headHeight, scale, small]);
 
+  // Where each shelf begins: under the board above, so the directory can bring all of it to the top of the window.
+  const starts = new Map(boards.map(({ y }, i) => [y, i ? boards[i - 1].y + BOARD : headHeight + HEAD_GAP]));
+
   return (
     <div ref={ref} className="shelves" style={{ height, marginTop: -headHeight }}>
       {width > 0 && (
         <ul>
           {groups
-            .flatMap((g) => g.books)
-            .map((book) => {
+            .flatMap((g) => g.books.map((book, i) => ({ book, id: i === 0 ? groupId(g.label) : undefined })))
+            .map(({ book, id }) => {
               const key = bookKey(book);
               const { x, y, w, h, size } = spots.get(key);
               return (
                 <li key={key}>
                   <button
                     type="button"
+                    id={id}
                     value={key}
                     aria-label={`${book.title} by ${book.author}`}
-                    style={{ left: x - (w * size) / 2, top: y - h * size, width: w * size, height: h * size }}
+                    style={{ left: x - (w * size) / 2, top: y - h * size, width: w * size, height: h * size, scrollMarginTop: id && y - h * size - starts.get(y) }}
                     onClick={() => onOpen(key)}
                     onPointerEnter={(e) => e.pointerType === 'mouse' && stage.point(key, true)}
                     onPointerLeave={() => stage.point(key, false)}
@@ -204,8 +212,8 @@ function BookList({ groups, openKey, onOpen }) {
           <span>Written</span>
         </div>
         {groups.map(({ label, books: list }) => (
-          <section key={label} aria-label={label || 'All books'}>
-            {label && <h2 data-row={label}>{label}</h2>}
+          <section key={label} id={groupId(label)} tabIndex={-1} aria-label={label}>
+            <h2 data-row={label}>{label}</h2>
             <ul>
               {list.map((b) => {
                 const key = bookKey(b);

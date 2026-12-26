@@ -18,10 +18,6 @@
   line-height: 1.6;
 }
 
-.viewer:focus-visible {
-  outline: none;
-}
-
 .viewer::backdrop {
   background: none;
 }

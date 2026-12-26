@@ -59,6 +59,10 @@ The record is the chart. Its groove is the song's waveform on a spiral at the re
 
 Both pages respect `prefers-reduced-motion`: books don't fly, the room stays still, the disc doesn't spin, and the groove still fills in.
 
+## Directory
+
+The résumé and library list their headings at the left edge, as short lines that open into names when you reach for them, with the current one brighter. Under 84rem there's no room beside the page, so a button at the bottom names where you are and opens the same list. It appears once you've scrolled to the first heading.
+
 ## Don't
 
 Add cards, pills, icons for every link, numbered sections or scroll effects to the home page. If something new goes on the home page, it should earn its place over something already there.
