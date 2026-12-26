@@ -10,13 +10,30 @@ All bio, education, experience, projects, skills, links, and photo paths live in
 
 Photos, screenshots, and documents remain under `public/assets/`.
 
+## Pages
+
+- `/` is the résumé: intro, featured work, experience, projects, volunteering, research, education and skills. Printing it gives a one-page résumé.
+- `/books` and `/music` are the library and listening pages.
+- `/experience`, `/projects` and `/data` redirect to their section on `/`.
+
+On the home page, `when` is the date label, `summary` is the one-line description, `current: true` highlights the date, and `webOnly: true` leaves an entry out of the printed résumé. The research section isn't printed either. The longer `desc` text is kept as an archive and isn't shown.
+
+For `books`, `pages` sets the spine thickness, `height` is the edition's height in mm, `published` is the year written (negative for BC), and `face` is `serif`, `sans` or `narrow`.
+
+Spines carry the outer edge of the cover round the hinge, with the title set over it. To use a real one, crop a photo to just the spine, save it under `public/assets/spines/` and set `spine` to its path. Otherwise `spineText` changes the title colour on the art, and `plainSpine: true` uses a flat `spineColor` where the cover's edge doesn't suit.
+
+After changing `books`, run `npm run covers` (needs `brew install webp`). It saves each cover from its Open Library `cover` link to `public/assets/covers/` and writes the previews and spine art to `content/covers.json`, so the site never waits on Open Library.
+
+After changing `music.tracks`, give each new track a `deezerId` and two `colors`, then run `npm run grooves` (macOS) to cut its waveform into `content/grooves.json`. Tracks without one aren't shown.
+
 ## Credits
 
-Desktop layout inspired by [PORTFOLIO 2025 | web design & social media design](https://www.behance.net/gallery/239103229/PORTFOLIO-2025-web-design-social-media-design) on Behance.
+Home page inspired by [Chris Rodriguez](https://www.chrisrodriguez.me/) and [Austin Valleskey](https://www.austinvalleskey.com/).
 
 ## Dev
 
 ```bash
 npm install
 npm run dev
+npm test
 ```

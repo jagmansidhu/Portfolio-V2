@@ -1,24 +1,42 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Analytics } from '@vercel/analytics/react';
-import Desktop from './pages/Desktop';
-import Experience from './pages/Experience';
-import Projects from './pages/Projects';
-import Books from './pages/Books';
-import Data from './pages/Data';
-import Music from './pages/Music';
+// Tokens first: page styles (including print) override them.
 import './index.css';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import Books from './pages/Books';
+import Home from './pages/Home';
+import { stage } from './lib/library';
+import { whenIdle } from './lib/whenIdle';
+import { useTheme } from './theme';
+
+// Enough covers to fill the first screen of the library.
+const FIRST_COVERS = 14;
+
+const Music = lazy(() => import('./pages/Music'));
 
 export default function App() {
+  const { theme, toggle } = useTheme();
+
+  // Have the library ready before anyone asks for it, unless they're saving data.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    return whenIdle(() => stage.warm(FIRST_COVERS));
+  }, []);
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Desktop />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/books" element={<Books />} />
-        <Route path="/data" element={<Data />} />
-        <Route path="/music" element={<Music />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Home theme={theme} onToggleTheme={toggle} />} />
+          <Route path="/books" element={<Books theme={theme} onToggleTheme={toggle} />} />
+          <Route path="/music" element={<Music theme={theme} onToggleTheme={toggle} />} />
+          {/* Old folder pages now live as sections on the home page. */}
+          <Route path="/experience" element={<Navigate to="/#experience" replace />} />
+          <Route path="/projects" element={<Navigate to="/#projects" replace />} />
+          <Route path="/data" element={<Navigate to="/#research" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
       <Analytics />
     </BrowserRouter>
   );

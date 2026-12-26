@@ -7,16 +7,48 @@
     "email": "jagmansidhu1@gmail.com",
     "website": "https://jagmansidhu.com/",
     "tagline": "Software Developer based in Vancouver. Building impactful experiences.",
-    "bio": "4th year CS Major based in Vancouver — incoming at Providence Health Care. Building to create a net positive impact through mastering the craft of software engineering.",
-    "kicker": "University of British Columbia"
+    "bio": "Computer science student at UBC with a minor in Commerce, and software developer at Providence Health Care. Building to create a net positive impact through mastering the craft of software engineering.",
+    "kicker": "University of British Columbia",
+    "role": "Software Developer",
+    "affiliation": "UBC Computer Science",
+    "timeZone": "America/Vancouver",
+    "intro": [
+      [
+        "I’m a fourth-year computer science student at UBC, building software that leaves a net positive impact."
+      ],
+      [
+        "I built ",
+        {
+          "text": "UBC-Newcomers",
+          "href": "https://github.com/wtarit/UBC-Newcomers"
+        },
+        ", winner of the UBC CIC × AWS Hackathon, and I lead development of the platform behind the ",
+        {
+          "text": "UBC Men’s Mental Health Club",
+          "href": "https://ubcmmhc.com/"
+        },
+        " and its 65+ members."
+      ],
+      [
+        "At Providence Health Care, I build the tools that move cardiac arrest data into a national registry."
+      ]
+    ]
   },
   "education": [
     {
       "institution": "University of British Columbia",
-      "degree": "Bachelor's (Computing Science / CS Major)",
-      "status": "In progress — 4th year",
+      "degree": "Bachelor of Arts in Computer Science, Minor in Commerce (Sauder)",
+      "status": "Expected May 2028",
       "location": "Vancouver, BC",
-      "notes": "Also completed ECON 398 coursework tied to the OAS labour participation research project."
+      "notes": "Also completed ECON 398 coursework tied to the OAS labour participation research project.",
+      "when": "Expected May 2028",
+      "coursework": [
+        "Operating Systems & Computer Hardware",
+        "Computer Systems",
+        "Data Structures & Algorithms",
+        "Software Engineering",
+        "Relational Databases"
+      ]
     }
   ],
   "links": {
@@ -53,7 +85,12 @@
     },
     "ogPreview": {
       "path": "/assets/og-preview.png",
-      "note": "Referenced in meta tags; file may be missing from assets."
+      "file": "public/assets/og-preview.png"
+    },
+    "avatar": {
+      "path": "/assets/avatar.webp",
+      "file": "public/assets/avatar.webp",
+      "note": "Square crop of jag.jpg used on the home page."
     }
   },
   "projectScreenshots": {
@@ -78,71 +115,80 @@
   "skills": {
     "languages": [
       "Java",
-      "TypeScript",
-      "C++",
-      "C",
-      "SQL",
-      "HTML/CSS"
+      "JavaScript/TypeScript",
+      "Python",
+      "SQL (PostgreSQL, MySQL)",
+      "Bash",
+      "HTML",
+      "CSS"
     ],
-    "frameworks": [
+    "frameworksAndTesting": [
       "Spring Boot",
-      "Spring Security",
       "React",
       "Next.js",
-      "Tailwind CSS"
-    ],
-    "databasesAndSecurity": [
-      "PostgreSQL",
-      "JWT",
-      "OAuth 2.0",
-      "REST APIs",
-      "WebSocket"
-    ],
-    "cloudAndDevops": [
-      "AWS (EC2, S3, RDS)",
-      "Docker",
-      "GitHub Actions",
-      "Linux",
-      "Git"
-    ],
-    "tools": [
-      "Jira",
-      "Postman",
-      "Maven",
+      "Node.js",
+      "FastAPI",
+      "HTTP/REST",
       "JUnit",
-      "Chai",
-      "Railway"
+      "Mockito"
+    ],
+    "systemsAndCloud": [
+      "Linux",
+      "AWS (S3, EC2, ECS, RDS, Bedrock, Cognito)",
+      "Google Cloud (Cloud Run, Cloud Build)",
+      "Docker",
+      "Git",
+      "GitHub Actions",
+      "Proxmox VE",
+      "Redis",
+      "Supabase",
+      "Agile/Scrum",
+      "AI coding (Claude, Gemini)"
     ]
   },
   "experience": [
     {
-      "role": "Clinical Research Assistant",
+      "role": "Software Developer",
       "company": "Providence Health Care",
-      "subtitle": "Incoming",
+      "subtitle": "Sept 2026 – Present",
       "location": "Vancouver, BC",
       "desc": [
-        "Incoming role supporting clinical research through data management and day-to-day operations."
+        "Automated cardiac arrest data ingestion for a national registry using Python and React, reducing manual data entry time by 20 hours/week for the clinical research group.",
+        "Built automated data validation and error-checking pipelines to enforce national registry schemas, cutting record formatting errors by 52% across 20 daily patient entries and improving year-over-year data accuracy by 78%.",
+        "Investigated workflow defects with clinical staff and an external software contractor, iteratively shipping UI and backend fixes; prototyping a localized LLM pipeline with deterministic validation for clinical summary extraction."
+      ],
+      "when": "Sep 2026 – Now",
+      "current": true,
+      "summary": "Automated cardiac arrest data entry for a national registry, saving the research group 20 hours a week. Validation pipelines cut record formatting errors by 52%.",
+      "tech": [
+        "Python",
+        "React"
       ]
     },
     {
-      "role": "Software Developer",
+      "role": "Software Development Lead",
       "company": "UBC Men's Mental Health Club",
       "subtitle": "Sept 2025 – Present",
       "location": "Vancouver, BC",
       "desc": [
-        "Full-stack club site for 65+ members with Stripe membership checkout, JWT and Google OAuth login, and an admin dashboard for events and finances."
+        "Architected a full-stack web platform using Java (Spring Boot) REST APIs, Next.js (TypeScript), and PostgreSQL, integrating Stripe webhooks to automate membership sales and driving a 30% increase in conversion rates.",
+        "Hardened HTTP/REST endpoints with Role-Based Access Control (RBAC), JWTs, Google OAuth, and Redis IP-based rate limiting to mitigate DDoS and unauthorized access risks."
       ],
       "tech": [
+        "Java",
         "Spring Boot",
         "Next.js",
+        "TypeScript",
         "PostgreSQL",
-        "REST APIs",
-        "Java",
-        "TypeScript"
+        "Redis",
+        "Stripe"
       ],
       "projectLink": "https://ubcmmhc.com/",
       "githubLink": "https://github.com/UBC-MMHC",
-      "screenshot": "/assets/MensMentalHealthWeb.png"
+      "screenshot": "/assets/MensMentalHealthWeb.png",
+      "when": "Sep 2025 – Now",
+      "current": true,
+      "summary": "Architected the club’s full-stack platform. Automated membership sales lifted conversion rates by 30%, and role-based access and rate limiting protect the API."
     },
     {
       "role": "IT Support Specialist",
@@ -150,56 +196,88 @@
       "subtitle": "Jan 2023 – Jun 2023",
       "location": "Calgary, AB",
       "desc": [
-        "Hardware repair and network support on Windows, macOS, and Linux. Wrote PowerShell and Bash scripts that cut diagnostic turnaround by 40%."
+        "Performed component-level hardware repairs, custom PC assembly, and system stress testing across Linux, Windows, and macOS environments, maintaining a 98% user satisfaction rate.",
+        "Authored internal troubleshooting documentation for recurring hardware and OS failure points, reducing onboarding and defect resolution time."
       ],
       "tech": [
+        "Linux",
         "Windows",
         "macOS",
-        "Linux",
-        "PowerShell",
         "Bash"
-      ]
+      ],
+      "when": "Jan – Jun 2023",
+      "summary": "Repaired, built and stress-tested computers with a 98% user satisfaction rate, and wrote the troubleshooting guides for recurring faults."
     }
   ],
   "projects": [
+    {
+      "title": "TheRoommate",
+      "subtitle": "Aug 2025 – Present",
+      "tagline": "Housing app for roommates and landlords",
+      "desc": [
+        "Built an object-oriented Java (Spring Boot) REST backend and React frontend containerized into 2 Docker services communicating across separate Railway servers, with Log4j for logging.",
+        "Achieved high unit and regression test coverage using JUnit and Mockito to validate API behavior and prevent production regressions; cut API latency by 73% (547→148ms) using Redis caching and batch queries."
+      ],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "TypeScript",
+        "React",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "JUnit",
+        "Mockito",
+        "Log4j"
+      ],
+      "projectLink": "https://theroommate-production.up.railway.app/",
+      "githubLink": "https://github.com/jagmansidhu/DaRoommate",
+      "screenshot": "/assets/TheRoommateWeb.png",
+      "when": "Aug 2025 – Now",
+      "current": true,
+      "summary": "Shared-living app for roommates and landlords: expenses, chores, leases and messaging. Redis caching and batch queries cut API latency by 73%, from 547 to 148 ms."
+    },
     {
       "title": "UBC-Newcomers",
       "subtitle": "May 2026 · ",
       "subtitleBold": "UBC CIC × AWS Hackathon Winner",
       "tagline": "Campus connection app for transfer, international, and first-year students",
       "desc": [
+        "Built and deployed a cloud-backed mobile app leveraging AWS S3 for object storage alongside ECS, RDS, Cognito, and Bedrock (Claude Sonnet), winning Best Community Impact.",
         "Won the UBC CIC × AWS Hackathon. Built UBC-Newcomers with a geofenced campus map, scraped club and faculty events, and peer matching via Claude on AWS Bedrock."
       ],
       "tech": [
         "TypeScript",
-        "AWS ECS",
-        "Amazon Cognito",
-        "AWS Bedrock",
-        "Amazon S3",
-        "Claude"
+        "Expo",
+        "Python",
+        "FastAPI",
+        "AWS (S3, ECS, RDS, Cognito, Bedrock)"
       ],
       "githubLink": "https://github.com/wtarit/UBC-Newcomers",
-      "linkedinLink": "https://www.linkedin.com/posts/ubc-cic_ubc-generativeai-hackathon-activity-7464827663828803585-sK7Y"
+      "linkedinLink": "https://www.linkedin.com/posts/ubc-cic_ubc-generativeai-hackathon-activity-7464827663828803585-sK7Y",
+      "when": "May 2026",
+      "award": "Winner, UBC CIC × AWS Hackathon",
+      "summary": "Mobile app for transfer, international and first-year students: a geofenced map, scraped campus events, and peer matching with Claude. Won Best Community Impact."
     },
     {
-      "title": "TheRoommate",
-      "subtitle": "Aug 2025 – Present",
-      "tagline": "Housing app for roommates and landlords",
+      "title": "Self-Hosted Linux Homelab",
+      "subtitle": "Present",
+      "tagline": "Proxmox server for project workloads",
       "desc": [
-        "Web app for expense splitting, chores, lease documents, and landlord messaging. Deployed on Railway with Spring Boot, React, PostgreSQL, and WebSocket."
+        "Provisioned and administer a Proxmox VE virtualization server running Linux VMs and containers, configuring nftables routing, Tailscale mesh VPN access, and a self-hosted PostgreSQL instance for project workloads."
       ],
       "tech": [
-        "Spring Boot",
-        "React",
-        "TypeScript",
-        "PostgreSQL",
-        "Docker",
-        "WebSocket",
-        "Railway"
+        "Proxmox VE",
+        "Ubuntu",
+        "Debian",
+        "Tailscale",
+        "Pi-hole",
+        "nftables",
+        "PostgreSQL"
       ],
-      "projectLink": "https://theroommate-production.up.railway.app/",
-      "githubLink": "https://github.com/jagmansidhu/DaRoommate",
-      "screenshot": "/assets/TheRoommateWeb.png"
+      "when": "Now",
+      "current": true,
+      "summary": "Virtualization server running Linux VMs and containers, with its own routing, VPN access and a PostgreSQL instance for my projects."
     },
     {
       "title": "Nodify",
@@ -213,7 +291,10 @@
         "TypeScript",
         "Gemini API"
       ],
-      "githubLink": "https://github.com/jagmansidhu/nodify"
+      "githubLink": "https://github.com/jagmansidhu/nodify",
+      "when": "Jan 2026",
+      "summary": "Scores email urgency with Gemini and charts trends in security alerts, meetings and bills. Built at nwHacks 2026.",
+      "webOnly": true
     },
     {
       "title": "Lumina",
@@ -228,24 +309,63 @@
         "Pandas",
         "NumPy"
       ],
-      "githubLink": "https://github.com/jagmansidhu/Lumina"
+      "githubLink": "https://github.com/jagmansidhu/Lumina",
+      "when": "Jun – Aug 2025",
+      "summary": "Fine-tuned Transformer models that classify sentiment and intent from free text.",
+      "webOnly": true
+    }
+  ],
+  "volunteering": [
+    {
+      "role": "Volunteer Lead",
+      "company": "UBC Agape Unhoused Outreach",
+      "subtitle": "Nov 2025 – Present",
+      "location": "Vancouver, BC",
+      "desc": [
+        "Built and deployed a volunteer web portal with CI/CD (Google Cloud Run, Cloud Build, Supabase) to track service hours and outing media, implementing automated retention logic to re-engage inactive volunteers."
+      ],
+      "tech": [
+        "Google Cloud Run",
+        "Cloud Build",
+        "Supabase"
+      ],
+      "when": "Nov 2025 – Now",
+      "current": true,
+      "summary": "Built the volunteer portal that tracks service hours and outing media, and re-engages inactive volunteers automatically."
     }
   ],
   "featured": [
     {
-      "title": "Men's Mental Health Club",
+      "title": "UBC Men’s Mental Health Club",
       "link": "https://ubcmmhc.com/",
-      "image": "/assets/MensMentalHealthWeb.png",
-      "type": "COMMUNITY PLATFORM"
+      "image": "/assets/mmhc.webp",
+      "type": "Club platform"
     },
     {
       "title": "TheRoommate",
       "link": "https://theroommate-production.up.railway.app/",
-      "image": "/assets/TheRoommateWeb.png",
-      "type": "HOUSING MANAGEMENT"
+      "image": "/assets/theroommate.webp",
+      "type": "Housing app"
     }
   ],
   "dataProjects": [
+    {
+      "title": "Does OAS cause a decline in labour participation rates?",
+      "subtitle": "ECON 398",
+      "tagline": "Difference-in-differences study with 2021 Canada Census data",
+      "desc": [
+        "Tested whether Old Age Security affects labour force participation using a differences-in-differences model with age eligibility, gender, income, and education controls. Found insignificant evidence that OAS affects participation."
+      ],
+      "tech": [
+        "R",
+        "Difference-in-Differences",
+        "Canada Census 2021"
+      ],
+      "githubLink": "https://github.com/jagmansidhu/OAS_Analysis_398",
+      "paperLink": "/assets/papers/oas-labour-participation.pdf",
+      "when": "Apr 2026",
+      "summary": "Difference-in-differences study of Old Age Security on 2021 Census data. Found no significant effect on labour force participation."
+    },
     {
       "title": "F1 Data Visualization",
       "subtitle": "Data Visualization",
@@ -258,22 +378,8 @@
         "Power Query",
         "Kaggle"
       ],
-      "githubLink": "https://github.com/jagmansidhu/Data_Visualization_F1"
-    },
-    {
-      "title": "Does OAS cause a decline in labour participation rates?",
-      "subtitle": "ECON 398",
-      "tagline": "Difference-in-differences study with 2022 Canada Census data",
-      "desc": [
-        "Tested whether Old Age Security affects labour force participation using a differences-in-differences model with age eligibility, gender, income, and education controls. Found insignificant evidence that OAS affects participation."
-      ],
-      "tech": [
-        "R",
-        "Difference-in-Differences",
-        "Canada Census 2022"
-      ],
-      "githubLink": "https://github.com/jagmansidhu/OAS_Analysis_398",
-      "paperLink": "/assets/papers/oas-labour-participation.pdf"
+      "githubLink": "https://github.com/jagmansidhu/Data_Visualization_F1",
+      "summary": "Power BI dashboard covering 70 years of Formula 1 championship data, cleaned with Power Query."
     }
   ],
   "seo": {
@@ -315,333 +421,519 @@
   },
   "books": [
     {
-      "spineColor": "#1F3A5F",
-      "textColor": "#F4F0E8",
-      "height": 170,
-      "width": 24,
+      "spineColor": "#0b6fb8",
+      "textColor": "#ffffff",
+      "height": 210,
       "rating": 0,
       "title": "Catch-22",
       "author": "Joseph Heller",
-      "status": "reading",
+      "status": "read",
       "isbn": "9781451626650",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781451626650-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781451626650-L.jpg",
+      "pages": 523,
+      "published": 1961,
+      "face": "narrow",
+      "year": 2026,
+      "plainSpine": true
     },
     {
-      "spineColor": "#C4785A",
-      "textColor": "#FFF8F2",
-      "height": 177,
-      "width": 27,
+      "spineColor": "#c4161f",
+      "textColor": "#ffe9a8",
+      "height": 230,
       "rating": 0,
       "title": "The 48 Laws of Power",
       "author": "Robert Greene",
       "status": "read",
       "isbn": "9780140280195",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780140280195-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/6424160-L.jpg",
+      "pages": 452,
+      "published": 1998,
+      "face": "serif"
     },
     {
-      "spineColor": "#F0D9A8",
-      "textColor": "#2A2418",
-      "height": 184,
-      "width": 30,
+      "spineColor": "#4b2a6b",
+      "textColor": "#f7d93b",
+      "height": 203,
       "rating": 0,
       "title": "Rich Dad Poor Dad",
       "author": "Robert T. Kiyosaki",
       "status": "read",
       "isbn": "9781612680194",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+      "pages": 301,
+      "published": 1997,
+      "face": "sans"
     },
     {
-      "spineColor": "#3D6B58",
-      "textColor": "#E8F2EC",
-      "height": 191,
-      "width": 33,
+      "spineColor": "#1b1614",
+      "textColor": "#e2a468",
+      "height": 229,
       "rating": 0,
       "title": "Shoe Dog",
       "author": "Phil Knight",
       "status": "read",
       "isbn": "9781501135910",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781501135910-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781501135910-L.jpg",
+      "pages": 386,
+      "published": 2016,
+      "face": "narrow"
     },
     {
-      "spineColor": "#E8E4D9",
-      "textColor": "#1C1714",
-      "height": 198,
-      "width": 36,
+      "spineColor": "#0d2a9c",
+      "textColor": "#ffffff",
+      "height": 213,
       "rating": 0,
       "title": "The Magic of Thinking Big",
       "author": "David J. Schwartz",
       "status": "read",
       "year": 2022,
       "isbn": "9781501118210",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781501118210-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781501118210-L.jpg",
+      "pages": 309,
+      "published": 1959,
+      "face": "sans"
     },
     {
-      "spineColor": "#2C2C2C",
-      "textColor": "#F2F2F2",
-      "height": 205,
-      "width": 25,
+      "spineColor": "#6e1414",
+      "textColor": "#f3c9a5",
+      "height": 210,
       "rating": 0,
       "title": "Beneath a Scarlet Sky",
       "author": "Mark Sullivan",
       "status": "read",
       "year": 2022,
       "isbn": "9781503943377",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781503943377-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781503943377-L.jpg",
+      "pages": 524,
+      "published": 2017,
+      "face": "serif"
     },
     {
-      "spineColor": "#C45C26",
-      "textColor": "#FFF5EE",
-      "height": 172,
-      "width": 28,
+      "spineColor": "#8c1d28",
+      "textColor": "#f0dcc0",
+      "height": 203,
       "rating": 0,
       "title": "How to Win Friends and Influence People",
       "author": "Dale Carnegie",
       "status": "read",
       "year": 2022,
       "isbn": "9780671027032",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
+      "pages": 320,
+      "published": 1936,
+      "face": "serif"
     },
     {
-      "spineColor": "#C4A35A",
-      "textColor": "#1C1714",
-      "height": 179,
-      "width": 31,
+      "spineColor": "#12233f",
+      "textColor": "#f2e14c",
+      "height": 203,
       "rating": 0,
       "title": "The Midnight Library",
       "author": "Matt Haig",
       "status": "read",
       "year": 2022,
       "isbn": "9780525559474",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg",
+      "pages": 288,
+      "published": 2020,
+      "face": "sans"
     },
     {
-      "spineColor": "#5B7C99",
-      "textColor": "#F4F7FA",
-      "height": 186,
-      "width": 34,
+      "spineColor": "#3a302a",
+      "textColor": "#e7dcc8",
+      "height": 165,
       "rating": 0,
       "title": "The Art of War",
       "author": "Sun Tzu",
       "status": "read",
       "year": 2023,
       "isbn": "9781590302255",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781590302255-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781590302255-L.jpg",
+      "pages": 224,
+      "published": -500,
+      "face": "serif"
     },
     {
-      "spineColor": "#8B3A4A",
-      "textColor": "#FFEDEA",
-      "height": 193,
-      "width": 37,
+      "spineColor": "#f6c50e",
+      "textColor": "#15130e",
+      "height": 198,
       "rating": 0,
       "title": "How to Win at the Sport of Business",
       "author": "Mark Cuban",
       "status": "read",
       "year": 2023,
       "isbn": "9780349410470",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780349410470-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/14860509-L.jpg",
+      "pages": 94,
+      "published": 2011,
+      "face": "narrow"
     },
     {
-      "spineColor": "#E8B86D",
-      "textColor": "#2A1F14",
-      "height": 200,
-      "width": 26,
+      "spineColor": "#dedbd0",
+      "textColor": "#2f4a3c",
+      "height": 216,
       "rating": 0,
       "title": "The Psychology of Money",
       "author": "Morgan Housel",
       "status": "read",
       "year": 2023,
       "isbn": "9780857197689",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+      "pages": 242,
+      "published": 2020,
+      "face": "serif"
     },
     {
-      "spineColor": "#4A5D4E",
-      "textColor": "#EAF2EC",
-      "height": 207,
-      "width": 29,
+      "spineColor": "#2d4753",
+      "textColor": "#e9e14f",
+      "height": 216,
       "rating": 0,
       "title": "Read People Like a Book",
       "author": "Patrick King",
       "status": "read",
       "year": 2023,
       "isbn": "9781647432508",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781647432508-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/11983442-L.jpg",
+      "pages": 276,
+      "published": 2020,
+      "face": "sans"
     },
     {
-      "spineColor": "#6B4E71",
-      "textColor": "#F7EFF8",
-      "height": 174,
-      "width": 32,
+      "spineColor": "#eef2f4",
+      "textColor": "#17486c",
+      "height": 190,
       "rating": 0,
       "title": "1984",
       "author": "George Orwell",
       "status": "read",
       "year": 2023,
       "isbn": "9780451524935",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+      "pages": 328,
+      "published": 1949,
+      "face": "sans"
     },
     {
-      "spineColor": "#2F5D4A",
-      "textColor": "#E8F5EE",
-      "height": 181,
-      "width": 35,
+      "spineColor": "#201e20",
+      "textColor": "#f2a3d0",
+      "height": 190,
       "rating": 0,
       "title": "Animal Farm",
       "author": "George Orwell",
       "status": "read",
       "year": 2023,
       "isbn": "9780451526342",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg",
+      "pages": 140,
+      "published": 1945,
+      "face": "sans"
     },
     {
-      "spineColor": "#8B4513",
-      "textColor": "#F5E6D3",
-      "height": 188,
-      "width": 24,
+      "spineColor": "#0f2b4a",
+      "textColor": "#ff8a80",
+      "height": 229,
       "rating": 0,
       "title": "Unscripted",
       "author": "MJ DeMarco",
       "status": "read",
       "year": 2023,
       "isbn": "9780987511034",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780987511034-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/10418284-L.jpg",
+      "pages": 416,
+      "published": 2017,
+      "face": "narrow"
     },
     {
-      "spineColor": "#1A1A2E",
-      "textColor": "#EAEAEA",
-      "height": 195,
-      "width": 27,
+      "spineColor": "#5c5a35",
+      "textColor": "#f4ecd4",
+      "height": 198,
       "rating": 0,
       "title": "The Log of a Cowboy",
       "author": "Andy Adams",
       "status": "read",
       "year": 2024,
       "isbn": "9780143039686",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780143039686-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780143039686-L.jpg",
+      "pages": 262,
+      "published": 1903,
+      "face": "serif"
     },
     {
-      "spineColor": "#4A3728",
-      "textColor": "#F0E6D8",
-      "height": 202,
-      "width": 30,
+      "spineColor": "#f7f5f0",
+      "textColor": "#b3261e",
+      "height": 203,
       "rating": 0,
       "title": "The Paradox of Choice",
       "author": "Barry Schwartz",
       "status": "read",
       "year": 2025,
       "isbn": "9780060005689",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780060005689-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780060005689-L.jpg",
+      "pages": 265,
+      "published": 2004,
+      "face": "narrow",
+      "plainSpine": true
     },
     {
-      "spineColor": "#7A1F2B",
-      "textColor": "#FFE8EB",
-      "height": 209,
-      "width": 33,
+      "spineColor": "#24372f",
+      "textColor": "#f2ece0",
+      "height": 198,
       "rating": 0,
       "title": "The Count of Monte Cristo",
       "author": "Alexandre Dumas",
       "status": "read",
       "year": 2025,
       "isbn": "9780140449266",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780140449266-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780140449266-L.jpg",
+      "pages": 1276,
+      "published": 1844,
+      "face": "serif"
     },
     {
-      "spineColor": "#3E5641",
-      "textColor": "#E7F0E8",
-      "height": 176,
-      "width": 36,
+      "spineColor": "#a8142a",
+      "textColor": "#ffd23f",
+      "height": 190,
       "rating": 0,
       "title": "Atlas Shrugged",
       "author": "Ayn Rand",
       "status": "read",
       "year": 2026,
       "isbn": "9780451191144",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780451191144-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780451191144-L.jpg",
+      "pages": 1096,
+      "published": 1957,
+      "face": "narrow"
     },
     {
-      "spineColor": "#B8860B",
-      "textColor": "#1C1714",
-      "height": 183,
-      "width": 25,
+      "spineColor": "#7a5a1f",
+      "textColor": "#fbeecb",
+      "height": 178,
       "rating": 0,
       "title": "The Four Agreements",
       "author": "Don Miguel Ruiz",
       "status": "read",
       "year": 2026,
       "isbn": "9781878424310",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781878424310-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781878424310-L.jpg",
+      "pages": 140,
+      "published": 1997,
+      "face": "serif"
     },
     {
-      "spineColor": "#2E4057",
-      "textColor": "#E8EEF5",
-      "height": 190,
-      "width": 28,
+      "spineColor": "#cf1c24",
+      "textColor": "#ffffff",
+      "height": 184,
       "rating": 0,
       "title": "The Little Book of Common Sense Investing",
       "author": "John C. Bogle",
       "status": "want",
       "isbn": "9781119404507",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781119404507-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781119404507-L.jpg",
+      "pages": 270,
+      "published": 2007,
+      "face": "serif"
     },
     {
-      "spineColor": "#5C4033",
-      "textColor": "#F5EDE4",
-      "height": 197,
-      "width": 31,
+      "spineColor": "#e6e3e0",
+      "textColor": "#2348a0",
+      "height": 240,
       "rating": 0,
       "title": "Margin of Safety",
       "author": "Seth Klarman",
       "status": "want",
       "isbn": "9780887305108",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780887305108-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780887305108-L.jpg",
+      "pages": 249,
+      "published": 1991,
+      "face": "narrow"
     },
     {
-      "spineColor": "#0F4C5C",
-      "textColor": "#E6F4F5",
-      "height": 204,
-      "width": 34,
+      "spineColor": "#16283f",
+      "textColor": "#6fd6ea",
+      "height": 213,
       "rating": 0,
       "title": "The Lessons of History",
       "author": "Will & Ariel Durant",
       "status": "want",
       "isbn": "9781439149959",
-      "cover": "https://covers.openlibrary.org/b/isbn/9781439149959-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9781439149959-L.jpg",
+      "pages": 117,
+      "published": 1968,
+      "face": "serif",
+      "spineText": "#10222f"
     },
     {
-      "spineColor": "#6B2D5C",
-      "textColor": "#F8EAF4",
-      "height": 171,
-      "width": 37,
+      "spineColor": "#eb9a1a",
+      "textColor": "#1c1206",
+      "height": 203,
       "rating": 0,
       "title": "The War of the Worlds",
       "author": "H.G. Wells",
       "status": "want",
       "isbn": "9780241341346",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780241341346-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/36314-L.jpg",
+      "pages": 206,
+      "published": 1898,
+      "face": "narrow",
+      "spineText": "#fff3b0"
     },
     {
-      "spineColor": "#3D405B",
-      "textColor": "#EEF0F7",
-      "height": 178,
-      "width": 26,
+      "spineColor": "#5b2420",
+      "textColor": "#f0dcb8",
+      "height": 213,
       "rating": 0,
       "title": "The Iliad",
       "author": "Homer",
       "status": "want",
       "isbn": "9780140275368",
       "note": "Listed with The Odyssey",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780140275368-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/12621988-L.jpg",
+      "pages": 704,
+      "published": -750,
+      "face": "serif"
     },
     {
-      "spineColor": "#BC6C25",
-      "textColor": "#FFF5E8",
-      "height": 185,
-      "width": 29,
+      "spineColor": "#e0954a",
+      "textColor": "#3f1410",
+      "height": 213,
       "rating": 0,
       "title": "The Odyssey",
       "author": "Homer",
       "status": "want",
       "isbn": "9780140268867",
-      "cover": "https://covers.openlibrary.org/b/isbn/9780140268867-L.jpg"
+      "cover": "https://covers.openlibrary.org/b/isbn/9780140268867-L.jpg",
+      "pages": 560,
+      "published": -725,
+      "face": "serif"
+    },
+    {
+      "spineColor": "#17476b",
+      "textColor": "#ffffff",
+      "height": 198,
+      "rating": 0,
+      "title": "The Call of the Wild",
+      "author": "Jack London",
+      "status": "read",
+      "year": 2026,
+      "isbn": "9780241735282",
+      "cover": "https://covers.openlibrary.org/b/id/15773229-L.jpg",
+      "pages": 160,
+      "published": 1903,
+      "face": "sans"
+    },
+    {
+      "spineColor": "#1f2226",
+      "textColor": "#f2f2f2",
+      "height": 203,
+      "rating": 0,
+      "title": "City of Thieves",
+      "author": "David Benioff",
+      "status": "read",
+      "year": 2026,
+      "isbn": "9780452295292",
+      "cover": "https://covers.openlibrary.org/b/id/10132617-L.jpg",
+      "pages": 258,
+      "published": 2008,
+      "face": "narrow"
+    },
+    {
+      "spineColor": "#c8102e",
+      "textColor": "#ffffff",
+      "height": 233,
+      "rating": 0,
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "status": "reading",
+      "isbn": "9781491903117",
+      "cover": "https://covers.openlibrary.org/b/id/14541673-L.jpg",
+      "pages": 616,
+      "published": 2017,
+      "face": "sans",
+      "spineText": "#1a1a1a"
+    },
+    {
+      "spineColor": "#8fd0d2",
+      "textColor": "#1f3560",
+      "height": 210,
+      "rating": 0,
+      "title": "Less",
+      "author": "Andrew Sean Greer",
+      "status": "reading",
+      "isbn": "9780316316132",
+      "cover": "https://covers.openlibrary.org/b/id/8596367-L.jpg",
+      "pages": 272,
+      "published": 2017,
+      "face": "narrow"
+    },
+    {
+      "spineColor": "#3a6b88",
+      "textColor": "#fbe3c8",
+      "height": 198,
+      "rating": 0,
+      "title": "East of Eden",
+      "author": "John Steinbeck",
+      "status": "want",
+      "isbn": "9780241980354",
+      "cover": "https://covers.openlibrary.org/b/id/15262551-L.jpg",
+      "pages": 736,
+      "published": 1952,
+      "face": "sans"
+    },
+    {
+      "spineColor": "#e6dcc4",
+      "textColor": "#a8231b",
+      "height": 229,
+      "rating": 0,
+      "title": "Demon Copperhead",
+      "author": "Barbara Kingsolver",
+      "status": "want",
+      "isbn": "9780063252011",
+      "cover": "https://covers.openlibrary.org/b/id/14817077-L.jpg",
+      "pages": 560,
+      "published": 2022,
+      "face": "narrow"
+    },
+    {
+      "spineColor": "#f1f2f0",
+      "textColor": "#1c638f",
+      "height": 210,
+      "rating": 0,
+      "title": "Algorithms to Live By",
+      "author": "Brian Christian & Tom Griffiths",
+      "status": "want",
+      "isbn": "9781250118363",
+      "cover": "https://covers.openlibrary.org/b/id/10142094-L.jpg",
+      "pages": 366,
+      "published": 2016,
+      "face": "serif"
+    },
+    {
+      "spineColor": "#2b2a20",
+      "textColor": "#c9d08a",
+      "height": 203,
+      "rating": 0,
+      "title": "Stoner",
+      "author": "John Williams",
+      "status": "want",
+      "isbn": "9781590171998",
+      "cover": "https://covers.openlibrary.org/b/id/8310729-L.jpg",
+      "pages": 278,
+      "published": 1965,
+      "face": "serif"
+    },
+    {
+      "spineColor": "#17505a",
+      "textColor": "#f3e3b8",
+      "height": 203,
+      "rating": 0,
+      "title": "All the Light We Cannot See",
+      "author": "Anthony Doerr",
+      "status": "want",
+      "isbn": "9781501173219",
+      "cover": "https://covers.openlibrary.org/b/id/15171248-L.jpg",
+      "pages": 544,
+      "published": 2014,
+      "face": "sans"
     }
   ],
   "music": {
@@ -652,7 +944,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/57b095ef7c5cde55c7fb016ec4ce6301/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Pathos%20%28Live%20at%20the%20Royal%20Albert%20Hall%29%20Ludovico%20Einaudi",
         "album": "Pathos (Live at the Royal Albert Hall)",
-        "deezerId": 4063096651
+        "deezerId": 4063096651,
+        "colors": [
+          "#7f8fd6",
+          "#e58fc0"
+        ]
       },
       {
         "title": "Stillness & Solace",
@@ -660,7 +956,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/8bce34de4569654df9a873509ee95add/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Stillness%20%26%20Solace%20FableForte",
         "album": "Stillness & Solace",
-        "deezerId": 2708728372
+        "deezerId": 2708728372,
+        "colors": [
+          "#4f9a78",
+          "#d3ead6"
+        ]
       },
       {
         "title": "Solace",
@@ -668,7 +968,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/95f18500a68fc9be7bec11f1fe7d4183/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Solace%20Txmy",
         "album": "Solace",
-        "deezerId": 3967566571
+        "deezerId": 3967566571,
+        "colors": [
+          "#3f8fd0",
+          "#d8ecfa"
+        ]
       },
       {
         "title": "Blissful",
@@ -676,7 +980,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/57ea143fb8a3df262363b21ea914c122/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Blissful%20Txmy",
         "album": "Late Nights",
-        "deezerId": 3434260621
+        "deezerId": 3434260621,
+        "colors": [
+          "#2f8f86",
+          "#f3a65a"
+        ]
       },
       {
         "title": "Nacar (feat. Nathan Ball)",
@@ -684,7 +992,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/6fbdeceefd91a249466dc889abe640b1/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Nacar%20%28feat.%20Nathan%20Ball%29%20Parra%20for%20Cuva",
         "album": "Nacar",
-        "deezerId": 3776383412
+        "deezerId": 3776383412,
+        "colors": [
+          "#7a78d8",
+          "#c9f0ee"
+        ]
       },
       {
         "title": "Don't Go",
@@ -692,7 +1004,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/639f6dc4d68b92572ac2abab71e3663d/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Don%27t%20Go%20Christopher%20Dennis%20Coleman",
         "album": "Don't Go",
-        "deezerId": 736210392
+        "deezerId": 736210392,
+        "colors": [
+          "#8a8a8a",
+          "#f0f0f0"
+        ]
       },
       {
         "title": "Onwards",
@@ -700,7 +1016,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/4a6fe40a8f938270923cdf2cf2d307b8/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Onwards%20Dylan%20John%20Sparkes",
         "album": "Vibrations Of Love",
-        "deezerId": 2547298252
+        "deezerId": 2547298252,
+        "colors": [
+          "#c9743a",
+          "#a8d8e8"
+        ]
       },
       {
         "title": "Golden Brown",
@@ -708,7 +1028,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/bbf8318008691a08531f913497428b97/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Golden%20Brown%20Dramatica",
         "album": "Golden Brown",
-        "deezerId": 3812338092
+        "deezerId": 3812338092,
+        "colors": [
+          "#a8763a",
+          "#f3cf6b"
+        ]
       },
       {
         "title": "The Ghost in Your Smile",
@@ -716,7 +1040,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/61e06c660dab7fa60cff30e5b41d58b5/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/The%20Ghost%20in%20Your%20Smile%20Les%20Tr%C3%A8s",
         "album": "Les Très",
-        "deezerId": 570570732
+        "deezerId": 570570732,
+        "colors": [
+          "#4d8488",
+          "#d5e6e0"
+        ]
       },
       {
         "title": "FOREVER",
@@ -724,7 +1052,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/143f33e8db79922d32a994cdf85fc98e/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/FOREVER%20OAFF%20%26%20Pratika%20Gopinath",
         "album": "Between Flowers",
-        "deezerId": 3208952921
+        "deezerId": 3208952921,
+        "colors": [
+          "#d8a91a",
+          "#f0583a"
+        ]
       },
       {
         "title": "Jind Mahi (Remix)",
@@ -732,7 +1064,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/c5734b387ee94b1043fc80d0368f4d16/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Jind%20Mahi%20%28Remix%29%20Mastane%2C%20Raaginder%2C%20DJ%20Sudi%20%26%20Malkit%20Singh",
         "album": "Jind Mahi",
-        "deezerId": 3948953741
+        "deezerId": 3948953741,
+        "colors": [
+          "#d9853b",
+          "#f8dc8a"
+        ]
       },
       {
         "title": "Symphony No. 6 in F Major, Op. 68 \"Pastoral\"",
@@ -740,7 +1076,11 @@
         "cover": "https://cdn-images.dzcdn.net/images/cover/a03b4bbb48523dedddd7f92f856d0972/1000x1000-000000-80-0-0.jpg",
         "link": "https://open.spotify.com/search/Symphony%20No.%206%20in%20F%20Major%2C%20Op.%2068%20%22Pastoral%22%20Berliner%20Philharmoniker%20%26%20Herbert%20von%20Karajan",
         "album": "Beethoven: The 9 Symphonies",
-        "deezerId": 4110496
+        "deezerId": 4110496,
+        "colors": [
+          "#7f9a3a",
+          "#f1e94a"
+        ]
       }
     ]
   }

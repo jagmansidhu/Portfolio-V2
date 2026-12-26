@@ -1,0 +1,179 @@
+.viewer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  background: none;
+  color: var(--text-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.viewer:focus-visible {
+  outline: none;
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.viewer-stage {
+  height: min(100dvh, 46rem);
+  /* As wide as a book, so a click beside it is a click on the background, which closes the view. */
+  width: 100%;
+  clip-path: inset(10% 24%);
+}
+
+/* Without 3D graphics: the cover itself, on a page of its own. */
+.viewer.is-flat {
+  background: var(--page);
+}
+
+.viewer-stage img {
+  height: 66%;
+  margin: 17% auto 0;
+}
+
+.viewer-info {
+  position: relative;
+  width: min(26rem, 100% - 2.5rem);
+}
+
+.viewer-info :is(h2, p, dl, dd) {
+  margin: 0;
+}
+
+.viewer-info h2 {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.viewer-info dl {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  /* Holds still while the text inside changes from book to book. */
+  min-height: 7.2rem;
+  align-content: start;
+}
+
+.viewer-info dl div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+}
+
+.viewer-info dt {
+  color: var(--text-soft);
+}
+
+.viewer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline var(--underline);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.viewer-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.viewer-actions button,
+.viewer-close {
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.viewer-actions button {
+  text-decoration: underline var(--underline);
+  text-underline-offset: 0.25em;
+}
+
+.viewer-actions button:hover {
+  text-decoration-color: currentColor;
+}
+
+.viewer-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-soft);
+}
+
+.viewer-close:hover {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer :is(.viewer-info, .viewer-close) {
+    transition: opacity 0.16s ease;
+    animation: viewer-in 0.35s ease 0.2s backwards;
+  }
+}
+
+.viewer.is-leaving :is(.viewer-info, .viewer-close) {
+  opacity: 0;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+  }
+
+  .viewer-stage {
+    width: 100%;
+    height: 48dvh;
+  }
+
+  .viewer-info {
+    padding-bottom: 1.5rem;
+  }
+
+  .viewer-info h2 {
+    font-size: 1.375rem;
+  }
+
+  .viewer-info dl {
+    margin-top: 0.75rem;
+  }
+
+}

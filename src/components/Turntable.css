@@ -1,0 +1,143 @@
+.turntable {
+  position: relative;
+  width: 100%;
+}
+
+.turntable-ring,
+.turntable-arm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.turntable-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--low), transparent);
+  opacity: 0.25;
+}
+
+.turntable-platter {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  touch-action: pan-y; /* a vertical swipe still scrolls the page */
+  user-select: none;
+}
+
+.turntable-platter:active {
+  cursor: grabbing;
+}
+
+.turntable-disc,
+.turntable-disc canvas,
+.turntable-sheen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.turntable-disc img {
+  position: absolute;
+  inset: 34%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The spindle. */
+.turntable-disc::after {
+  content: '';
+  position: absolute;
+  inset: 49.2%;
+  border-radius: 50%;
+  background: #d9d9d9;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Light on vinyl stays put while the disc turns under it. */
+.turntable-sheen {
+  background: conic-gradient(
+    from 20deg,
+    transparent 4%,
+    rgba(255, 255, 255, 0.13) 9%,
+    transparent 16%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.1) 59%,
+    transparent 66%
+  );
+  mask: radial-gradient(closest-side, transparent 33%, #000 33.5%);
+  pointer-events: none;
+}
+
+.turntable-play {
+  position: absolute;
+  top: 44%;
+  left: 44%;
+  /* Said outright: Safari won't size an SVG from its insets. */
+  width: 12%;
+  height: 12%;
+  padding: 1.2%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  transition: opacity 0.2s ease;
+}
+
+.turntable.is-playing .turntable-play {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .turntable:not(.is-playing) .turntable-platter:hover .turntable-play {
+    background: #000;
+  }
+}
+
+.arm-base {
+  fill: color-mix(in oklab, var(--page), var(--text) 14%);
+  stroke: var(--rule);
+  stroke-width: 0.006;
+}
+
+.arm-tube {
+  stroke: #b9b9bd;
+  stroke-width: 0.022;
+}
+
+.arm-weight,
+.arm-head {
+  fill: #3a3a3e;
+}
+
+.arm-cap {
+  fill: #8d8d92;
+}
+
+.arm-needle {
+  fill: #fff;
+}
+
+.turntable-arm g {
+  filter: drop-shadow(0.01px 0.02px 0.012px rgba(0, 0, 0, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turntable-platter {
+    animation: record-on 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes record-on {
+  from {
+    opacity: 0;
+    transform: translateX(-14%) rotate(-24deg);
+  }
+}
