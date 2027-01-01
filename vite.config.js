@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolveDeezerPreviews } from './api/_resolveDeezerPreviews.js'
+import { writeUp } from './src/lib/writeUp.js'
 
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
@@ -67,7 +68,17 @@ function deezerPreviewsDevPlugin() {
   }
 }
 
+// Write-ups become HTML while building, so the converter never reaches the browser.
+function writeUpsPlugin() {
+  return {
+    name: 'write-ups',
+    transform(source, id) {
+      if (id.endsWith('.md')) return { code: `export default ${JSON.stringify(writeUp(source))}`, map: null, moduleType: 'js' }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), deezerPreviewsDevPlugin()],
+  plugins: [react(), deezerPreviewsDevPlugin(), writeUpsPlugin()],
 })

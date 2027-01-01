@@ -25,20 +25,8 @@ export function writtenLabel(year) {
   return year < 0 ? `Around ${-year} BC` : String(year);
 }
 
-export function groupBooks(books, order) {
-  if (order === 'length') {
-    return bucket(
-      [...books].sort((a, b) => b.pages - a.pages),
-      (b) => (b.pages >= 500 ? '500 pages and up' : b.pages >= 250 ? '250 to 499' : 'Under 250')
-    );
-  }
-  if (order === 'written') {
-    return bucket(
-      [...books].sort((a, b) => a.published - b.published),
-      ({ published: y }) =>
-        y < 0 ? 'Antiquity' : y < 1900 ? '1800s' : y < 1950 ? '1900 to 1949' : y < 2000 ? '1950 to 1999' : '2000 on'
-    );
-  }
+/** Now, next, then back through the years. */
+export function groupBooks(books) {
   const rank = (b) => (b.status === 'reading' ? 1e5 : b.status === 'want' ? 1e4 : (b.year ?? 0));
   return bucket(
     [...books].sort((a, b) => rank(b) - rank(a) || a.title.localeCompare(b.title)),

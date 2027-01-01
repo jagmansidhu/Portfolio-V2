@@ -251,13 +251,9 @@ export function createPainter(canvas) {
   };
 }
 
-/** Turns in degrees, about x, then y, then z, as a matrix in the order WebGL reads. */
-export function turnMatrix(rx, ry, rz) {
-  const [a, b, c] = [rx, ry, rz].map((deg) => (deg * Math.PI) / 180);
-  const [sx, cx, sy, cy, sz, cz] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b), Math.sin(c), Math.cos(c)];
-  return [
-    cy * cz, cx * sz + sx * sy * cz, sx * sz - cx * sy * cz,
-    -cy * sz, cx * cz - sx * sy * sz, sx * cz + cx * sy * sz,
-    sy, -sx * cy, cx * cy,
-  ];
+/** Turns in degrees, about x, then y, as a matrix in the order WebGL reads. */
+export function turnMatrix(rx, ry) {
+  const [a, b] = [rx, ry].map((deg) => (deg * Math.PI) / 180);
+  const [sx, cx, sy, cy] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b)];
+  return [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
 }

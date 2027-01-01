@@ -13,10 +13,15 @@ Photos, screenshots, and documents remain under `public/assets/`.
 ## Pages
 
 - `/` is the résumé: intro, featured work, experience, projects, volunteering, research, education and skills. Printing it gives a one-page résumé.
+- `/work/<slug>` is the write-up behind each entry on the résumé.
 - `/books` and `/music` are the library and listening pages.
 - `/experience`, `/projects` and `/data` redirect to their section on `/`.
 
-On the home page, `when` is the date label, `summary` is the one-line description, `current: true` highlights the date, and `webOnly: true` leaves an entry out of the printed résumé. The research section isn't printed either. The longer `desc` text is kept as an archive and isn't shown.
+On the home page, `when` is the date label, `line` is the one-liner under the title, `slug` names its write-up, `summary` and `tech` are what the printed résumé shows, `current: true` highlights the date, and `hidden: true` on a project keeps it and its write-up page off the site. The research section isn't printed either.
+
+## Write-ups
+
+Each entry's story is a Markdown file in [`content/work/`](content/work), named after its `slug`. Write under the headings, or change them. A heading with nothing under it stays off the site, and so do `<!-- notes -->`, though anyone can read those in the repo if it's public. Images go in `public/assets/` and are added with `![what it shows](/assets/name.webp)`.
 
 For `books`, `pages` sets the spine thickness, `height` is the edition's height in mm, `published` is the year written (negative for BC), and `face` is `serif`, `sans` or `narrow`.
 

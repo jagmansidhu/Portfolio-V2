@@ -1,7 +1,6 @@
 import { bookMesh } from './bookModel';
 import { loadFaces, loadImage, paintLabels, paintSpine } from './bookArt';
 import { readColor as color } from './color';
-import { assignLanes, distance, flightTime, pose } from './flight';
 import { EYE, createPainter, turnMatrix } from './gl';
 import { BOARD, bookKey, bookSize } from './shelving';
 import { snap, spring, step } from './spring';
@@ -9,7 +8,6 @@ import { snap, spring, step } from './spring';
 const MARGIN = 220; // px drawn above and below the window, so a fast scroll never runs out
 const DEEP = 150; // of a shelf
 const OUT = 20; // how far boards reach past the books
-const WAVE = 10; // ms between one book setting off and the next
 const REST = 3; // degrees books lean back on the shelf
 const HAND = { rx: -5, ry: 32, z: 260 };
 const PEEK = { rx: -4, ry: 26, size: 1.4 };
@@ -33,7 +31,6 @@ export function createBookStage(books) {
         book,
         ...bookSize(book),
         spot: null, // where it stands
-        flight: null,
         hover: spring(0, 15),
         held: spring(0, 9.5), // 0 on the shelf, 1 in the hand
         turn: spring(0, 7.5), // the same, a little behind
@@ -44,7 +41,6 @@ export function createBookStage(books) {
   );
   const veil = spring(0, 9);
   const room = spring(1, 14);
-  const words = spring(1, 9);
   const eye = { x: spring(0, 7), y: spring(0, 7) };
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -52,9 +48,8 @@ export function createBookStage(books) {
   let host = null;
   let frame = 0;
   let last = 0;
-  let now = 0;
-  let shelves = null; // { el, order, boards, width, scale, left, top }
-  let boards = []; // { y: spring, image }
+  let shelves = null; // { el, boards, width, scale, left, top }
+  let boards = []; // { y, image, last }
   let peek = null; // { el, key }
   let hand = null; // { x, y, scale } in the window
   let heldKey = null;
@@ -145,17 +140,15 @@ export function createBookStage(books) {
       const box = peek.box;
       return { x: box.x, y: box.y, z: 0, size: PEEK.size, rx: PEEK.rx, ry: PEEK.ry, own: 1 };
     }
-    const { flight, spot } = actor;
+    const { spot } = actor;
     if (!spot || !shelves) return null;
-    const at = flight ? pose(flight.from, flight.to, Math.max(0, (now - flight.start) / flight.time), flight.lane) : spot;
     return {
-      x: at.x + shelves.left,
-      y: at.y + shelves.top,
-      z: at.z,
-      size: at.size * shelves.scale,
-      rx: (at.rx ?? 0) + REST,
-      ry: at.ry ?? 0,
-      rz: at.rz ?? 0,
+      x: spot.x + shelves.left,
+      y: spot.y + shelves.top,
+      z: spot.z,
+      size: spot.size * shelves.scale,
+      rx: REST,
+      ry: 0,
       own: 0,
     };
   };
@@ -168,7 +161,6 @@ export function createBookStage(books) {
     const v = actor.hover.value * (1 - h);
     const at = {
       ...base,
-      rz: base.rz ?? 0,
       x: base.x + actor.nudge.value,
       y: base.y - 4 * v,
       z: base.z + (peek ? 10 : 62) * v,
@@ -186,7 +178,6 @@ export function createBookStage(books) {
       size: mix(at.size, size, h),
       rx: mix(at.rx, HAND.rx, t),
       ry: mix(at.ry, HAND.ry, t),
-      rz: at.rz * (1 - h),
       own: mix(at.own, 1, ease(Math.min(1, h))),
     };
   };
@@ -242,7 +233,7 @@ export function createBookStage(books) {
         spine: actor.spine,
         color: actor.solid,
         leaves: actor.depth / 1.7,
-        turn: turnMatrix(at.rx, at.ry, at.rz),
+        turn: turnMatrix(at.rx, at.ry),
         at: [at.x, at.y, at.z],
         size: at.size,
         shown: actor.fade.value,
@@ -267,7 +258,7 @@ export function createBookStage(books) {
   const drawRoom = (top, high, seen) => {
     const { left, width } = shelves;
     const [x, across] = [left - OUT, [width + OUT * 2, 0, 0]];
-    const inView = boards.map((b) => ({ ...b, at: b.y.value + shelves.top - top })).filter((b) => b.at > -360 && b.at < high + 60);
+    const inView = boards.map((b) => ({ ...b, at: b.y + shelves.top - top })).filter((b) => b.at > -360 && b.at < high + 60);
 
     painter.depth('none');
     for (const b of inView) {
@@ -303,11 +294,11 @@ export function createBookStage(books) {
     painter.depth('test');
     for (const b of inView) {
       painter.flat({ kind: 0, from: [x, b.at + BOARD - 1, 0.1], across, down: [0, 1, 0], a: paint.boardEdge });
-      if (b.image) painter.flat({ kind: 1, from: [x, b.at, 0.1], across, down: [0, BOARD, 0], a: [0, 0, 0, words.value], image: b.image });
+      if (b.image) painter.flat({ kind: 1, from: [x, b.at, 0.1], across, down: [0, BOARD, 0], a: [0, 0, 0, 1], image: b.image });
     }
     // Where a book meets the board.
     for (const { actor, at, lifted } of seen) {
-      if (lifted || actor.flight) continue;
+      if (lifted) continue;
       const [w, d] = [actor.width * at.size, actor.depth * at.size];
       const strength = paint.bookShade[3] * 0.8 * Math.max(0, 1 - actor.hover.value);
       painter.flat({
@@ -332,7 +323,6 @@ export function createBookStage(books) {
     // After a pause or a hitch, carry on from where things were instead of leaping ahead.
     const dt = Math.min(0.034, Math.max(0.001, (time - last) / 1000));
     last = time;
-    now += dt * 1000;
 
     let busy = waiting.length > 0;
     for (const upload of waiting.splice(0, 3)) upload();
@@ -340,13 +330,9 @@ export function createBookStage(books) {
       if (calm.matches) snap(s);
       else if (step(s, dt)) busy = true;
     };
-    [veil, room, words, eye.x, eye.y, ...boards.map((b) => b.y)].forEach(move);
+    [veil, room, eye.x, eye.y].forEach(move);
     for (const actor of actors.values()) {
       springsOf(actor).forEach(move);
-      if (actor.flight) {
-        if (calm.matches || now >= actor.flight.start + actor.flight.time) actor.flight = null;
-        else busy = true;
-      }
       // Faded out in the hand: it is back on its shelf by the time anyone looks, and the next can come in.
       if (actor.leaving && actor.fade.value < 0.12) {
         busy = true;
@@ -413,47 +399,16 @@ export function createBookStage(books) {
     shelves.top = box.top + window.scrollY;
   };
 
-  /** Books on shelves. Given a new `order`, they fly to it; otherwise they just stand where told. */
-  const setShelves = ({ el, order, spots, boards: next, width, scale, counts }) => {
-    const before = shelves;
+  /** Books on shelves, standing where told. */
+  const setShelves = ({ el, spots, boards: next, width, scale, counts }) => {
     peek = null;
     snap(room, 1);
-    shelves = { el, order, boards: next, width, scale, counts };
+    shelves = { el, boards: next, width, scale, counts };
     place();
-    const fly = before && before.order !== order && before.width === width && host && painter && !calm.matches;
-
-    const flying = [];
-    const edge = window.innerHeight + 420;
-    for (const [key, actor] of actors) {
-      const to = spots.get(key);
-      const { flight } = actor;
-      const from = flight ? pose(flight.from, flight.to, Math.max(0, (now - flight.start) / flight.time), flight.lane) : actor.spot;
-      actor.spot = to;
-      actor.flight = null;
-      if (!fly || !from || distance(from, to) < 1) continue;
-      const seen = (s) => s.y + shelves.top - window.scrollY > -60 && s.y + shelves.top - window.scrollY < edge;
-      if (!seen(from) && !seen(to)) continue;
-      flying.push({ actor, from, to, start: flight ? 0 : to.turn * WAVE, time: flightTime(from, to), w: to.w, h: to.h });
-    }
-    if (flying.length) {
-      const lanes = assignLanes(flying);
-      flying.forEach(({ actor, from, to, start, time }, i) => {
-        actor.flight = { from, to, start: now + start, time, lane: lanes[i] };
-      });
-    }
-
-    const old = boards;
-    boards = next.map(({ y }, i) => {
-      const s = spring(fly ? (old[i]?.y.value ?? y + 120) : y, 7);
-      s.target = y;
-      return { y: s, image: null, last: i === next.length - 1 };
-    });
-    if (painter) old.forEach((b) => b.image && painter.forget(b.image));
+    for (const [key, actor] of actors) actor.spot = spots.get(key);
+    if (painter) boards.forEach((b) => b.image && painter.forget(b.image));
+    boards = next.map(({ y }, i) => ({ y, image: null, last: i === next.length - 1 }));
     label();
-    if (fly) {
-      snap(words, 0);
-      words.target = 1;
-    }
     wake();
   };
 
@@ -463,7 +418,6 @@ export function createBookStage(books) {
     const actor = actors.get(key);
     shelves = null;
     peek = { el, key, box: { x: 0, y: 0 } };
-    for (const a of actors.values()) a.flight = null;
     dress(actor);
     if (changed && heldKey === null) {
       snap(actor.hover, 0);
@@ -572,7 +526,6 @@ export function createBookStage(books) {
       snap(veil, 0);
       for (const actor of actors.values()) {
         actor.spot = null;
-        actor.flight = null;
         actor.leaving = false;
         [actor.held, actor.turn, actor.hover, actor.nudge].forEach((s) => snap(s, 0));
         snap(actor.fade, 1);

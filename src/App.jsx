@@ -13,6 +13,7 @@ import { useTheme } from './theme';
 const FIRST_COVERS = 14;
 
 const Music = lazy(() => import('./pages/Music'));
+const Work = lazy(() => import('./pages/Work'));
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/" element={<Home theme={theme} onToggleTheme={toggle} />} />
           <Route path="/books" element={<Books theme={theme} onToggleTheme={toggle} />} />
           <Route path="/music" element={<Music theme={theme} onToggleTheme={toggle} />} />
+          <Route path="/work/:slug" element={<Work theme={theme} onToggleTheme={toggle} />} />
           {/* Old folder pages now live as sections on the home page. */}
           <Route path="/experience" element={<Navigate to="/#experience" replace />} />
           <Route path="/projects" element={<Navigate to="/#projects" replace />} />

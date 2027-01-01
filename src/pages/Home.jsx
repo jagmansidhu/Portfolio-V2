@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
 import Contents from '../components/Contents';
+import Out from '../components/Out';
 import SiteHeader from '../components/SiteHeader';
+import { reach } from '../lib/reach';
 import content from '../../content/portfolio-content.json';
 import './Home.css';
 
@@ -16,6 +19,8 @@ const printContact = [person.email, links.website, links.github, links.linkedin]
   s.replace(/^https?:\/\//, '').replace(/\/$/, '')
 );
 
+const toWork = reach(() => import('./Work'));
+
 const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
@@ -24,14 +29,6 @@ const sections = [
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
 ];
-
-function Out({ href, children, ...rest }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer" {...rest}>
-      {children}
-    </a>
-  );
-}
 
 function Section({ id, title, children }) {
   return (
@@ -43,37 +40,29 @@ function Section({ id, title, children }) {
 }
 
 function Entry({ item, title, org }) {
-  const actions = [
-    ['Live', item.projectLink],
-    ['Paper', item.paperLink],
-    ['GitHub', item.githubLink],
-    ['Post', item.linkedinLink],
-  ].filter(([, href]) => href);
-
   return (
-    <li className={`entry${item.webOnly ? ' is-web-only' : ''}`}>
+    <li className="entry">
       {item.when && (
         <p className={`entry-when${item.current ? ' is-current' : ''}`}>{item.when}</p>
       )}
       <div className="entry-body">
         <div className="entry-head">
           <h3>
-            {title}
-            {org && <span className="entry-org">, {org}</span>}
+            <Link className="entry-link" to={`/work/${item.slug}`} {...toWork}>
+              {title}
+              {org && <span className="entry-org">, {org}</span>}
+              <span className="entry-go">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </Link>
           </h3>
           {item.award && <p className="entry-award">{item.award}</p>}
-          {actions.length > 0 && (
-            <p className="entry-actions">
-              {actions.map(([label, href]) => (
-                <Out key={label} href={href} className="link" aria-label={`${title}: ${label}`}>
-                  {label}
-                </Out>
-              ))}
-            </p>
-          )}
         </div>
-        <p className="entry-summary">{item.summary}</p>
-        {item.tech && <p className="entry-tech">{item.tech.join(', ')}</p>}
+        <p className="entry-line">{item.line}</p>
+        <p className="entry-summary print-only">{item.summary}</p>
+        {item.tech && <p className="entry-tech print-only">{item.tech.join(', ')}</p>}
       </div>
     </li>
   );
@@ -147,7 +136,7 @@ export default function Home({ theme, onToggleTheme }) {
 
         <Section id="projects" title="Projects">
           <ul className="entries">
-            {projects.map((project) => (
+            {projects.filter(({ hidden }) => !hidden).map((project) => (
               <Entry key={project.title} item={project} title={project.title} />
             ))}
           </ul>

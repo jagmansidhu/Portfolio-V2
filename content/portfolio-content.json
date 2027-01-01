@@ -148,32 +148,28 @@
   },
   "experience": [
     {
+      "slug": "providence-health-care",
+      "line": "Saved the research group 20 hours a week of manual data entry.",
       "role": "Software Developer",
       "company": "Providence Health Care",
       "subtitle": "Sept 2026 – Present",
       "location": "Vancouver, BC",
-      "desc": [
-        "Automated cardiac arrest data ingestion for a national registry using Python and React, reducing manual data entry time by 20 hours/week for the clinical research group.",
-        "Built automated data validation and error-checking pipelines to enforce national registry schemas, cutting record formatting errors by 52% across 20 daily patient entries and improving year-over-year data accuracy by 78%.",
-        "Investigated workflow defects with clinical staff and an external software contractor, iteratively shipping UI and backend fixes; prototyping a localized LLM pipeline with deterministic validation for clinical summary extraction."
-      ],
       "when": "Sep 2026 – Now",
       "current": true,
       "summary": "Automated cardiac arrest data entry for a national registry, saving the research group 20 hours a week. Validation pipelines cut record formatting errors by 52%.",
       "tech": [
         "Python",
-        "React"
+        "React",
+        "Electron"
       ]
     },
     {
+      "slug": "ubc-mens-mental-health-club",
+      "line": "Automated membership sales, lifting conversion rates by 30%.",
       "role": "Software Development Lead",
       "company": "UBC Men's Mental Health Club",
       "subtitle": "Sept 2025 – Present",
       "location": "Vancouver, BC",
-      "desc": [
-        "Architected a full-stack web platform using Java (Spring Boot) REST APIs, Next.js (TypeScript), and PostgreSQL, integrating Stripe webhooks to automate membership sales and driving a 30% increase in conversion rates.",
-        "Hardened HTTP/REST endpoints with Role-Based Access Control (RBAC), JWTs, Google OAuth, and Redis IP-based rate limiting to mitigate DDoS and unauthorized access risks."
-      ],
       "tech": [
         "Java",
         "Spring Boot",
@@ -191,14 +187,12 @@
       "summary": "Architected the club’s full-stack platform. Automated membership sales lifted conversion rates by 30%, and role-based access and rate limiting protect the API."
     },
     {
+      "slug": "ssl-computers",
+      "line": "Repaired and built computers with a 98% user satisfaction rate.",
       "role": "IT Support Specialist",
       "company": "SSL Computers",
       "subtitle": "Jan 2023 – Jun 2023",
       "location": "Calgary, AB",
-      "desc": [
-        "Performed component-level hardware repairs, custom PC assembly, and system stress testing across Linux, Windows, and macOS environments, maintaining a 98% user satisfaction rate.",
-        "Authored internal troubleshooting documentation for recurring hardware and OS failure points, reducing onboarding and defect resolution time."
-      ],
       "tech": [
         "Linux",
         "Windows",
@@ -211,13 +205,11 @@
   ],
   "projects": [
     {
+      "slug": "theroommate",
+      "line": "Housing app for roommates and landlords. Cut API latency by 73%.",
       "title": "TheRoommate",
       "subtitle": "Aug 2025 – Present",
       "tagline": "Housing app for roommates and landlords",
-      "desc": [
-        "Built an object-oriented Java (Spring Boot) REST backend and React frontend containerized into 2 Docker services communicating across separate Railway servers, with Log4j for logging.",
-        "Achieved high unit and regression test coverage using JUnit and Mockito to validate API behavior and prevent production regressions; cut API latency by 73% (547→148ms) using Redis caching and batch queries."
-      ],
       "tech": [
         "Java",
         "Spring Boot",
@@ -238,14 +230,12 @@
       "summary": "Shared-living app for roommates and landlords: expenses, chores, leases and messaging. Redis caching and batch queries cut API latency by 73%, from 547 to 148 ms."
     },
     {
+      "slug": "ubc-newcomers",
+      "line": "Helps new students find their way, their events and each other.",
       "title": "UBC-Newcomers",
       "subtitle": "May 2026 · ",
       "subtitleBold": "UBC CIC × AWS Hackathon Winner",
       "tagline": "Campus connection app for transfer, international, and first-year students",
-      "desc": [
-        "Built and deployed a cloud-backed mobile app leveraging AWS S3 for object storage alongside ECS, RDS, Cognito, and Bedrock (Claude Sonnet), winning Best Community Impact.",
-        "Won the UBC CIC × AWS Hackathon. Built UBC-Newcomers with a geofenced campus map, scraped club and faculty events, and peer matching via Claude on AWS Bedrock."
-      ],
       "tech": [
         "TypeScript",
         "Expo",
@@ -260,12 +250,11 @@
       "summary": "Mobile app for transfer, international and first-year students: a geofenced map, scraped campus events, and peer matching with Claude. Won Best Community Impact."
     },
     {
+      "slug": "homelab",
+      "line": "The server my projects run on, with its own routing and VPN.",
       "title": "Self-Hosted Linux Homelab",
       "subtitle": "Present",
       "tagline": "Proxmox server for project workloads",
-      "desc": [
-        "Provisioned and administer a Proxmox VE virtualization server running Linux VMs and containers, configuring nftables routing, Tailscale mesh VPN access, and a self-hosted PostgreSQL instance for project workloads."
-      ],
       "tech": [
         "Proxmox VE",
         "Ubuntu",
@@ -280,12 +269,11 @@
       "summary": "Virtualization server running Linux VMs and containers, with its own routing, VPN access and a PostgreSQL instance for my projects."
     },
     {
+      "slug": "nodify",
+      "line": "Scores how urgent each email is with Gemini. Built at nwHacks.",
       "title": "Nodify",
       "subtitle": "Jan 2026 · nwHacks",
       "tagline": "Email urgency scoring and trend dashboards with Gemini",
-      "desc": [
-        "Built at nwHacks 2026. Uses the Gemini API to categorize emails and score urgency; includes a dashboard for trends in security alerts, meetings, and bills."
-      ],
       "tech": [
         "Next.js",
         "TypeScript",
@@ -294,15 +282,14 @@
       "githubLink": "https://github.com/jagmansidhu/nodify",
       "when": "Jan 2026",
       "summary": "Scores email urgency with Gemini and charts trends in security alerts, meetings and bills. Built at nwHacks 2026.",
-      "webOnly": true
+      "hidden": true
     },
     {
+      "slug": "lumina",
+      "line": "Models that read sentiment and intent from free text.",
       "title": "Lumina",
       "subtitle": "Jun 2025 – Aug 2025",
       "tagline": "Sentiment and intent classification from user text",
-      "desc": [
-        "Fine-tuned Transformer models to classify sentiment and intent from free-text input."
-      ],
       "tech": [
         "Python",
         "Transformers",
@@ -312,18 +299,17 @@
       "githubLink": "https://github.com/jagmansidhu/Lumina",
       "when": "Jun – Aug 2025",
       "summary": "Fine-tuned Transformer models that classify sentiment and intent from free text.",
-      "webOnly": true
+      "hidden": true
     }
   ],
   "volunteering": [
     {
+      "slug": "ubc-agape",
+      "line": "Built the volunteer portal that tracks hours and outing media.",
       "role": "Volunteer Lead",
       "company": "UBC Agape Unhoused Outreach",
       "subtitle": "Nov 2025 – Present",
       "location": "Vancouver, BC",
-      "desc": [
-        "Built and deployed a volunteer web portal with CI/CD (Google Cloud Run, Cloud Build, Supabase) to track service hours and outing media, implementing automated retention logic to re-engage inactive volunteers."
-      ],
       "tech": [
         "Google Cloud Run",
         "Cloud Build",
@@ -350,12 +336,11 @@
   ],
   "dataProjects": [
     {
+      "slug": "oas-labour-participation",
+      "line": "Found no significant effect in 2021 Census data.",
       "title": "Does OAS cause a decline in labour participation rates?",
       "subtitle": "ECON 398",
       "tagline": "Difference-in-differences study with 2021 Canada Census data",
-      "desc": [
-        "Tested whether Old Age Security affects labour force participation using a differences-in-differences model with age eligibility, gender, income, and education controls. Found insignificant evidence that OAS affects participation."
-      ],
       "tech": [
         "R",
         "Difference-in-Differences",
@@ -367,12 +352,11 @@
       "summary": "Difference-in-differences study of Old Age Security on 2021 Census data. Found no significant effect on labour force participation."
     },
     {
+      "slug": "f1-data-visualization",
+      "line": "70 years of Formula 1 championships in one Power BI dashboard.",
       "title": "F1 Data Visualization",
       "subtitle": "Data Visualization",
       "tagline": "Formula 1 championship data from 1950 to 2020",
-      "desc": [
-        "Visualized Kaggle F1 race data (1950–2020) in Power BI after cleaning with Power Query."
-      ],
       "tech": [
         "Power BI",
         "Power Query",
