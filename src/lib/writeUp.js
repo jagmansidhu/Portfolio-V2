@@ -15,6 +15,18 @@ function bars(text) {
   return `<table><caption>${title}</caption><tbody>${body.join('')}</tbody></table>`;
 }
 
+/** One path: a title, then `step | note` lines ending in the result. `*` marks where people stopped, so the rest fades. */
+function steps(text) {
+  const [title, ...lines] = text.split('\n');
+  const items = lines.map((line) => {
+    const [step, note] = line.replace(/^\*\s*/, '').split('|').map((part) => part.trim());
+    return `<li${line.startsWith('*') ? ' class="is-marked"' : ''}>${step}${note ? `<small>${note}</small>` : ''}</li>`;
+  });
+  return `<div><p>${title}</p><ol role="list">${items.join('')}</ol></div>`;
+}
+
+const BLOCKS = { bars, steps };
+
 // Stands in for a number that isn't confirmed. The note is inside the button, so a screen reader hears it too.
 const PENDING =
   '<button type="button" class="pending">Still measuring <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 7.25v4M8 4.75v.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.25"/></svg><span>We’re still analyzing the numbers. Early results look positive, but we’re waiting for the full outcome.</span></button>';
@@ -24,8 +36,9 @@ marked.use({
     heading({ tokens, depth, id }) {
       return `<h${depth} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${depth}>\n`;
     },
-    // A ```bars block is a set of charts with a blank line between them.
-    code: ({ lang, text }) => lang === 'bars' && `<div class="bars">${text.trim().split(/\n\s*\n/).map(bars).join('')}</div>\n`,
+    // A ```bars or ```steps block is a set of them with a blank line between each.
+    code: ({ lang, text }) =>
+      Object.hasOwn(BLOCKS, lang) && `<div class="${lang}">${text.trim().split(/\n\s*\n/).map(BLOCKS[lang]).join('')}</div>\n`,
   },
 });
 

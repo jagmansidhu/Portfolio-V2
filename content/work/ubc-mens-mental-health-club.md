@@ -8,18 +8,25 @@ We had two goals: give the club a better presence online, and make it easier to 
 
 ## Why joining needed fixing
 
-When I joined the club, this is what it took to become a member:
+When I joined the club, becoming a member took six steps, and the second one sent you to your bank.
 
-1. Open the form.
-2. Leave it to send an e-transfer from your bank.
-3. Take a screenshot of the payment.
-4. Go back to the form.
-5. Upload the screenshot.
-6. Submit, and wait to be confirmed.
+```steps
+Before: 6 steps
+Open the form
+* E-transfer the fee | In your banking app. People often stopped here.
+Take a screenshot
+Go back to the form
+Upload the screenshot
+Submit
+You’re a member | Once someone confirms it
+
+Now: 2 steps
+Fill in the form
+Pay with Stripe | In the same tab
+You’re a member | Confirmed automatically
+```
 
 At events, I kept hearing “yeah, I’ll do it after.” After usually never came. People switched to their bank to send the e-transfer, got distracted and didn’t come back.
-
-Now you fill in one form, pay with Stripe and you’re a member. There’s no banking app to open and no screenshot to upload.
 
 ## How we built it
 
