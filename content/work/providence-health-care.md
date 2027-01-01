@@ -1,100 +1,81 @@
-I work on two projects at Providence Health Care. One is a desktop app that automates data entry for a cardiac arrest registry. The other is a dashboard that helps researchers follow the people in a smartwatch study.
+At Providence Health Care, I work with a clinical research group on two tools tied to out-of-hospital cardiac arrest research. One is a desktop app that automates data entry into a national cardiac arrest registry. The other is a nightly dashboard that tracks wear time and cardiac-event alerts in a smartwatch study.
 
-Both are still in progress, so some details may have changed since I wrote this. I confirmed the data entry app’s results myself, using realistic synthetic data.
+Both projects are active, so parts are still evolving. I work alongside an outside software contractor on the data entry app, focusing on the narrative extraction rules, cross-stack fixes, and local LLM evaluation. On the smartwatch study, I built the automated data pipeline and dashboard.
 
 ## The data entry app
 
-### What it is
+Clinical researchers abstract emergency medical services (EMS) cases into a national registry so they can study cardiac arrest treatments and survival. Before automation, staff had to read through multiple paramedic PDFs per case and type every field into the registry by hand.
 
-An Electron app that cuts down the data researchers type in by hand, so there are fewer mistakes and the data is better. The automation is written in Python and React.
+The app is an Electron desktop tool with a React interface and a Python extraction backend. Instead of replacing human review, it pre-fills the deterministic fields, checks structured tables against the paramedic’s written narrative, and flags only the disagreements for a reviewer to settle.
 
-### What goes in
+### Inputs and workflow
 
-It starts with a call, which creates a dispatch ticket. Fire usually arrives first, then a basic life support (BLS) crew, then an advanced life support (ALS) crew, because there are more BLS crews than ALS ones. We don’t get the fire reports, so we work from the dispatch ticket and the BLS and ALS reports.
+Each cardiac arrest call starts with a dispatch ticket. Fire crews usually arrive first, followed by a basic life support (BLS) crew and then an advanced life support (ALS) crew, since there are more BLS units on the road. We don’t receive fire reports, so each case is built from the dispatch spreadsheet, the BLS and ALS paramedic PDFs, and an optional defibrillator export with shock and ECG timestamps.
 
-Each report has many sections. We need four: patient information, the cardiac arrest table, the procedures table, and the narrative, which is the paramedic’s own account of what happened.
+From each paramedic report, we pull four sections: patient information, the cardiac arrest table, the procedures table, and the free-text narrative written by the crew.
 
-### How we built it
+To learn where manual entry actually broke down, I spent my first two to three weeks entering cases by hand. Seeing the real reports firsthand shaped the order we automated things in:
 
-We spent the first two to three weeks learning the entry process: how it was being done, where it went wrong, and what would be easiest to automate first. Doing the data entry myself is what showed me the patterns, and I figured building those in would be the fastest way to make a difference.
+1. **Copy what needs no judgement.** Move names, dates, addresses, and event identifiers straight across.
+2. **Cross-check tables against the narrative.** Most treatments live in the two structured tables, but crews sometimes miss a shock or log the wrong time there. Checking the narrative catches those gaps.
+3. **Parse common phrasing with rules.** Crews repeat the same clinical shorthand, such as `[Treatment] @ HH:MM`. Writing explicit rules for those patterns is what runs in production today.
+4. **Cover the rest with a local LLM.** Free-form narratives that break those patterns are handled by the local model prototype below.
 
-1. **Copy what needs no judgement.** Numbers, names, addresses and anything else that can go straight across.
-2. **Check the tables against the narrative.** Most of the treatment details are in the two tables. But a table can miss a shock or have the wrong time, so for the best data we compare it with what the paramedic wrote.
-3. **Read the narrative with patterns.** Crews often write a treatment the same way, like `[Treatment] @ HH:MM`, so I wrote rules for every pattern I knew. This is what researchers use today.
-4. **Read the rest with a local LLM.** Not every report follows a pattern. This is the part I’m working on now.
+The app never resolves a conflict silently. Whenever two sources disagree, it shows both values with their quotes and lets the reviewer pick.
 
-The app never settles a mismatch by itself. It shows the reviewer both versions, and they choose.
+### Rules from real narratives
 
-### Patterns I found
+Working through reports turned up dozens of writing habits and edge cases. Each one became a rule in Python. Below are a few representative examples (with invented text):
 
-The more reports I worked through, the more habits I noticed in how crews write. Each one became a rule. The examples here are made up.
+**Clinical shorthand**
 
-**How things are written**
+- **One treatment, many names.** `Epi`, `epinephrine`, and `adrenaline` map to the same drug; `i-gel`, `LMA`, and `King airway` map to the same airway category.
+- **Unstated procedures.** `18g left AC` records an IV without ever using the word "IV", because it names a needle gauge and a vein location on the arm.
+- **Numbers that look like times.** Timestamps appear as `10:12`, `1012`, or `@ 1012`, before or after a treatment, while doses and concentrations like `1000 ml` or `1:10,000` are filtered out.
 
-- **One treatment, many names.** Epi, epinephrine and adrenaline are the same drug. An i-gel, an LMA and a King airway are all the same kind of airway.
-- **A treatment that’s never named.** `18g left AC` means an IV, because it gives a needle size and a spot on the arm.
-- **Times in any format.** `10:12`, `1012` and `@ 1012` all count, before or after the treatment. In `Epi given 1012, ROSC at 1020`, the epi gets 10:12 and the return of a pulse (ROSC) gets 10:20.
-- **Numbers that only look like times.** `1000 ml` and `1:10,000` are an amount and a concentration, so they’re skipped.
-- **Totals in shorthand.** `epi x3`, `3 rounds of epi` and `epi 3 mg total` all mean three doses.
+**False positives in plain English**
 
-**What the words really mean**
+- **Attempted, not completed.** `Unable to get IV access` mentions an IV, but none was placed.
+- **Shared words, different meanings.** `Septic shock` is a diagnosis and `shock advised` is a device prompt. Neither counts as a delivered defibrillation shock.
+- **Witnessed vs. unwitnessed.** `Wife saw him collapse` marks a witnessed arrest; `Found by wife` does not.
 
-- **Tried, but not done.** `Unable to get IV access` mentions an IV, but nobody got one in.
-- **Same word, different meaning.** `Septic shock` is a condition and `shock advised` is only a prompt. Neither one is a shock that was given.
-- **Seen or found.** `Wife saw him collapse` is a witnessed arrest. `Found by wife` isn’t.
-- **Expected, not happened.** `ROSC expected` doesn’t mean the pulse came back.
+**Timeline sanity checks**
 
-**What makes sense together**
+- **Impossible times and midnight rollovers.** A treatment cannot happen before the 911 call or after resuscitation stopped, and `00:05` comes after `23:55`, not a day earlier. If a timestamp fails sanity checks, the app leaves it blank and warns the reviewer.
+- **Multi-crew overlap.** When two crews paste the same narrative text, it counts as one source instead of two agreeing. If two sources differ by two minutes or less on a timestamp, the app takes the earlier time without interrupting the reviewer.
 
-- **Order of events.** A treatment can’t come before the 911 call, or after the crew stopped resuscitation. If it does, the app leaves the time blank and warns the reviewer.
-- **Past midnight.** 00:05 comes after 23:55, not almost a day before it.
-- **Close enough.** When the only difference is a time, and it’s two minutes or less, the app uses the earlier one and doesn’t ask.
-- **Narratives leave things out.** If one lists fewer doses or shocks than the tables, that’s normal. The app only asks when it lists more.
-- **Copied narratives.** When two crews’ reports share the same text, it counts as one source, not two that agree.
+### Architecture
 
-### How it’s put together
+Electron provides the desktop shell and React renders the review screens. Behind them, a local Express server binds only to loopback on the same machine, passes PDFs to Python, and returns structured extraction results.
 
-Electron gives it a window, and React draws the screens. Behind them, a small Express server runs on the same computer and only answers that computer. It passes the PDFs to Python and gets the data back.
+1. **Load files.** The researcher selects the paramedic PDFs, dispatch spreadsheet, and any defibrillator data.
+2. **Extract text and tables.** Python reads each PDF with PyMuPDF. Anything unreadable stays blank instead of being guessed.
+3. **Group by call.** Records sharing an event number are merged, since one cardiac arrest often spans several crews and files.
+4. **Resolve mismatches.** For every disagreement, the reviewer sees both options alongside the exact quote and its location in the PDF. Export stays locked until every conflict has an answer.
+5. **Validate and export.** The app converts answers into registry codes, checks timestamp rules, and writes a single import file. Nothing leaves the machine over a network; the researcher uploads the export themselves.
 
-1. **Load the files.** The researcher adds the report PDFs, the dispatch spreadsheet and the defibrillator data.
-2. **Read the PDFs.** Python uses PyMuPDF to pull out the text, sections and tables. If it can’t read something, it leaves it blank instead of guessing.
-3. **Match them up.** Everything with the same event number is joined, because one call can have several crews and several reports.
-4. **Settle what disagrees.** The reviewer sees each version with a quote, and can see where it is in the PDF. They can’t continue until every mismatch has an answer.
-5. **Export.** The app turns the answers into the registry’s codes, checks the times, and saves one file. The researcher imports it themselves, so nothing is sent from the app.
+Every release runs the test suite in GitHub Actions before building the Windows installer.
 
-Each release has to pass every test before GitHub Actions builds the Windows installer.
+### Constraints and impact
 
-### Problems
+The hardest constraint is privacy: patient records cannot leave local machines, and development happens entirely on synthetic data. Working without direct access to real clinical PDFs made edge cases harder to reproduce, so I worked with clinical staff and the outside contractor to track down workflow bugs across the React UI, Express bridge, and Python parser in iterative rounds.
 
-- **Security.** We develop with synthetic data only, and everything has to run locally. That ruled out a web app, which is why it’s a desktop one.
-- **Workflow defects.** I tracked these down with clinical staff and an outside software contractor, and shipped the interface and backend fixes in rounds.
+With the rule-based pipeline in place, researchers no longer transcribe every field from scratch. Deterministic values pre-fill automatically, mismatch review jumps straight to the supporting quote in the PDF, and the validator checks roughly 20 patient entries a day against the national registry’s schema and timing rules before export.
 
-### What improved
+## The local AI model
 
-- Manual entry time saved: {pending}
-- Drop in record formatting errors: {pending}
-- Gain in data accuracy: {pending}
+Pattern rules handle structured shorthand well, but free-text paramedic narratives still slip past them. To catch those remaining cases, I’m prototyping a local LLM extraction step. Researchers aren’t using it in production yet.
 
-Validation also checks around 20 patient entries a day against the registry’s rules.
+Because the reports are confidential, nothing can be sent to a cloud API. The model has to run locally on a researcher’s own workstation, which may be low- or mid-range hardware. Since the job is extracting structured facts rather than open-ended writing, I focused on 7B to 9B open-weight models running locally through Ollama: **Ministral 3 8B**, **Qwen3.5 9B**, **Mistral 7B**, and **Qwen2.5 7B**, all out of the box with no fine-tuning.
 
-## The AI model
+### Benchmark setup
 
-This is the last step of the data entry app: a model that reads the narratives my patterns can’t. Researchers aren’t using it yet.
+- **Synthetic test set.** I generated 64 synthetic paramedic reports with ground-truth answer keys: 32 to tune the prompts and 32 held out to score the models.
+- **326 target facts.** Every model answered the same extraction questions (arrest details, drug doses, shocks, airway, and timestamps) using its best-performing prompt layout.
+- **Mandatory source quotes.** Every extracted answer must include an exact quote from the narrative. Deterministic Python code verifies that the quote actually exists in the text and contains the extracted number or timestamp; otherwise the answer is dropped.
+- **33 deliberate conflicts.** I planted 33 disagreements between the tables and narratives to measure how reliably each model caught real discrepancies without crying wolf.
 
-### Choosing a model
-
-The reports are confidential, so they can’t go to a cloud or AI provider. The model has to run on the researcher’s own computer, and that computer may be a low or mid-range one.
-
-That pointed me to open-weight models with 7 to 9 billion parameters. The job is to pull facts out of text, not to write or reason at length, so a small model should be enough. I compared four, and ran them with Ollama: Ministral 3 8B, Qwen3.5 9B, Mistral 7B and Qwen2.5 7B. None of them were trained further.
-
-### How I tested them
-
-- **Invented reports.** AI wrote 64 synthetic reports, each with an answer key. I used 32 to work out the questions and 32 to score the models.
-- **The same questions.** Every model was asked about the arrest and the treatments, such as doses, shocks, airway and times. That came to 326 answers. Each model used whichever prompt order suited it best.
-- **Proof for every answer.** The model has to quote the words its answer came from. Code then checks that the quote is really in the narrative and contains the time or number. If it doesn’t, the answer is thrown out.
-- **Hidden mismatches.** In 33 places the narrative disagreed with the tables on purpose, to see which ones got caught.
-
-### Results so far
+### Results and trade-offs
 
 ```bars
 Right answers, of 326
@@ -122,7 +103,7 @@ Mistral 7B | 11
 Qwen2.5 7B | 12
 ```
 
-Ministral is the most accurate, with a third as many wrong answers as Qwen3.5. But Qwen3.5 takes half the time.
+Ministral 3 8B led on every accuracy metric, producing a third as many wrong answers as Qwen3.5 9B. The catch is latency: Qwen3.5 runs in half the time.
 
 ```bars
 Seconds per report, on an M2 MacBook
@@ -132,7 +113,7 @@ Mistral 7B | 104
 Qwen2.5 7B | 72
 ```
 
-The checks on each quote matter as much as the model. They cut Ministral’s wrong answers from 27 to 6 and cost it 12 right ones. I’ll take that trade, because a wrong value does more harm than a blank one.
+The quote-verification layer mattered almost as much as model choice. Dropping unverified claims cut Ministral’s wrong answers from 27 down to 6, at the cost of 12 correct answers. In a clinical registry, a blank field that a human checks is much safer than a quiet hallucination.
 
 ```bars
 Ministral’s wrong answers
@@ -144,42 +125,34 @@ Without checks | 308
 * With checks | 296
 ```
 
-More isn’t always better, though. Using the patterns and Ministral together caught one more mismatch, but doubled the false alarms from 5 to 10. Every false alarm is something a reviewer has to clear.
+Stacking systems blindly didn’t help either. Running the regex patterns and Ministral together caught only 1 additional mismatch, while doubling false alarms from 5 to 10. Every false alarm creates manual review work.
 
-These scores are probably a little high, because I also adjusted the checks using the 32 scoring reports. Next I’m adding more safeguards, before the model becomes part of the comparison.
+One caveat on these numbers: I also refined the verification checks while looking at the 32 scoring reports, so the true out-of-sample scores are likely a bit lower.
 
-### My choice for now
+### Current choice
 
-I’m going with **Ministral 3 8B**. It had the fewest wrong answers and false alarms, and caught the most mismatches. It’s also the slowest, at almost two minutes a report, but I’d rather wait longer than have a reviewer clear up more mistakes.
+**Ministral 3 8B** is the current lead because it had the fewest wrong answers and false alarms while catching 30 of 33 planted mismatches. Waiting nearly two minutes per report is acceptable if it saves reviewers from untangling bad flags.
 
-It isn’t final. I still need to see how it runs on slower computers, and if it takes too long, Qwen3.5 is the backup. Ministral only joins the app if it catches more than the patterns do, without adding false alarms.
+Before integrating it into the desktop app, I still need to benchmark inference speed on slower office machines (with **Qwen3.5 9B** as the faster fallback) and tighten the verification safeguards so false alarms stay low.
 
-<!-- More to come: the final choice of model. -->
+## The smartwatch dashboard
 
-## The research dashboard
+The second project supports a cardiac arrest and heart-rate monitoring study where participants wear smartwatches that raise alerts when they detect a possible cardiac event. Researchers needed a clear daily view of how consistently participants were wearing their watches and which alerts were firing.
 
-### What it is
+### Nightly pipeline
 
-A dashboard that shows researchers how much each person is wearing their watch and what alerts it has raised. The goal is to make that information easy to get to.
+A scheduled job runs every night on in-house servers in three stages:
 
-### How we built it
+1. **Collect.** Headless Playwright logs into the study’s web portal and downloads only the exports added since the last run.
+2. **Clean.** pandas converts raw sensor streams into intervals of worn, unworn, and unrecorded time, then rolls them up into hourly totals.
+3. **Report.** Plotly builds an interactive single-page report with filters by participant and week.
 
-A scheduled job runs every night on in-house servers, in three steps.
+The report stays on the internal servers and is accessed privately over a Tailscale VPN.
 
-1. **Collect.** Playwright signs in to the study’s data website in a browser with no window, and downloads only what’s new since the last run.
-2. **Clean.** pandas turns the raw sensor recordings into stretches of time when the watch was on, off or not recording, then into totals for each hour.
-3. **Report.** Plotly builds the charts into a single page, with filters for person and week.
+### Edge cases and findings
 
-Tailscale handles the hosting and VPN access to the servers.
+- **No vendor API.** The study portal exposes no API, so Playwright automates the browser flow directly. Changes are tested against a local stand-in copy of the site so scraper updates never hit production data.
+- **Large, overlapping exports.** Sensor dumps arrive with duplicate intervals, gaps, and file sizes over 3 GB. The cleaner reads large files in chunks and deduplicates overlapping timestamps so wear time is never double-counted.
+- **Delayed watch syncs.** Watches don’t always upload immediately, so every nightly run re-reads the past three days of alerts to pick up late arrivals.
 
-### Problems
-
-- **No API.** The data website doesn’t give us one, so the job has to use the site the way a person would. It’s tested against a stand-in copy of the site, so changes can be checked without touching the real one.
-- **Messy recordings.** Exports overlap, arrive twice and have gaps, and some are over 3 GB. Large files are read in pieces, and overlapping time is only counted once.
-- **Late alerts.** Watches don’t always sync straight away, so each run reads the last three days of alerts again to catch any that arrived late.
-
-### What improved
-
-The data now shows us where the biggest pain points are. For example, people with darker skin tend to have much higher false alert rates. It also shows how much the watches are worn and how much data we’re collecting.
-
-- Increase in data collected: {pending}
+Putting wear time and alerts in one place gave researchers visibility into drop-offs and sync problems early enough to follow up with participants. It also surfaced concrete hardware pain points in the data, such as optical heart-rate sensors producing much higher false alert rates for participants with darker skin tones.
