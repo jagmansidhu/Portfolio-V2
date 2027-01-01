@@ -188,7 +188,6 @@
         "Next.js",
         "TypeScript",
         "PostgreSQL",
-        "Redis",
         "Stripe"
       ],
       "projectLink": "https://ubcmmhc.com/",
@@ -196,7 +195,7 @@
       "screenshot": "/assets/MensMentalHealthWeb.png",
       "when": "Sep 2025 – Now",
       "current": true,
-      "summary": "Architected the club’s full-stack platform. Automated membership sales lifted conversion rates by 30%, and role-based access and rate limiting protect the API."
+      "summary": "Architected the club’s full-stack platform. Automated membership sales lifted conversion rates by 30%, and role-based access protects the API."
     },
     {
       "slug": "ssl-computers",
