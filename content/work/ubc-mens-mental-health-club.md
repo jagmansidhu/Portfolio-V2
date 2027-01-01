@@ -4,7 +4,22 @@ I lead software development for the UBC Men’s Mental Health Club. I planned th
 
 The club’s website, where people find events, read the blog and become members. An admin panel lets the club’s team look after memberships.
 
-Before this, people filled in a form and sent an e-transfer, then someone had to match the two by hand. I wanted joining to take one visit, with nobody checking payments in the middle.
+We had two goals: give the club a better presence online, and make it easier to pay for a membership.
+
+## Why joining needed fixing
+
+When I joined the club, this is what it took to become a member:
+
+1. Open the form.
+2. Leave it to send an e-transfer from your bank.
+3. Take a screenshot of the payment.
+4. Go back to the form.
+5. Upload the screenshot.
+6. Submit, and wait to be confirmed.
+
+At events, I kept hearing “yeah, I’ll do it after.” After usually never came. People switched to their bank to send the e-transfer, got distracted and didn’t come back.
+
+Now you fill in one form, pay with Stripe and you’re a member. There’s no banking app to open and no screenshot to upload.
 
 ## How we built it
 
@@ -24,16 +39,14 @@ You can sign in with Google or a password. Everyone has a role, such as member, 
 
 ## Splitting it up, then putting it back
 
-The API started as one app. In March 2026 we split it into services for sign-in, users, memberships and the newsletter, with a gateway in front. Redis was there to limit how many requests one address could make, and RabbitMQ passed messages between the services. A teammate led that change.
+The API started as one app. In March 2026 we split it into services for sign-in, users, memberships and the newsletter, with a gateway in front. RabbitMQ passed messages between them, and Redis was there to limit how many requests one address could make. Each service ran on its own server on Railway, our cloud host. A teammate led the change, and the whole team was excited to try it.
 
-It worked, but it meant hosting five apps, Redis and RabbitMQ for a club website. That cost more than we needed to spend, and one sign-up now depended on several apps talking to each other.
+It worked, but we were paying for five Java servers that sat idle most of the time. Redis made too little difference at our size to be worth running, and RabbitMQ was one more thing to look after. In the end we agreed it was all overkill for a club website.
 
-So I merged it back into one app, and Redis and RabbitMQ went with it. That removed about 3,100 lines and added fewer than 1,000. I kept two things from the split:
+So in October I merged it back into one app, and Redis and RabbitMQ went with it. That removed about 3,100 lines and added fewer than 1,000. I kept two things from the split:
 
 - **The same addresses.** The website didn’t need to change, because every API address stayed the same.
 - **The same borders.** Each part still has its own package, and a test fails if they get tangled. If the club ever outgrows one app, we can split it again.
-
-If I did it again, I’d start with one well-organized app and only split it when something forced us to.
 
 ## Problems
 
@@ -42,8 +55,10 @@ If I did it again, I’d start with one well-organized app and only split it whe
 
 ## What improved
 
-- Conversion rates rose by 30% compared with the old way of joining.
+- The share of people who fill in the form and go on to pay rose by 30%.
 - Card payments turn a membership on by themselves, so nobody has to match them up.
 - The back end is one app to host instead of five, plus Redis and RabbitMQ.
 
-<!-- To add: what merging back saves each month, and how the 30% was counted. -->
+### How we measured the 30%
+
+We run the same two events every year, one in September and one in January. For each, we looked at everyone who submitted the membership form and counted how many paid and how many never did. Then we compared that with the same event the year before.
