@@ -160,7 +160,11 @@
       "tech": [
         "Python",
         "React",
-        "Electron"
+        "Electron",
+        "Playwright",
+        "pandas",
+        "Plotly",
+        "Tailscale"
       ]
     },
     {
