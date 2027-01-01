@@ -1,21 +1,23 @@
-## What I did
+SSL Computers is a managed service provider (MSP), which means small businesses pay it to look after their IT. I worked the help desk and went on site when a problem couldn’t be fixed from a distance. I also repaired and built computers for people who walked in.
 
-<!-- What was it, who was it for, and what was your part? -->
+## What I handled
 
-I repaired hardware down to the component, assembled custom PCs and stress-tested systems across Linux, Windows and macOS.
+- **Sign-in and email.** Forgotten passwords, locked accounts, and mailboxes that wouldn’t set up, sync or send.
+- **Setups.** Getting new hardware and software ready to use.
+- **Repairs.** Finding the part that had failed and replacing it, such as a drive, memory or a power supply.
+- **Slow or broken systems.** Crashes, failed updates and computers that needed a fresh install.
+- **Custom PCs.** Putting them together, then stress-testing them.
 
-## How I did it
+The computers ran Windows, macOS or Linux.
 
-<!-- The approach, the tools, and why you picked them. -->
+## Writing the fixes down
 
-## Problems
-
-<!-- What went wrong or was hard, and how you worked it out. -->
-
-The same hardware and operating system faults kept coming back, so I wrote the internal troubleshooting guides for them.
+The same hardware and operating system faults kept coming back, and each time someone had to work out the fix again. So I wrote troubleshooting guides for the common ones, for the whole team to use.
 
 ## What improved
 
-<!-- What changed because of it, and what you would do next. -->
+- Clients rated their support in a survey after each ticket, and satisfaction was 98%.
+- Repeat problems were quicker to fix, because the steps were already written down.
+- The team spent less time asking each other about problems we’d already solved.
 
-The guides cut onboarding and repair time, and user satisfaction held at 98%.
+<!-- To add: one repair or ticket worth telling in full. -->
