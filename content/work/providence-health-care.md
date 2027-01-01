@@ -20,7 +20,7 @@ We spent the first two to three weeks learning the entry process: how it was bei
 
 1. **Copy what needs no judgement.** Numbers, names, addresses and anything else that can go straight across.
 2. **Check the tables against the narrative.** Most of the treatment details are in the two tables. But a table can miss a shock or have the wrong time, so for the best data we compare it with what the paramedic wrote.
-3. **Read the narrative with patterns.** Crews often write a treatment the same way, like `[Treatment] @ HH:MM`, so I wrote rules for every pattern I knew.
+3. **Read the narrative with patterns.** Crews often write a treatment the same way, like `[Treatment] @ HH:MM`, so I wrote rules for every pattern I knew. This is what researchers use today.
 4. **Read the rest with a local LLM.** Not every report follows a pattern. This is the part I’m working on now.
 
 The app never settles a mismatch by itself. It shows the reviewer both versions, and they choose.
@@ -52,6 +52,18 @@ The more reports I worked through, the more habits I noticed in how crews write.
 - **Narratives leave things out.** If one lists fewer doses or shocks than the tables, that’s normal. The app only asks when it lists more.
 - **Copied narratives.** When two crews’ reports share the same text, it counts as one source, not two that agree.
 
+### How it’s put together
+
+Electron gives it a window, and React draws the screens. Behind them, a small Express server runs on the same computer and only answers that computer. It passes the PDFs to Python and gets the data back.
+
+1. **Load the files.** The researcher adds the report PDFs, the dispatch spreadsheet and the defibrillator data.
+2. **Read the PDFs.** Python uses PyMuPDF to pull out the text, sections and tables. If it can’t read something, it leaves it blank instead of guessing.
+3. **Match them up.** Everything with the same event number is joined, because one call can have several crews and several reports.
+4. **Settle what disagrees.** The reviewer sees each version with a quote, and can see where it is in the PDF. They can’t continue until every mismatch has an answer.
+5. **Export.** The app turns the answers into the registry’s codes, checks the times, and saves one file. The researcher imports it themselves, so nothing is sent from the app.
+
+Each release has to pass every test before GitHub Actions builds the Windows installer.
+
 ### Problems
 
 - **Security.** We develop with synthetic data only, and everything has to run locally. That ruled out a web app, which is why it’s a desktop one.
@@ -67,7 +79,7 @@ Validation also checks around 20 patient entries a day against the registry’s 
 
 ## The AI model
 
-This is the last step of the data entry app: a model that reads the narratives my patterns can’t.
+This is the last step of the data entry app: a model that reads the narratives my patterns can’t. Researchers aren’t using it yet.
 
 ### Choosing a model
 
@@ -110,7 +122,7 @@ Mistral 7B | 11
 Qwen2.5 7B | 12
 ```
 
-Ministral is the most accurate, with a third as many wrong answers as Qwen3.5. But Qwen3.5 takes half the time, so I’m still testing both.
+Ministral is the most accurate, with a third as many wrong answers as Qwen3.5. But Qwen3.5 takes half the time.
 
 ```bars
 Seconds per report, on an M2 MacBook
@@ -136,7 +148,13 @@ More isn’t always better, though. Using the patterns and Ministral together ca
 
 These scores are probably a little high, because I also adjusted the checks using the 32 scoring reports. Next I’m adding more safeguards, before the model becomes part of the comparison.
 
-<!-- More to come: the final choice of model, and how the app is put together. -->
+### My choice for now
+
+I’m going with **Ministral 3 8B**. It had the fewest wrong answers and false alarms, and caught the most mismatches. It’s also the slowest, at almost two minutes a report, but I’d rather wait longer than have a reviewer clear up more mistakes.
+
+It isn’t final. I still need to see how it runs on slower computers, and if it takes too long, Qwen3.5 is the backup. Ministral only joins the app if it catches more than the patterns do, without adding false alarms.
+
+<!-- More to come: the final choice of model. -->
 
 ## The research dashboard
 
