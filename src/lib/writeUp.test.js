@@ -11,6 +11,13 @@ test('a heading shows once something is written under it', () => {
   assert.ok(html.includes('<p>This.</p>') && !html.includes('ask'));
 });
 
+test('a bars block becomes charts, full at the stated total or the largest value', () => {
+  const html = writeUp('```bars\nRight, of 50\n* A | 40\nB | 25\n\nWrong\nA | 2\nB | 4\n```\n\n```js\na | b\n```');
+  assert.deepEqual(html.match(/width:[\d.]+%/g), ['width:80.0%', 'width:50.0%', 'width:50.0%', 'width:100.0%']);
+  assert.equal(html.match(/<table>/g).length, 2);
+  assert.ok(html.includes('<tr class="is-marked"><th scope="row">A</th>') && html.includes('<pre><code class="language-js">'));
+});
+
 test('every entry has a one-liner and a write-up', () => {
   const { experience, projects, volunteering, dataProjects } = content;
   const entries = [experience, projects, volunteering, dataProjects].flat();
