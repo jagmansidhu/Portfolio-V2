@@ -149,23 +149,30 @@
   "experience": [
     {
       "slug": "providence-health-care",
-      "line": "Saved the research group 20 hours a week of manual data entry.",
+      "line": "Automating cardiac arrest data entry for a national registry.",
       "role": "Software Developer",
       "company": "Providence Health Care",
       "subtitle": "Sept 2026 – Present",
       "location": "Vancouver, BC",
       "when": "Sep 2026 – Now",
       "current": true,
-      "summary": "Automated cardiac arrest data entry for a national registry, saving the research group 20 hours a week. Validation pipelines cut record formatting errors by 52%.",
-      "tech": [
-        "Python",
-        "React",
-        "Electron",
-        "Playwright",
-        "pandas",
-        "Plotly",
-        "Tailscale"
-      ]
+      "summary": "Building a desktop app that automates cardiac arrest data entry for a national registry, and a nightly dashboard that helps researchers track a smartwatch study.",
+      "tech": {
+        "Data entry app": [
+          "Python",
+          "React",
+          "TypeScript",
+          "Electron",
+          "PyMuPDF"
+        ],
+        "Research dashboard": [
+          "Python",
+          "Playwright",
+          "pandas",
+          "Plotly",
+          "Tailscale"
+        ]
+      }
     },
     {
       "slug": "ubc-mens-mental-health-club",

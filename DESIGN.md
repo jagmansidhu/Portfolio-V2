@@ -64,7 +64,7 @@ Both pages respect `prefers-reduced-motion`: books don't glide to the hand, the 
 
 ## Directory
 
-The résumé and library list their headings at the left edge, as short lines that open into names when you reach for them, with the current one brighter. Under 84rem there's no room beside the page, so a button at the bottom names where you are and opens the same list. It appears once you've scrolled to the first heading.
+The résumé, library and write-ups list their headings at the left edge, as short lines that open into names when you reach for them, with the current one brighter. Under 84rem there's no room beside the page, so a button at the bottom names where you are and opens the same list. It appears once you've scrolled to the first heading. In a write-up, smaller headings are indented under the one they belong to.
 
 ## Don't
 

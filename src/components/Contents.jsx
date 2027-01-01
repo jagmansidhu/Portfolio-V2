@@ -19,6 +19,7 @@ function currentOf(items) {
 /**
  * The headings of a page. Beside it on a wide screen, as a few short lines that open into names,
  * and on a smaller one as a button that says where you are and opens the same list.
+ * `sub` marks a heading that belongs to the one before it.
  */
 export default function Contents({ items }) {
   const [current, setCurrent] = useState();
@@ -72,8 +73,8 @@ export default function Contents({ items }) {
     if (e.detail === 0) target?.focus({ preventScroll: true });
   };
 
-  const links = items.map(({ id, label }) => (
-    <a key={id} href={`#${id}`} aria-current={id === current ? 'true' : undefined} onClick={(e) => go(e, id)}>
+  const links = items.map(({ id, label, sub }) => (
+    <a key={id} className={sub ? 'is-sub' : undefined} href={`#${id}`} aria-current={id === current ? 'true' : undefined} onClick={(e) => go(e, id)}>
       <span>{label}</span>
     </a>
   ));

@@ -20,6 +20,11 @@
   color: var(--text-soft);
 }
 
+.work-soft b {
+  color: var(--text-body);
+  font-weight: 500;
+}
+
 .work-back {
   display: inline-block;
   margin-bottom: 1.75rem;
@@ -64,6 +69,7 @@
   color: var(--text);
   font-size: 1.125rem;
   font-weight: 600;
+  scroll-margin-top: 0.75rem;
 }
 
 .work-body h3 {
@@ -121,6 +127,69 @@
 
 .work-body blockquote {
   color: var(--text-soft);
+}
+
+/* A number that isn't in yet, with a note on hover, tap or focus. */
+
+.pending {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  text-align: left;
+  cursor: help;
+}
+
+.pending:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+
+.pending svg {
+  margin-left: 0.125rem;
+  vertical-align: -0.125em;
+}
+
+.pending span {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 4;
+  width: 17rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.pending:is(:hover, :focus) span {
+  opacity: 1;
+}
+
+/* Too narrow to centre on the words, so the note lines up with the text. */
+@media (max-width: 40rem) {
+  .pending {
+    position: static;
+  }
+
+  :has(> .pending) {
+    position: relative;
+  }
+
+  .pending span {
+    left: 0;
+    width: min(17rem, 100%);
+    transform: none;
+  }
 }
 
 /* Bar charts. Each is a table, so the numbers are always there to read. */
@@ -181,7 +250,8 @@
 }
 
 @media print {
-  .work-back {
+  .work-back,
+  .pending :is(svg, span) {
     display: none;
   }
 }

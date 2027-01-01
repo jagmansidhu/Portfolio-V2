@@ -1,7 +1,9 @@
 import { useLayoutEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import Contents from '../components/Contents';
 import Out from '../components/Out';
 import SiteHeader from '../components/SiteHeader';
+import Tech from '../components/Tech';
 import content from '../../content/portfolio-content.json';
 import './Work.css';
 
@@ -32,6 +34,7 @@ export default function Work({ theme, onToggleTheme }) {
 
   if (!item) return <Navigate to="/" replace />;
 
+  const { html, headings } = writeUps[`../../content/work/${slug}.md`];
   const actions = [
     ['Live', item.projectLink],
     ['Paper', item.paperLink],
@@ -42,6 +45,7 @@ export default function Work({ theme, onToggleTheme }) {
   return (
     <div className="work">
       <SiteHeader theme={theme} onToggleTheme={onToggleTheme} />
+      {headings.length > 1 && <Contents items={headings} />}
       <main className="work-main">
         <Link className="work-back" to={`/#${section}`}>
           Back to résumé
@@ -49,7 +53,7 @@ export default function Work({ theme, onToggleTheme }) {
         <h1>{title}</h1>
         {item.company && <p>{item.company}</p>}
         <p className="work-soft">{[item.when, item.award].filter(Boolean).join('. ')}</p>
-        {item.tech && <p className="work-soft">{item.tech.join(', ')}</p>}
+        <Tech tech={item.tech} className="work-soft" />
         {actions.length > 0 && (
           <p className="work-actions">
             {actions.map(([label, href]) => (
@@ -59,10 +63,7 @@ export default function Work({ theme, onToggleTheme }) {
             ))}
           </p>
         )}
-        <article
-          className="work-body"
-          dangerouslySetInnerHTML={{ __html: writeUps[`../../content/work/${slug}.md`] }}
-        />
+        <article className="work-body" dangerouslySetInnerHTML={{ __html: html }} />
       </main>
     </div>
   );

@@ -17,11 +17,13 @@ Photos, screenshots, and documents remain under `public/assets/`.
 - `/books` and `/music` are the library and listening pages.
 - `/experience`, `/projects` and `/data` redirect to their section on `/`.
 
-On the home page, `when` is the date label, `line` is the one-liner under the title, `slug` names its write-up, `summary` and `tech` are what the printed résumé shows, `current: true` highlights the date, and `hidden: true` on a project keeps it and its write-up page off the site. The research section isn't printed either.
+On the home page, `when` is the date label, `line` is the one-liner under the title, `slug` names its write-up, `summary` and `tech` are what the printed résumé shows (`tech` can be `{ "project name": [...] }` to give each project its own line), `current: true` highlights the date, and `hidden: true` on a project keeps it and its write-up page off the site. The research section isn't printed either.
 
 ## Write-ups
 
-Each entry's story is a Markdown file in [`content/work/`](content/work), named after its `slug`. Write under the headings, or change them. A heading with nothing under it stays off the site, and so do `<!-- notes -->`, though anyone can read those in the repo if it's public. For bar charts, write a ```` ```bars ```` block: a title, then one `name | value` line per bar. Start a line with `*` to highlight it, end the title with "of 50" to make 50 a full bar, and leave a blank line before the next chart.
+Each entry's story is a Markdown file in [`content/work/`](content/work), named after its `slug`. Write under the headings, or change them. A heading with nothing under it stays off the site, and so do `<!-- notes -->`, though anyone can read those in the repo if it's public. Write `{pending}` where a number isn't confirmed yet. It shows "Still measuring" with an info icon that explains why.
+
+For bar charts, write a ```` ```bars ```` block: a title, then one `name | value` line per bar. Start a line with `*` to highlight it, end the title with "of 50" to make 50 a full bar, and leave a blank line before the next chart.
 
 Images go in `public/assets/` and are added with `![what it shows](/assets/name.webp)`.
 

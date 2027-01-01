@@ -15,22 +15,37 @@ function bars(text) {
   return `<table><caption>${title}</caption><tbody>${body.join('')}</tbody></table>`;
 }
 
-// A ```bars block is a set of charts with a blank line between them.
+// Stands in for a number that isn't confirmed. The note is inside the button, so a screen reader hears it too.
+const PENDING =
+  '<button type="button" class="pending">Still measuring <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 7.25v4M8 4.75v.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.25"/></svg><span>We’re still analyzing the numbers. Early results look positive, but we’re waiting for the full outcome.</span></button>';
+
 marked.use({
   renderer: {
+    heading({ tokens, depth, id }) {
+      return `<h${depth} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+    },
+    // A ```bars block is a set of charts with a blank line between them.
     code: ({ lang, text }) => lang === 'bars' && `<div class="bars">${text.trim().split(/\n\s*\n/).map(bars).join('')}</div>\n`,
   },
 });
 
-/** A Markdown write-up as HTML, without its notes to self or the headings nothing is written under yet. */
+/**
+ * A Markdown write-up as HTML, without its notes to self or the headings nothing is written under yet.
+ * @returns {{ html: string, headings: { id: string, label: string, sub: boolean }[] }}
+ */
 export function writeUp(markdown) {
-  const tokens = marked
+  const written = marked
     .lexer(markdown)
-    .filter(({ type, raw }) => type !== 'space' && !(type === 'html' && raw.startsWith('<!--')));
-  return marked.parser(
-    tokens.filter(({ type, depth }, i) => {
+    .filter(({ type, raw }) => type !== 'space' && !(type === 'html' && raw.startsWith('<!--')))
+    .filter(({ type, depth }, i, tokens) => {
       const next = tokens[i + 1];
       return type !== 'heading' || (next && !(next.type === 'heading' && next.depth <= depth));
-    })
-  );
+    });
+  // Numbered, since two parts of a write-up can share a heading.
+  const headings = written.filter(({ type }) => type === 'heading');
+  headings.forEach((token, i) => (token.id = `part-${i + 1}`));
+  return {
+    html: marked.parser(written).replaceAll('{pending}', PENDING),
+    headings: headings.map(({ id, text, depth }) => ({ id, label: text, sub: depth > 2 })),
+  };
 }

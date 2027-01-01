@@ -52,6 +52,15 @@
   opacity: 1;
 }
 
+.contents-rail .is-sub::before {
+  left: 0.875rem;
+  width: 0.5rem;
+}
+
+.contents .is-sub {
+  padding-left: 1.375rem;
+}
+
 .contents-rail span {
   opacity: 0;
 }

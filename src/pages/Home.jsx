@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Contents from '../components/Contents';
 import Out from '../components/Out';
 import SiteHeader from '../components/SiteHeader';
+import Tech from '../components/Tech';
 import { reach } from '../lib/reach';
 import content from '../../content/portfolio-content.json';
 import './Home.css';
@@ -62,7 +63,7 @@ function Entry({ item, title, org }) {
         </div>
         <p className="entry-line">{item.line}</p>
         <p className="entry-summary print-only">{item.summary}</p>
-        {item.tech && <p className="entry-tech print-only">{item.tech.join(', ')}</p>}
+        <Tech tech={item.tech} className="entry-tech print-only" />
       </div>
     </li>
   );

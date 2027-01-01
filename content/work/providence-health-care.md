@@ -1,10 +1,12 @@
 I work on two projects at Providence Health Care. One is a desktop app that automates data entry for a cardiac arrest registry. The other is a dashboard that helps researchers follow the people in a smartwatch study.
 
+Both are still in progress, so some details may have changed since I wrote this. I confirmed the data entry app’s results myself, using realistic synthetic data.
+
 ## The data entry app
 
 ### What it is
 
-An Electron app that cuts down the data researchers type in by hand, so there are fewer mistakes and the data is better. The automation is written in Python and React, and it saves the research group 20 hours of manual entry a week.
+An Electron app that cuts down the data researchers type in by hand, so there are fewer mistakes and the data is better. The automation is written in Python and React.
 
 ### What goes in
 
@@ -22,6 +24,50 @@ We spent the first two to three weeks learning the entry process: how it was bei
 4. **Read the rest with a local LLM.** Not every report follows a pattern. This is the part I’m working on now.
 
 The app never settles a mismatch by itself. It shows the reviewer both versions, and they choose.
+
+### Patterns I found
+
+The more reports I worked through, the more habits I noticed in how crews write. Each one became a rule. The examples here are made up.
+
+**How things are written**
+
+- **One treatment, many names.** Epi, epinephrine and adrenaline are the same drug. An i-gel, an LMA and a King airway are all the same kind of airway.
+- **A treatment that’s never named.** `18g left AC` means an IV, because it gives a needle size and a spot on the arm.
+- **Times in any format.** `10:12`, `1012` and `@ 1012` all count, before or after the treatment. In `Epi given 1012, ROSC at 1020`, the epi gets 10:12 and the return of a pulse (ROSC) gets 10:20.
+- **Numbers that only look like times.** `1000 ml` and `1:10,000` are an amount and a concentration, so they’re skipped.
+- **Totals in shorthand.** `epi x3`, `3 rounds of epi` and `epi 3 mg total` all mean three doses.
+
+**What the words really mean**
+
+- **Tried, but not done.** `Unable to get IV access` mentions an IV, but nobody got one in.
+- **Same word, different meaning.** `Septic shock` is a condition and `shock advised` is only a prompt. Neither one is a shock that was given.
+- **Seen or found.** `Wife saw him collapse` is a witnessed arrest. `Found by wife` isn’t.
+- **Expected, not happened.** `ROSC expected` doesn’t mean the pulse came back.
+
+**What makes sense together**
+
+- **Order of events.** A treatment can’t come before the 911 call, or after the crew stopped resuscitation. If it does, the app leaves the time blank and warns the reviewer.
+- **Past midnight.** 00:05 comes after 23:55, not almost a day before it.
+- **Close enough.** When the only difference is a time, and it’s two minutes or less, the app uses the earlier one and doesn’t ask.
+- **Narratives leave things out.** If one lists fewer doses or shocks than the tables, that’s normal. The app only asks when it lists more.
+- **Copied narratives.** When two crews’ reports share the same text, it counts as one source, not two that agree.
+
+### Problems
+
+- **Security.** We develop with synthetic data only, and everything has to run locally. That ruled out a web app, which is why it’s a desktop one.
+- **Workflow defects.** I tracked these down with clinical staff and an outside software contractor, and shipped the interface and backend fixes in rounds.
+
+### What improved
+
+- Manual entry time saved: {pending}
+- Drop in record formatting errors: {pending}
+- Gain in data accuracy: {pending}
+
+Validation also checks around 20 patient entries a day against the registry’s rules.
+
+## The AI model
+
+This is the last step of the data entry app: a model that reads the narratives my patterns can’t.
 
 ### Choosing a model
 
@@ -86,22 +132,11 @@ Without checks | 308
 * With checks | 296
 ```
 
+More isn’t always better, though. Using the patterns and Ministral together caught one more mismatch, but doubled the false alarms from 5 to 10. Every false alarm is something a reviewer has to clear.
+
 These scores are probably a little high, because I also adjusted the checks using the 32 scoring reports. Next I’m adding more safeguards, before the model becomes part of the comparison.
 
 <!-- More to come: the final choice of model, and how the app is put together. -->
-
-### Problems
-
-- **Security.** We develop with synthetic data only, and everything has to run locally. That ruled out a web app, which is why it’s a desktop one.
-- **More isn’t always better.** Using the patterns and Ministral together caught one more mismatch, but doubled the false alarms from 5 to 10. Every false alarm is something a reviewer has to clear.
-- **Workflow defects.** I tracked these down with clinical staff and an outside software contractor, and shipped the interface and backend fixes in rounds.
-
-### What improved
-
-- Record formatting errors fell by 52%.
-- Year-over-year data accuracy improved by 78%.
-
-Validation also checks around 20 patient entries a day against the registry’s rules.
 
 ## The research dashboard
 
@@ -129,4 +164,4 @@ Tailscale handles the hosting and VPN access to the servers.
 
 The data now shows us where the biggest pain points are. For example, people with darker skin tend to have much higher false alert rates. It also shows how much the watches are worn and how much data we’re collecting.
 
-<!-- To do: add how much data collection has gone up, once the numbers are checked. -->
+- Increase in data collected: {pending}
