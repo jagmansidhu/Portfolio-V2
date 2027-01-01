@@ -27,6 +27,12 @@ test('a bars block becomes charts, full at the stated total or the largest value
   assert.ok(html.includes('<tr class="is-marked"><th scope="row">A</th>') && html.includes('<pre><code class="language-js">'));
 });
 
+test('a steps block becomes paths side by side, with the stopping point marked', () => {
+  const { html } = writeUp('```steps\nBefore\nForm\n* Bank | Stopped here\nMember\n\nNow\nForm\nMember\n```');
+  assert.equal(html.match(/<ol role="list">/g).length, 2);
+  assert.ok(html.includes('<li>Form</li><li class="is-marked">Bank<small>Stopped here</small></li><li>Member</li>'));
+});
+
 test('{pending} becomes a placeholder with its note', () => {
   const { html } = writeUp('- Time saved: {pending}\n- Errors: {pending}');
   assert.equal(html.match(/<button type="button" class="pending">Still measuring/g).length, 2);

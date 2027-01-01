@@ -249,6 +249,98 @@
   background: var(--accent);
 }
 
+/* Paths side by side. Steps people rarely reached are outlines on a dashed line. */
+
+.work-body .steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-block: 1.5rem 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.steps p {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.work-body .steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.work-body .steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.25rem 2.25rem;
+  color: var(--text);
+  counter-increment: step;
+}
+
+.work-body .steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--page);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: calc(1.5rem - 2px);
+  text-align: center;
+  print-color-adjust: exact;
+}
+
+.steps li:last-child::before {
+  content: '✓';
+}
+
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 0;
+  left: 0.75rem;
+  border-left: 2px solid var(--accent);
+  transform: translateX(-50%);
+}
+
+.steps small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.steps .is-marked small {
+  color: var(--text-body);
+}
+
+.work-body .steps .is-marked ~ li {
+  color: var(--text-soft);
+}
+
+.steps .is-marked ~ li::before {
+  border: 1px dashed var(--text-soft);
+  background: none;
+  color: var(--text-soft);
+}
+
+.steps :is(.is-marked, .is-marked ~ li)::after {
+  border-left: 1px dashed var(--text-soft);
+}
+
 @media print {
   .work-back,
   .pending :is(svg, span) {
