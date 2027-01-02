@@ -39,7 +39,9 @@ The pulse comes back (ROSC) | The 1 mg doses stop
 After ROSC | Small push doses or an infusion, to keep blood pressure up
 ```
 
-An IO line goes into bone when a vein is hard to reach, and ROSC is the return of spontaneous circulation. Not every call follows this order, but most do, so it tells me what a correct record should look like.
+An IO line goes into bone when a vein is hard to reach. Primary care paramedics can place one, but often don’t until ALS is on scene. ROSC is the return of spontaneous circulation.
+
+Not every call follows this order, but most do, so it tells me what a correct record should look like.
 
 Epinephrine is the best example. It’s one drug with two jobs, and the registry records them separately. Knowing the flow gave me two rules:
 
