@@ -83,7 +83,7 @@ Every release runs the test suite in GitHub Actions before building the Windows 
 
 ### Constraints and impact
 
-The hardest constraint is privacy: patient records cannot leave local machines, and development happens entirely on synthetic data. Working without direct access to real clinical PDFs made edge cases harder to reproduce, so I worked with clinical staff and the outside contractor to track down workflow bugs across the React UI, Express bridge, and Python parser in iterative rounds.
+The hardest constraint is privacy: patient records cannot leave local machines, and development happens entirely on synthetic data. I saw real reports while entering data, but I can’t use them to build or test the app. That made edge cases harder to reproduce, so I worked with clinical staff and the outside contractor to track down workflow bugs across the React UI, Express bridge, and Python parser in iterative rounds.
 
 With the rule-based pipeline in place, researchers no longer transcribe every field from scratch. Deterministic values pre-fill automatically, mismatch review jumps straight to the supporting quote in the PDF, and the validator checks roughly 20 patient entries a day against the national registry’s schema and timing rules before export.
 
