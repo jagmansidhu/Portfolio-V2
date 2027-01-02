@@ -23,6 +23,31 @@ To learn where manual entry actually broke down, I spent my first two to three w
 
 The app never resolves a conflict silently. Whenever two sources disagree, it shows both values with their quotes and lets the reviewer pick.
 
+### Learning cardiac arrest care
+
+I came in with no experience in healthcare, let alone cardiac arrest care. So alongside the data entry, I spent those first few weeks learning how a cardiac arrest is treated: who arrives, what each crew can do, and in what order.
+
+```steps
+Who arrives, and what they add
+Fire | CPR and an AED
+Primary care paramedics (BLS) | The same, plus an i-gel airway, saline and an IV or IO line
+Advanced care paramedics (ALS) | Advanced cardiac life support (ACLS), including epinephrine
+
+When epinephrine is given
+During the arrest | 1 mg every 3 to 5 minutes
+The pulse comes back (ROSC) | The 1 mg doses stop
+After ROSC | Small push doses or an infusion, to keep blood pressure up
+```
+
+An IO line goes into bone when a vein is hard to reach, and ROSC is the return of spontaneous circulation. Not every call follows this order, but most do, so it tells me what a correct record should look like.
+
+Epinephrine is the best example. It’s one drug with two jobs, and the registry records them separately. Knowing the flow gave me two rules:
+
+- **The dose decides which job it was.** 1 mg or more counts toward the arrest total. Anything smaller, or an infusion, counts as care after ROSC.
+- **Small doses come after ROSC.** If one is timed before the pulse came back, the time is probably wrong. The app drops the time but still records that the dose was given.
+
+To someone who doesn’t know the field, both are just “epi” with a time beside it, and the mistake would go straight into the registry. This is one of many places where learning the medicine decided what the app should do.
+
 ### Rules from real narratives
 
 Working through reports turned up dozens of writing habits and edge cases. Each one became a rule in Python. Below are a few representative examples (with invented text):

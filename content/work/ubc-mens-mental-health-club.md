@@ -14,12 +14,12 @@ Take a screenshot
 Go back to the form
 Upload the screenshot
 Submit
-You’re a member | Once someone confirms it
+✓ You’re a member | Once someone confirms it
 
 Now: 2 steps
 Fill in the form
 Pay with Stripe | In the same tab
-You’re a member | Confirmed automatically
+✓ You’re a member | Confirmed automatically
 ```
 
 At events, I kept hearing “yeah, I’ll do it after.” After usually never came. People switched to their bank to send the e-transfer, got distracted, and never came back.

@@ -25,7 +25,7 @@ Each entry's story is a Markdown file in [`content/work/`](content/work), named 
 
 For bar charts, write a ```` ```bars ```` block: a title, then one `name | value` line per bar. Start a line with `*` to highlight it, end the title with "of 50" to make 50 a full bar, and leave a blank line before the next chart.
 
-To compare ways of doing something, write a ```` ```steps ```` block: a title, then one `step | note` line per step (the note is optional), ending with the result. Start a line with `*` where people gave up, and everything after it fades. Leave a blank line before the next one.
+To compare ways of doing something, write a ```` ```steps ```` block: a title, then one `step | note` line per step (the note is optional). Start a line with `*` where people gave up, and everything after it fades. Start it with `✓` to show a tick instead of a number. Leave a blank line before the next one.
 
 Images go in `public/assets/` and are added with `![what it shows](/assets/name.webp)`.
 

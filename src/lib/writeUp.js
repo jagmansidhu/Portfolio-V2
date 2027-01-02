@@ -15,12 +15,13 @@ function bars(text) {
   return `<table><caption>${title}</caption><tbody>${body.join('')}</tbody></table>`;
 }
 
-/** One path: a title, then `step | note` lines ending in the result. `*` marks where people stopped, so the rest fades. */
+/** One path: a title, then `step | note` lines. `*` marks where people stopped, so the rest fades, and `✓` marks the result. */
 function steps(text) {
   const [title, ...lines] = text.split('\n');
   const items = lines.map((line) => {
-    const [step, note] = line.replace(/^\*\s*/, '').split('|').map((part) => part.trim());
-    return `<li${line.startsWith('*') ? ' class="is-marked"' : ''}>${step}${note ? `<small>${note}</small>` : ''}</li>`;
+    const [step, note] = line.replace(/^[*✓]\s*/, '').split('|').map((part) => part.trim());
+    const mark = { '*': ' class="is-marked"', '✓': ' class="is-done"' }[line[0]] ?? '';
+    return `<li${mark}>${step}${note ? `<small>${note}</small>` : ''}</li>`;
   });
   return `<div><p>${title}</p><ol role="list">${items.join('')}</ol></div>`;
 }

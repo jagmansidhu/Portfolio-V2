@@ -28,9 +28,9 @@ test('a bars block becomes charts, full at the stated total or the largest value
 });
 
 test('a steps block becomes paths side by side, with the stopping point marked', () => {
-  const { html } = writeUp('```steps\nBefore\nForm\n* Bank | Stopped here\nMember\n\nNow\nForm\nMember\n```');
+  const { html } = writeUp('```steps\nBefore\nForm\n* Bank | Stopped here\n✓ Member\n\nNow\nForm\nMember\n```');
   assert.equal(html.match(/<ol role="list">/g).length, 2);
-  assert.ok(html.includes('<li>Form</li><li class="is-marked">Bank<small>Stopped here</small></li><li>Member</li>'));
+  assert.ok(html.includes('<li>Form</li><li class="is-marked">Bank<small>Stopped here</small></li><li class="is-done">Member</li>'));
 });
 
 test('{pending} becomes a placeholder with its note', () => {

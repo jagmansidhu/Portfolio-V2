@@ -302,7 +302,7 @@
   print-color-adjust: exact;
 }
 
-.steps li:last-child::before {
+.steps .is-done::before {
   content: '✓';
 }
 
