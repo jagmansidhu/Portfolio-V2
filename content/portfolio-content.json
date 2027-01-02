@@ -177,7 +177,7 @@
     },
     {
       "slug": "ubc-mens-mental-health-club",
-      "line": "Automated membership sales, lifting conversion rates by 30%.",
+      "line": "Automated membership sales, lifting paid sign-ups by 30%.",
       "role": "Software Development Lead",
       "company": "UBC Men's Mental Health Club",
       "subtitle": "Sept 2025 – Present",
@@ -195,7 +195,7 @@
       "screenshot": "/assets/MensMentalHealthWeb.png",
       "when": "Sep 2025 – Now",
       "current": true,
-      "summary": "Architected the club’s full-stack platform. Automated membership sales lifted conversion rates by 30%, and role-based access protects the API."
+      "summary": "Architected the club’s full-stack platform. Automated membership sales lifted paid sign-ups by 30%, and role-based access protects the API."
     },
     {
       "slug": "ssl-computers",
